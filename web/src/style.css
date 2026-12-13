@@ -847,7 +847,7 @@ main > section.gatwick { position: relative; height: 640vh; padding: 0; }
 .summary .center-head { margin-bottom: clamp(24px, 3vw, 40px); }
 main > section.fix-band { overflow: hidden; }
 .fix-band .wrap { position: relative; }
-.fix-wm { position: absolute; right: -7vw; top: 50%; width: min(58vw, 760px); height: auto; transform: translateY(-50%) rotate(-8deg); color: rgba(14, 26, 64, .07); --glow: rgba(14, 26, 64, .1); pointer-events: none; }
+.fix-wm { position: absolute; right: -7vw; top: 50%; width: min(58vw, 760px); height: auto; transform: translateY(-50%) rotate(-8deg); color: rgba(14, 26, 64, .07); pointer-events: none; }
 .how3 { list-style: none; padding: 0; margin: 0 auto; max-width: 1080px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
 .how3 li { border-top: 3px solid var(--ink); padding-top: 22px; }
 .how3 svg { width: 64px; height: 64px; margin-bottom: 14px; display: block; }
@@ -893,7 +893,7 @@ main > section.versus { background: var(--night); color: var(--white); padding-t
 .versus .compare thead th { font: 400 clamp(18px, 1.5vw, 22px)/1.1 var(--display); padding-top: 18px; vertical-align: bottom; }
 .compare thead th small { display: block; font: 500 13px/1.2 var(--body); color: var(--ink-2); margin-top: 4px; }
 .versus .compare .us, .versus .compare thead .us { background: var(--yellow); }
-.compare .us .mk { width: 24px; height: 24px; vertical-align: -4px; margin-right: 6px; color: var(--ink); --glow: #FFFEF9; }
+.compare .us .mk { width: 24px; height: 24px; vertical-align: -4px; margin-right: 6px; color: var(--ink); }
 .compare .ic { width: 22px; height: 22px; vertical-align: -5px; color: var(--ink); }
 .versus .compare tbody th, .versus .compare thead th:first-child { background: var(--paper); }
 .moat { margin-top: clamp(44px, 5vw, 70px); }

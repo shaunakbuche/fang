@@ -86,7 +86,8 @@ const said = new Set();
 const sayAt = (sel, text, loop = true) => new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && !said.has(sel)) { said.add(sel); kilo.speak(text); if (loop) kilo.doLoop(); }
 }), { threshold: 0.4 }).observe($(sel));
-sayAt('#summary', "Hi, I'm Kilo! I'll fly along.");
+setTimeout(() => kilo.speak("Hi, I'm Kilo! I'll fly along.", 3000), 1800);   // Kilo is with you from the first screen
+sayAt('#summary', 'Phew! Here is FANG.');
 sayAt('[data-step="3"]', 'Ooh, UV! Microbes glow.', false);
 sayAt('[data-step="4"]', 'Green means go!', false);
 sayAt('#explore', 'Tap the numbers!');
@@ -151,7 +152,6 @@ function gatwick(r, time) {
     gTicks.forEach((t, i) => { const on = i <= tick; if (t.classList.contains('on') !== on) t.classList.toggle('on', on); });
     const so = sp > .02 ? '0' : '1'; if (gScroll.style.opacity !== so) gScroll.style.opacity = so;
   }
-  kilo.setHidden(r.bottom > innerHeight * 0.4);
 }
 const D2R = Math.PI / 180;
 
