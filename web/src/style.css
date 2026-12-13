@@ -966,3 +966,18 @@ details.src .sources { margin-top: 18px; }
 @media (max-width: 1100px) { .bench { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } .orig ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .bench { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .step { margin-bottom: 26vh; } }
+
+/* team backgrounds */
+.person ul.xp { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.person ul.xp li { position: relative; padding-right: 14px; margin-right: 12px; }
+.person ul.xp li:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--ink); opacity: .5; }
+/* skip the flight */
+.g-skip { position: absolute; z-index: 3; right: 11vw; bottom: 31vh; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 254, 249, .45); background: rgba(3, 5, 12, .55); color: var(--white); font: 700 14px/1 var(--body); cursor: pointer; transition: opacity .3s, background-color .15s; }
+.g-skip:hover { background: rgba(255, 254, 249, .14); }
+.is-answer .g-skip { opacity: 0; pointer-events: none; }
+@media (max-width: 700px) { .g-skip { right: 14px; bottom: 23vh; font-size: 13px; padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { .g-skip { display: none; } }
+.person ul.xp.fang-list { display: grid; gap: 4px; margin-top: 6px; }
+.person ul.xp.fang-list li { padding-right: 0; margin-right: 0; padding-left: 24px; }
+.person ul.xp.fang-list li::after { display: none; }
+.person ul.xp.fang-list li::before { width: 14px; height: 14px; top: .25em; }

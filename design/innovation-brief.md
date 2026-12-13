@@ -23,9 +23,9 @@ A test costs about 34 cents. Our first customers are jet-fuel fleets in hot, wet
 
 We are Shaunak Buche and Vishesh Sood. Between us we cover every job the company needs.
 
-**Shaunak Buche, co-founder and CEO (product and engineering).** Shaunak sets FANG's direction and leads the product: the cup, the circuit board, the firmware and the science behind the glow test. He runs bench testing, safety certification and our patent filing. He brings experience from a United Nations internship. [Add more real experience.]
+**Shaunak Buche, co-founder and CEO (product and engineering).** Shaunak sets FANG's direction and leads the product: the cup, the circuit board, the firmware and the science behind the glow test. He runs bench testing, safety certification and our patent filing. He is a medtech founder, a researcher at Harvard and a researcher with the United Nations.
 
-**Vishesh Sood, co-founder and COO (business and operations).** Vishesh runs the business side: customers and field trials, sales and partnerships, pricing, the budget and fundraising. He also runs operations: suppliers, assembly, shipping and support. [Add Vishesh's real experience.]
+**Vishesh Sood, co-founder and COO (business and operations).** Vishesh runs the business side: customers and field trials, sales and partnerships, pricing, the budget and fundraising. He also runs operations: suppliers, assembly, shipping and support, and leads the machine learning behind the FANG Network. He is a machine-learning and engineering researcher at Georgia Tech.
 
 We started with one question. Pilots check their fuel for water before every flight, so why check for microbes only once a year? The answer was cost and time. We set out to fix both.
 

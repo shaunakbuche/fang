@@ -163,6 +163,11 @@ function gatwick(r, time) {
 }
 const D2R = Math.PI / 180;
 
+// skip the flight: fast-forward to the FANG reveal at the end of the opening
+$('#gSkip').addEventListener('click', () => {
+  const top = gSec.getBoundingClientRect().top + window.scrollY;
+  lenis.scrollTo(top + (gSec.offsetHeight - innerHeight) * 0.965, { duration: 1.6 });
+});
 if (!reduced) gsap.from(['.g-place', '.g-copy h1 span', '.g-ticks', '.g-beats'], { y: 22, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
 
 // one test a year vs every flight day: 365 squares each
