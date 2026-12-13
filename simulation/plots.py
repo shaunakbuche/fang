@@ -176,7 +176,7 @@ def early_warning(tt, pop, lod_strong, lod_weak, heavy, caught, trials):
 
 
 # ---------------------------------------------------------------- 4. water vs fuel
-def water_vs_fuel(z_fresh, z_salty, z_fuel):
+def water_vs_fuel(z_fresh, z_salty, z_fuel, **_):
     fig = plt.figure(figsize=(8, 4.8))
     ax = fig.add_axes([0.06, 0.2, 0.84, 0.56])
     rows = [("Salty water", z_salty, BLUE, None), ("Fresh water", z_fresh, BLUE, None), ("Jet fuel", z_fuel, ORANGE, "//")]

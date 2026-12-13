@@ -206,6 +206,20 @@ gsap.ticker.add((time, deltaMs) => {
 computeAnchors();
 addEventListener('load', () => ScrollTrigger.refresh());
 
+// ---------- What microbes cost an airline today: kit tests on every tank, once a year vs every day
+(() => {
+  const n = $('#costN');
+  if (!n) return;
+  const KIT = 136.54, TANKS = 3;
+  const usd = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v).toLocaleString('en-US');
+  const update = () => {
+    const N = Math.max(1, Math.min(3000, Math.round(+n.value) || 1));
+    $('#costTest').textContent = usd(N * TANKS * KIT);
+    $('#costDaily').textContent = usd(N * TANKS * 365 * KIT);
+  };
+  n.addEventListener('input', update); update();
+})();
+
 // ---------- ROI calculator: same formulas as simulation/fang_sim.py section 6
 (() => {
   const n = $('#roiN'), d = $('#roiD');

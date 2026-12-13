@@ -1,0 +1,363 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{stfloats}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\hyphenation{fluor-es-cence spec-tro-scopy}
+
+\begin{document}
+
+\title{FANG: A Sixty-Second Microbial and Free-Water Screen Integrated into the Aviation Fuel-Sampling Cup}
+
+\author{\IEEEauthorblockN{Shaunak Buche}
+\IEEEauthorblockA{\textit{FANG (Fuel Analysis of Nascent Growth)}\\
+shaunak.buche@gmail.com}
+\and
+\IEEEauthorblockN{Vishesh Sood}
+\IEEEauthorblockA{\textit{FANG (Fuel Analysis of Nascent Growth)}}
+}
+
+\maketitle
+
+\begin{abstract}
+Microbial growth in the free water that settles at the bottom of aircraft fuel tanks clogs filters, corrodes structure and can degrade engine fuel supply. Existing tests require 10~min to 10~days and up to approximately \$137 per sample, so operators typically test once per year. This paper presents FANG, a fuel-sampling cup that screens the settled water for microbial contamination and free water in approximately 60~s during the pre-flight drain check, with no consumables. A 280-nm LED excites tryptophan-like fluorescence (TLF); two filtered photodiodes at 350 and 380~nm allow the fluorescence of dissolved fuel naphthalenes to be subtracted, and a pair of 316L electrodes detects free water by impedance. The rev~A design comprises a 116-part, 70-mm circuit board with zero design-rule violations, a 17-part enclosure and firmware that passes 21 of 21 unit tests. In a 200\,000-draw Monte Carlo optical model, the median limit of detection is $2.1\times10^{3}$~cells/mL in clean water and $6.7\times10^{6}$~cells/mL in fuel-contacted water with two-color correction, a 19-fold improvement over a single channel. In 20\,000 simulated contamination events, daily screening detected 86\% before the heavy threshold when the fluorescence per colony-forming unit of tank biomass exceeds that of a free bacterium by a factor of 10--100, compared with 64\% for monthly and 6\% for annual kit testing; without this enhancement it detected none. All performance figures reported here are simulated; no hardware measurements have yet been made.
+\end{abstract}
+
+\begin{IEEEkeywords}
+aviation fuel, microbial contamination, tryptophan-like fluorescence, impedance sensing, point-of-use sensors, Monte Carlo simulation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Jet fuel holds a small amount of dissolved water. As tanks breathe and cool, the water condenses and, being denser than fuel, collects at low points. Bacteria and fungi grow at the fuel--water interface and metabolize hydrocarbons; the resulting biomass and organic acids clog filters and pumps, corrode tank structure and foul fuel-quantity probes~\cite{airbus}. Growth is fastest in hot, humid climates and in aircraft with low utilization~\cite{lht}. In May 2026, JIG, IATA, Airlines for America and the IATA Fuel Quality Pool issued a joint notice on increasing reports of microbial contamination in aviation fuel systems~\cite{jointnotice}.
+
+Late detection is costly. A full clean of a heavily contaminated three-tank aircraft can exceed \$100\,000, with three to four days of lost revenue and total costs approaching \$2~million~\cite{gsw}; an aircraft on ground costs an operator \$10\,000--150\,000 per hour~\cite{aog}. Remediation also carries risk: in February 2020, an Airbus A321 (G-POWN) suffered malfunctions of both engines after takeoff from London Gatwick following a biocide treatment at approximately 38 times the intended dose~\cite{aaib}.
+
+Current detection methods are slow or costly. Laboratory culture requires 4--10~days~\cite{avweek}, gel culture approximately 4~days~\cite{mm2}, and lateral-flow immunoassay 10--15~min~\cite{fuelstat} at \$135.95 per test~\cite{spruce}. Guidance therefore calls for testing at least every 12~months~\cite{conidia}. Meanwhile, pilots drain a fuel sample into a clear cup before every flight; this check reveals free water and sediment by eye but cannot reveal microorganisms. The daily check thus cannot see microbes, and the microbial tests are too slow or expensive to run daily.
+
+This paper addresses that gap. Its contributions are: 1)~a screening instrument integrated into the existing sampling cup, adding no procedural step and no aircraft modification; 2)~a two-color TLF method that cancels the intrinsic fluorescence of jet fuel; 3)~an impedance gate that resolves dry samples without optical measurement; and 4)~a complete rev~A design with a simulation study that identifies the quantities requiring measurement. Section~\ref{sec:bg} reviews related work, Section~\ref{sec:design} describes the design, Sections~\ref{sec:methods} and~\ref{sec:results} present the models and results, and Sections~\ref{sec:disc} and~\ref{sec:val} discuss limitations and the validation plan.
+
+\section{Background and Related Work}\label{sec:bg}
+\subsection{Detection Methods for Fuel Microbiology}
+Culture methods classify samples as negligible, moderate or heavy~\cite{astm7978} but require days of incubation. Immunoassay kits return a category in minutes but consume a kit per test. ATP bioluminescence tests return results in under 10~min but require a reagent pen and a separate luminometer. A recently granted patent describes a light-scattering, mainly Raman, detector installed inside an aircraft fuel tank that reports water, ice and microbes~\cite{hsc}; it requires installation on the aircraft.
+
+\subsection{Tryptophan-Like Fluorescence}
+Tryptophan absorbs near 280~nm and emits near 350~nm in water. Because all bacteria and fungi contain protein, TLF serves as a reagent-free biomass marker and is used for real-time monitoring of drinking water. A low-cost 280/350-nm sensor achieved a detection limit of 1.4$\times10^{3}$~CFU/mL~\cite{sensors18}, and multi-wavelength fluorescence has since been used to quantify faecal contamination of water~\cite{envproc24}.
+
+\subsection{Interference from Fuel Fluorescence}
+Jet~A contains naphthalenes that fluoresce at 320--340~nm under 280-nm excitation~\cite{us533}. Dissolved in tank-bottom water at mg/L levels, they exceed intracellular TLF by orders of magnitude, so a single-channel TLF sensor measures the fuel rather than the biomass.
+
+\section{System Design}\label{sec:design}
+\subsection{Concept of Operation}
+The pilot drains fuel into FANG as into a conventional sampling cup. Free water sinks, and a conical floor directs it into a sump above a fused-silica window. After 30~s of settling, the electrodes test for water. If water is present, the LED illuminates the sump and both photodiodes are read. A single indicator reports the result (Table~\ref{tab:states}); the procedure takes approximately 60~s.
+
+\begin{table}[!t]
+\caption{Result States}\label{tab:states}
+\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Indicator & Condition & Operator action \\
+\midrule
+Green & No free water & None \\
+Yellow & Free water, no biological signal & Drain until dry \\
+Red & Free water and biological signal above threshold & Send a sample to a laboratory; a red result alone does not ground the aircraft \\
+Purple & Invalid reading (tilt, motion, window, LED or electrode fault) & Repeat the test \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.49\columnwidth]{figs/cup.png}\hfill
+\includegraphics[width=0.46\columnwidth]{figs/board.png}\\[-2pt]
+\makebox[0.49\columnwidth]{\footnotesize (a)}\hfill\makebox[0.46\columnwidth]{\footnotesize (b)}
+\caption{Rev~A hardware (CAD renderings). (a) Exploded enclosure: chamber with drain probe, conical floor and window ring, electronics housing and base. (b) Two-layer 70-mm circuit board; the optics are at the center.}
+\label{fig:hw}
+\end{figure}
+
+\subsection{Mechanical Design}
+The enclosure (Fig.~\ref{fig:hw}a) measures $100\times80\times112$~mm, weighs approximately 219~g and holds 271~mL. All wetted materials are established in fuel service: polycarbonate, acetal, fluoroelastomer seals, 316L stainless steel and fused silica. Nitrile swells in aromatics and borosilicate glass absorbs strongly at 280~nm, so both were excluded. From the sump geometry, 0.11~mL of water covers the optical window and 1.1~mL wets the electrodes.
+
+\subsection{Optical Channel}
+The source is a 280-nm UV-C LED (ams OSRAM SU~CULCN1.VC, 13.5~mW) driven at 100~mA by an op-amp current sink (OPA2333, AO3400A, 4.99~$\Omega$ sense resistor) from a 9-V boost rail and chopped at 1~kHz. Two UV-enhanced silicon photodiodes at 7~mm view the sump through 10-nm bandpass filters centered at 350 and 380~nm (OD~4 out of band). Each drives a 100-M$\Omega$ transimpedance amplifier (OPA2376) in photovoltaic mode. A reference UV sensor monitors LED output, and the firmware demodulates each channel synchronously with the chop, rejecting ambient light, mains interference and drift. Fig.~\ref{fig:chain} shows the signal chain.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3pt]}, node distance=1.6mm and 3mm,
+  blk/.style={draw, line width=0.4pt, minimum height=6mm, minimum width=12mm, align=center, inner sep=1.2pt}]
+\node[blk] (led) {280-nm\\LED};
+\node[blk, below=of led] (p1) {PD,\\350 nm};
+\node[blk, below=of p1] (p2) {PD,\\380 nm};
+\node[blk, below=of p2] (el) {316L\\electrodes};
+\node[blk, above=of led] (ref) {Reference\\sensor};
+\node[blk, minimum width=10mm, minimum height=28.8mm, anchor=east] (s) at ([xshift=-3mm, yshift=-0.8mm]p1.south west) {Settled\\water\\on\\window};
+\node[blk, right=of p1] (t1) {TIA\\100 M$\Omega$};
+\node[blk, right=of p2] (t2) {TIA\\100 M$\Omega$};
+\node[blk, right=of el] (az) {AD5933\\1 kHz};
+\node[blk, right=of led] (drv) {Current\\sink};
+\node[blk, minimum width=13mm, minimum height=36.4mm, anchor=north west] (mcu) at ([xshift=3mm]drv.north east |- ref.north) {ESP32-S3\\[2pt] ADC\\lock-in\\two-color\\unmixing\\guards\\decision};
+\node[blk, minimum width=9mm, right=3mm of mcu] (out) {Indicator\\+ BLE};
+\draw[->] (led.west) -- (s.east |- led.west);
+\draw[->] (s.east |- p1.west) -- (p1.west);
+\draw[->] (s.east |- p2.west) -- (p2.west);
+\draw (s.east |- el.west) -- (el.west);
+\draw[->, densely dashed] (led.north) -- (ref.south);
+\draw[->] (p1) -- (t1); \draw[->] (p2) -- (t2); \draw[->] (el) -- (az);
+\draw[->] (drv) -- (led);
+\draw[->] (t1.east) -- (mcu.west |- t1.east);
+\draw[->] (t2.east) -- (mcu.west |- t2.east);
+\draw[->] (az.east) -- (mcu.west |- az.east);
+\draw[->] (ref.east) -- (mcu.west |- ref.east);
+\draw[->] (mcu.west |- drv.east) -- (drv.east);
+\draw[->] (mcu) -- (out);
+\end{tikzpicture}
+\caption{Signal chain. Both photodiodes (PD) view the same settled water; the electrodes confirm that water is present. TIA: transimpedance amplifier.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{Two-Color Unmixing}
+Let $S_1$ and $S_2$ denote the reference-normalized lock-in amplitudes at 350 and 380~nm. Each is modeled as the sum of a biological component $B$ and a fuel component $F$:
+\begin{equation}
+S_1 = B + F, \qquad S_2 = \beta B + \varphi F,
+\end{equation}
+where $\beta$ and $\varphi$ are the 380/350 band ratios of tryptophan and fuel fluorescence. For the selected filters, the spectral model gives $\beta = 0.40$ and $\varphi \approx 0.10$. Solving (1),
+\begin{equation}
+B = \frac{S_2 - \varphi S_1}{\beta - \varphi}.
+\end{equation}
+Because $\varphi$ varies between fuel loads, it is estimated from fuel-only readings. An error $\delta\varphi$ leaves a residual
+\begin{equation}
+\delta B = \frac{\delta\varphi\,F}{\beta - \varphi},
+\end{equation}
+which, when $F \gg B$, dominates electronic noise and sets the limit of detection. The separation $\beta-\varphi$ and the accuracy of $\varphi$ are therefore the governing parameters.
+
+\subsection{Water Channel}
+Two 316L electrodes, 1.5~mm in diameter and 6~mm apart (cell constant 328~m$^{-1}$), are measured by an AD5933 impedance converter at 1~kHz. An impedance magnitude below 3~M$\Omega$ indicates free water. The water state also gates LED emission.
+
+\subsection{Electronics, Firmware and Safety}
+An ESP32-S3-WROOM-1 module, chosen for its existing radio certification, runs the firmware and transfers results over Bluetooth Low Energy. An LP5907 regulator supplies the femtoampere front end and its enable line also disables the LED loop. A LIS3DH accelerometer reports tilt and motion. The board is a 70-mm two-layer design; schematic, layout and bill of materials are generated from a single source file.
+
+Because 280-nm radiation is hazardous to eyes and skin, emission is permitted only when the cup is upright, stationary and wet, which is one of eight combinations of these conditions. Each known error source has a dedicated guard: fuel fluorescence is removed by unmixing and $\varphi$ is updated on every dry sample; motion restarts the reading; synchronous detection rejects unmodulated light; the reference sensor and an LED-current check detect window fouling and LED degradation; a temperature sensor corrects fluorescence yield; and any remaining ambiguity yields the purple state rather than a result.
+
+\section{Simulation Methodology}\label{sec:methods}
+All models are implemented in a single Python script that writes every reported quantity to a results file; circuit models run in ngspice. Uncertain inputs are sampled from ranges, and results are reported as medians with 5th--95th percentile intervals.
+
+\subsection{Optical Monte Carlo Model}
+For each of 200\,000 draws, the model computes the photon flux entering the sample, absorption by tryptophan in a 3-mm water layer with an inner-filter correction, emitted fluorescence, the fraction collected by each photodiode's solid angle and passband, and the resulting photocurrent. Emission spectra are modeled as Gaussians. Noise comprises Johnson noise of the 100-M$\Omega$ feedback resistor and shot noise of excitation leakage through the filters, averaged over a 6-s lock-in read with a 1.11 penalty for square-wave demodulation. The limit of detection (LOD) is three times the noise. Table~\ref{tab:params} lists the inputs.
+
+\begin{table}[!t]
+\caption{Optical Model Parameters}\label{tab:params}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Parameter & Value \\
+\midrule
+LED output & 13.5 mW at 280 nm; 30--60\% coupled \\
+Tryptophan per cell & $1.2\times10^{7}$ residues \\
+Absorptivity; quantum yield & 5600 M$^{-1}$cm$^{-1}$; 0.08--0.20 \\
+Water layer; background abs. & 3 mm; 0.05--0.6 at 280 nm \\
+Photodiode area & 5.7 mm$^2$ (350 nm), 1.2 mm$^2$ (380 nm) \\
+Responsivity & 0.17 A/W (350 nm), 0.20 A/W (380 nm) \\
+Filters & 10 nm FWHM, $T=0.5$, OD 4 \\
+Excitation leakage & $10^{-4}$--$10^{-3}$ before filters \\
+Naphthalenes in water & 0.1--2 mg/L; quantum yield 0.23 \\
+Single-channel baseline & 20\% drain-to-drain variation \\
+Ratio estimate $\varphi$ & $\pm3\%$ (assumed) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Contamination-Growth Model}
+Twenty thousand contamination events were simulated, each starting at 10~cells/mL and growing logistically with a doubling time drawn log-uniformly from 1--5~days. A working heavy threshold of $10^{6}$~cells/mL was used. Kit tests detect $10^{3}$~cells/mL on the day of sampling, with results available 4~days later as for culture. FANG tests on every flight day (five per week) at the LOD of Section~\ref{sec:methods}-A. Two FANG cases were run: a conservative case counting only the tryptophan of free bacteria, and a case in which the signal is multiplied by a biomass factor drawn log-uniformly from 10--100 per colony-forming unit, reflecting the higher protein content of fungal hyphae and biofilm. The biomass factor is an unmeasured assumption.
+
+\subsection{Impedance, Circuit, Power and Network Models}
+Electrode impedance was computed from the cell constant and the conductivity and permittivity of each medium, with a constant-phase element for the double layer in water. The transimpedance amplifier (OPA2376 macro-model, 65-pF photodiode) and LED current sink (OPA2333 macro-model, level-1 MOSFET) were simulated in ngspice. Energy per test was summed over loads, with a 500-mAh cell at 85\% usable capacity. For fleet source tracing, a base with six fuel sources and 25 flights per day was modeled; a reading is positive with probability 0.25 after fuel from the contaminated source and 0.04 otherwise, and a Bayesian update gives each source's posterior. The day on which the contaminated source first exceeds 0.99 was recorded over 2000 runs.
+
+\subsection{Design Verification}
+The KiCad netlist export was compared pin-by-pin with the design source; footprints and manufacturer part numbers were checked; the board was routed on two layers with Freerouting and checked against design rules (0.15-mm clearance, 0.127-mm minimum track, 0.2-mm minimum drill); and the firmware decision logic was tested against 21 host-based unit tests.
+
+\section{Results}\label{sec:results}
+\subsection{Optical Performance}
+With the selected passbands, tryptophan retains 40\% of its 350-nm signal at 380~nm whereas the naphthalene family retains 10\% (Fig.~\ref{fig:spectra}). The 350-nm signal is 60~fA per $10^{4}$~cells/mL (32--105~fA) against a noise of 4.1~fA rms. In clean water the LOD is $2.1\times10^{3}$~cells/mL ($1.2$--$3.9\times10^{3}$), consistent with the $1.4\times10^{3}$~CFU/mL measured for a comparable sensor~\cite{sensors18}. In fuel-contacted water the single-channel LOD is $1.3\times10^{8}$~cells/mL ($0.3$--$5.2\times10^{8}$), limited by drain-to-drain variation of fuel fluorescence; two-color unmixing reduces it to $6.7\times10^{6}$~cells/mL ($1.6$--$28\times10^{6}$), a 19-fold improvement (Fig.~\ref{fig:lod}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/spectra.pdf}
+\caption{Modeled normalized emission of tryptophan and jet-fuel naphthalenes under 280-nm excitation, with the two detection passbands (shaded). Simulated.}
+\label{fig:spectra}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/lod_cdf.pdf}
+\caption{Cumulative distribution of the limit of detection over 200\,000 Monte Carlo draws. Simulated.}
+\label{fig:lod}
+\end{figure}
+
+\subsection{Early Warning}
+Table~\ref{tab:growth} summarizes the growth model. Annual testing detects 6\% of events before the heavy threshold and monthly testing 64\%. In the conservative case, FANG's fuel-limited LOD lies above the heavy threshold and no events are detected in time. With a biomass factor of 10--100, the effective LOD falls to roughly $10^{5}$~cells/mL and daily screening detects 86\% (Fig.~\ref{fig:growth}). The median margin between detection and the heavy threshold is 3.9~days for FANG and 5.0~days for monthly kits, but the 5th percentile is $-1.6$~days for FANG against $-16.3$~days for monthly kits.
+
+\begin{table}[!t]
+\caption{Detection Before the Heavy Threshold (Simulated, $n=20\,000$)}\label{tab:growth}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Strategy & \shortstack{Detected\\in time} & \shortstack{Median days\\to detection} \\
+\midrule
+Kit, annual & 6\% & 203 \\
+Kit, monthly & 64\% & 35 \\
+FANG, conservative & 0\% & 44 \\
+FANG, biomass factor 10--100 & 86\% & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/growth.pdf}
+\caption{Example contamination event (doubling time 2.5 days) with the detection levels of each method and the heavy threshold. Simulated.}
+\label{fig:growth}
+\end{figure}
+
+\subsection{Free-Water Detection}
+At 1~kHz the electrode impedance is approximately 35~k$\Omega$ in fresh water, 6.5~k$\Omega$ in saline or biofilm water and 2.8~G$\Omega$ in jet fuel with antistatic additive, a separation of 4.9 decades; the 3-M$\Omega$ threshold lies far from all three (Fig.~\ref{fig:imp}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/impedance.pdf}
+\caption{Electrode impedance magnitude versus frequency; the vertical line marks the 1-kHz measurement frequency. Simulated.}
+\label{fig:imp}
+\end{figure}
+
+\subsection{Circuits and Power}
+The transimpedance amplifier has a dc gain of 100~M$\Omega$, a $-3$-dB bandwidth of 1.68~kHz without peaking and an input-referred noise of 13.5~fA/$\sqrt{\text{Hz}}$ at 1~kHz, dominated by the feedback resistor. The LED current settles at 100.2~mA with a 4.4-$\mu$s rise time, 0.06\% overshoot and 1\% settling in 11.9~$\mu$s (Fig.~\ref{fig:circ}). One test consumes 22.4~J (Table~\ref{tab:power}), giving 252 tests per charge and 260 days of standby.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/circuits.pdf}
+\caption{ngspice results. (a) Transimpedance amplifier frequency response. (b) LED current over three chop cycles. Simulated with vendor macro-models.}
+\label{fig:circ}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Energy per 60-s Test (Simulated)}\label{tab:power}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Load & Energy (J) \\
+\midrule
+UV LED (100 mA, 9-V boost, 50\% duty, 18 s) & 9.53 \\
+ESP32-S3, radio off (60 s) & 9.32 \\
+Analog front end, ADC, AD5933 (25 s) & 1.94 \\
+BLE result transfer (4 s) & 1.40 \\
+Status LED (5 s) & 0.24 \\
+\midrule
+Total & 22.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Design Verification}
+The netlist matched the design source on 64 of 64 nets and 331 of 331 pins. After routing, the board had no design-rule violations and no unconnected pads, with the antenna keep-out respected. The firmware passed 21 of 21 unit tests, including recovery of a 1-$\mu$V signal under a 50-mV drifting background, rejection of mains interference 2000 times the signal, exact unmixing with fuel fluorescence 100 times the biological signal, estimation of $\varphi$ to $\pm0.3\%$, and refusal to report under a dim LED, tilt, a fouled window or an electrode fault. These are checks of the design files and logic, not measurements of performance.
+
+\subsection{Fleet Source Tracing}
+The posterior identified the contaminated source with 0.99 probability after a median of 5~days (2--10~days) and within one week in 84\% of runs (Fig.~\ref{fig:net}). The detection probabilities are assumptions to be replaced with field data.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/network.pdf}
+\caption{Posterior probability of each of six fuel sources being contaminated, updated daily, for one simulated run. Simulated.}
+\label{fig:net}
+\end{figure}
+
+\section{Discussion}\label{sec:disc}
+\subsection{Interpretation}
+The clean-water LOD agrees with a published measurement~\cite{sensors18}, supporting the optical budget. In fuel-contacted water, fuel fluorescence rather than electronic noise limits performance, and two-color unmixing reduces it 19-fold. Whether this suffices depends on the biomass factor. If tank biomass yields 10--100 times the TLF of a free bacterium per colony-forming unit, daily screening detects most contamination before it becomes heavy; if the factor is near unity, the fluorescence channel contributes little, and the instrument's value reduces to free-water detection and fleet data until the method is improved.
+
+\subsection{Comparison with Existing Methods}
+Table~\ref{tab:compare} compares FANG with current methods. FANG is a screen rather than a quantitative count: a red result directs a sample to the laboratory. For an operator with 20 aircraft, three tanks each and 200 flight days per year (12\,000 tests), kit testing would cost approximately \$1.64~million per year, whereas FANG's first-year cost is approximately \$4\,099 (one \$499 unit and a \$15 monthly fee per aircraft), or \$0.34 per test.
+
+\begin{table}[!t]
+\caption{Comparison with Current Methods}\label{tab:compare}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+ & Culture & Gel culture & Immunoassay & FANG$^{\ast}$ \\
+\midrule
+Time to result & 4--10 d~\cite{avweek} & $\approx$4 d~\cite{mm2} & 10--15 min~\cite{fuelstat} & $\approx$60 s \\
+Consumable & Sample, lab fee & Gel bottle & Kit, \$135.95~\cite{spruce} & None \\
+Free water & No & No & No & Yes \\
+Daily use & No & No & Cost-limited & Yes \\
+Output & Count & Category & Category & Screen \\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^{\ast}$Design targets and simulation results.}
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}
+No component of the system has yet been measured. The biomass factor is assumed and determines whether fluorescence detection is timely. Emission spectra are approximated as Gaussians, and the naphthalene spectrum varies with fuel composition. The ratio estimate $\varphi$ is assumed accurate to $\pm3\%$, and the residual of (3) scales with its error. The conservative case considers only intracellular tryptophan of free bacteria. Kit results were modeled as available 4~days after sampling; immunoassay kits report on the same day, which would modestly raise the monthly detection rate. Circuit models omit amplifier voltage noise, output-swing limits and MOSFET capacitances. The optical method is tuned for jet fuel; aviation gasoline would require separate characterization, although the water channel is fuel-independent.
+
+\subsection{Path to Deployment}
+As ground equipment, FANG does not require airworthiness approval. It does require an intrinsic-safety assessment for hazardous fuelling areas~\cite{ei} (IECEx, or UL~913 in the United States), a photobiological safety assessment to IEC~62471, and side-by-side agreement with accepted methods such as ASTM D7978~\cite{astm7978} and ASTM D8070, with a target of at least 80\% agreement across negligible, moderate and heavy samples.
+
+\subsection{Novelty}
+A search of patents, products and literature in December 2026~\cite{orig} found no system combining a drain sampling cup, TLF of the settled water, a second color to cancel fuel fluorescence, and free-water sensing in one reading. The closest patent describes an in-tank light-scattering detector~\cite{hsc}; the closest product, an ATP test, requires reagents and a separate reader; and TLF sensors for drinking water do not address fuel fluorescence. If two-color unmixing proves insufficient, fluorescence lifetime offers a further discriminant: tryptophan decays in approximately 3~ns and naphthalene in tens of nanoseconds, so frequency-domain detection near 10~MHz could separate them independently of spectra.
+
+\section{Planned Experimental Validation}\label{sec:val}
+Table~\ref{tab:val} lists the bench tests that will replace simulated values with measurements, in the order in which they constrain the design~\cite{benchplan}. All organisms are biosafety level~1, fuel volumes are small, and UV work is performed in an enclosure.
+
+\begin{table}[!t]
+\caption{Bench Tests and Pass Criteria}\label{tab:val}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+Test & Measurement & Pass criterion \\
+\midrule
+Electrodes & Resistance of 316 pins in dry fuel and with 0.1--1 mL water & Fuel open; water $<$1 M$\Omega$ \\
+TLF response & Emission of tryptophan and yeast or bacteria at known counts & Linear with count \\
+Fuel interference & Spectra of fuel-contacted water with and without microbes & Ratios differ $\geq3\times$; estimate within $\pm30\%$ \\
+Settling & Printed enclosure with clear window & Window covered in $<$30 s \\
+Unmixing (rev A) & Naphthalene 0.1--2 mg/L with fixed tryptophan & Within $\pm20\%$ at 3$\times$ LOD \\
+Biomass factor & TLF per CFU of a fuel fungus vs.\ bacteria & Measured \\
+Field comparison & FANG vs.\ immunoassay on split samples & $\geq80\%$ agreement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+FANG moves microbial screening into the one fuel check performed before every flight. The rev~A design is complete and verified, and the models indicate that a two-color fluorescence cup can make daily screening practical at approximately \$0.34 per test. Whether it detects contamination in time depends on the biomass factor, which is the first quantity the bench program will measure; those measurements will be reported, including where the instrument fails.
+
+\section*{Acknowledgment}
+The authors are receiving support from Georgia Tech and Emory University to build and bench-test FANG. Design files, simulation code and results are available for review at \url{https://github.com/shaunakbuche/fang}. FANG is not open source; \textcopyright~2026 S.~Buche and V.~Sood, all rights reserved.
+
+\begin{thebibliography}{00}
+\bibitem{airbus} Airbus, ``Fuel microbiological contamination treatment,'' \textit{Safety First}. Accessed: Dec. 13, 2026. [Online]. Available: \url{https://safetyfirst.airbus.com/app/themes/mh_newsdesk/iframe.php?p=73571}
+\bibitem{lht} Aviation Week, ``Microbial mitigation matters more as fleets remain idle.'' Accessed: Dec. 13, 2026. [Online]. Available: \url{https://aviationweek.com/mro/microbial-mitigation-matters-more-fleets-remain-idle}
+\bibitem{jointnotice} JIG, IATA, A4A and IFQP, ``Joint notice to industry: MBG in aviation fuel,'' May 2026. [Online]. Available: \url{https://www.iata.org/contentassets/b7d9bbf3fe334d52aa02d67cc2e51337/joint-notice-to-industry_mbg-in-aviation-fuel_may-2026.pdf}
+\bibitem{gsw} Ground Support Worldwide, ``How fuel contamination threatens grounded aircraft,'' 2020. [Online]. Available: \url{https://www.aviationpros.com/gse/fueling-equipment-accessories/quality-control/article/21149610/how-fuel-contamination-threatens-grounded-aircraft}
+\bibitem{aog} ``Aircraft on ground,'' \textit{Wikipedia}. Accessed: Dec. 13, 2026. [Online]. Available: \url{https://en.wikipedia.org/wiki/Aircraft_on_ground}
+\bibitem{aaib} Air Accidents Investigation Branch, ``AAIB formal report: G-POWN engine malfunction after takeoff from London Gatwick Airport,'' 2021. [Online]. Available: \url{https://www.gov.uk/government/news/aaib-formal-report-g-pown-engine-malfunction-after-takeoff-from-london-gatwick-airport}
+\bibitem{avweek} Aviation Week, ``Fuel tanks of parked aircraft face additional inspections.'' Accessed: Dec. 13, 2026. [Online]. Available: \url{https://aviationweek.com/asia-air-transport-mro/japanese/fuel-tanks-parked-aircraft-face-additional-inspections}
+\bibitem{mm2} ECHA Microbiology, ``MicrobMonitor2 quick guide: aircraft fuel tank samples,'' 2021. [Online]. Available: \url{https://s3.eu-west-1.amazonaws.com/media.echamicrobiology.co.uk/2021/02/EP259-MM2-Quick-Guide-Aircraft-Fuel-Tank-Samples_130121.pdf}
+\bibitem{fuelstat} Textron Aviation, ``FUELSTAT Plus.'' Accessed: Dec. 13, 2026. [Online]. Available: \url{https://txtav.com/en/parts/featured/fuelstat-plus}
+\bibitem{spruce} Aircraft Spruce, ``FUELSTAT One test kit,'' product 05-29013. Accessed: Dec. 13, 2026. [Online]. Available: \url{https://www.aircraftspruce.com/catalog/pnpages/05-29013.php}
+\bibitem{conidia} Conidia Bioscience, ``Aviation fuel testing.'' Accessed: Dec. 13, 2026. [Online]. Available: \url{https://conidia.com/aviation-fuel-testing/}
+\bibitem{astm7978} \textit{Standard Test Method for Determination of the Viable Aerobic Microbial Content of Fuels and Associated Water---Thixotropic Gel Culture Method}, ASTM D7978. [Online]. Available: \url{https://store.astm.org/d7978-25a.html}
+\bibitem{hsc} Hamilton Sundstrand Corp., U.S. Patent 12\,578\,283 B2, Mar. 17, 2026.
+\bibitem{sensors18} J. Sim\~{o}es and T. Dong, ``Continuous and real-time detection of drinking-water pathogens with a low-cost fluorescent optofluidic sensor,'' \textit{Sensors}, vol. 18, no. 7, Art. no. 2210, 2018, doi: 10.3390/s18072210.
+\bibitem{envproc24} K. L. Offenbaume, E. Bertone, D. Chen, Q. Li, H. Stratton, and R. A. Stewart, ``Multi-wavelength fluorescence monitoring of faecal contamination in waters: A laboratory-based quantification,'' \textit{Environ. Process.}, vol. 11, no. 2, Art. no. 21, 2024, doi: 10.1007/s40710-024-00696-5.
+\bibitem{us533} U.S. Patent 10\,895\,533. [Online]. Available: \url{https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10895533}
+\bibitem{ei} Energy Institute, ``Aviation fuelling hazardous area classification,'' research report, 2017. [Online]. Available: \url{https://www.energyinst.org/industry/publications/sectors/aviation/ei-research-report-aviation-fuelling-hazardous-area-classification}
+\bibitem{orig} S. Buche and V. Sood, ``FANG originality search,'' Dec. 2026. [Online]. Available: \url{https://github.com/shaunakbuche/fang/blob/main/design/originality-search.md}
+\bibitem{benchplan} S. Buche and V. Sood, ``FANG rev A bench-test plan,'' 2026. [Online]. Available: \url{https://github.com/shaunakbuche/fang/blob/main/design/bench-test-plan.md}
+\end{thebibliography}
+
+\end{document}

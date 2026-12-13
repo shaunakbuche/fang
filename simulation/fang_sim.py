@@ -30,8 +30,11 @@ os.makedirs(FIG, exist_ok=True)
 rng = np.random.default_rng(20261212)
 R = {}
 
-# ---------------------------------------------------------------- figures live in plots.py (website style)
-import plots  # noqa: E402
+# ---------------------------------------------------------------- figures: plots.py (website style) or ieee_plots.py (paper)
+if os.environ.get("FANG_FIGS") == "ieee":
+    import ieee_plots as plots  # noqa: E402
+else:
+    import plots  # noqa: E402
 
 
 # ============================================================================
@@ -175,7 +178,7 @@ for lab, s_, er, cdl in cases:
     zs[lab] = np.abs(z_cell(s_, er, cdl))
 i1k = np.argmin(np.abs(f - 1e3))
 sep = zs["Jet A with antistatic additive (300 pS/m)"][i1k] / zs["free water, fresh (100 uS/cm)"][i1k]
-plots.water_vs_fuel(float(zs[cases[0][0]][i1k]), float(zs[cases[1][0]][i1k]), float(zs[cases[2][0]][i1k]))
+plots.water_vs_fuel(float(zs[cases[0][0]][i1k]), float(zs[cases[1][0]][i1k]), float(zs[cases[2][0]][i1k]), f=f, zs=zs)
 # sump geometry: electrodes sit 13.6 mm from the sump axis on a cone (17 mm radius, 5 mm deep)
 r_e, R_s, D_s, r_w = 13.6, 17.0, 5.0, 10.6
 h_e = D_s * (r_e - r_w) / (R_s - r_w)                 # electrode tip height above window

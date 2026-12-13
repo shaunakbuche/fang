@@ -1,0 +1,81 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\begin{document}
+
+\title{FANG: One-Page Technical Summary\\[2pt]\large A 60-Second Microbial and Free-Water Screen for Aviation Fuel}
+\author{\IEEEauthorblockN{Shaunak Buche and Vishesh Sood}
+\IEEEauthorblockA{FANG (Fuel Analysis of Nascent Growth), December 2026\\shaunak.buche@gmail.com \quad \url{https://shaunakbuche.github.io/fang}}}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+FANG is a fuel-sampling cup that screens the settled water of the pre-flight fuel drain for microbial contamination and free water in approximately 60~s, with no consumables. The rev~A design is complete; all performance values below are simulated, and bench testing is the next step.
+\end{abstract}
+
+\section{Problem}
+Bacteria and fungi grow in the free water at the bottom of aircraft fuel tanks. Their biomass clogs filters, corrodes tanks and fouls fuel-quantity probes. Pilots drain a fuel sample before every flight, but the clear cup reveals only water and sediment. Microbial tests take 10~min to 10~days and cost up to about \$137, so most aircraft are tested once per year. Cleaning a heavily contaminated aircraft can exceed \$100\,000, with three to four days on the ground.
+
+\section{Approach}
+A 280-nm LED excites tryptophan-like fluorescence, which all microorganisms exhibit. Two filtered photodiodes at 350 and 380~nm separate microbial fluorescence $B$ from fuel fluorescence $F$:
+\begin{equation*}
+B = (S_2 - \varphi S_1)/(\beta - \varphi),\quad \beta = 0.40,\ \varphi \approx 0.10,
+\end{equation*}
+where $S_1,S_2$ are the lock-in amplitudes and $\varphi$ is learned from fuel-only readings. Two 316L electrodes detect free water by impedance at 1~kHz; with no water, nothing can grow. One indicator reports green (dry), yellow (water), red (send to laboratory) or purple (repeat test).
+
+\section{Design Status}
+Completed: a 70-mm two-layer board with 116 parts and zero design-rule violations (331 of 331 pins verified); a 17-part, 271-mL enclosure in fuel-compatible materials; firmware passing 21 of 21 unit tests; seven simulation models; and a search of 19 patents and products that found no equivalent combination.
+
+\begin{table}[!t]
+\caption{Simulated Performance}\label{tab:perf}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Result \\
+\midrule
+LOD, clean water & $2.1\times10^{3}$ cells/mL \\
+LOD, fuel-contacted, two-color & $6.7\times10^{6}$ cells/mL \\
+Gain from second color & 19$\times$ \\
+Water vs.\ fuel impedance & 4.9 decades \\
+Caught before heavy, daily FANG$^{\dagger}$ & 86\% \\
+Caught before heavy, monthly kit & 64\% \\
+Energy per test; tests per charge & 22.4 J; 252 \\
+\bottomrule
+\multicolumn{2}{@{}l}{\footnotesize $^{\dagger}$Assumes a biomass factor of 10--100; 0\% without it.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Comparison with Current Methods}\label{tab:cmp}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+ & Lab culture & Immunoassay kit & FANG \\
+\midrule
+Time & 4--10 days & 10--15 min & $\approx$60 s \\
+Consumable & Sample, fee & Kit, $\approx$\$137 & None \\
+Free water & No & No & Yes \\
+Daily use & No & Cost-limited & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Key Risk and Validation}
+The decisive unknown is the biomass factor: the fluorescence of real tank biomass per colony-forming unit relative to a free bacterium. It is the first bench measurement, followed by fuel-interference tests and a side-by-side comparison with immunoassay kits targeting at least 80\% agreement.
+
+\section{Market and Business Model}
+First customers are jet-fuel operators in hot, humid regions far from laboratories, beginning with humanitarian air services, then charter operators and flight schools in Georgia, Florida and Texas. FANG sells for \$499 (\$899 for repair stations) plus \$15 per aircraft per month for logs, alerts and fleet source tracing. Unit cost is \$158 at 1000 units per year, a 68\% gross margin. For 20 aircraft tested daily (12\,000 tests per year), kits would cost about \$1.64~million; FANG costs about \$4\,099 in year one, or \$0.34 per test.
+
+\section{Team}
+\textbf{Shaunak Buche}, co-founder and CEO: medtech founder; researcher at Harvard; researcher with the United Nations. \textbf{Vishesh Sood}, co-founder and COO: machine-learning and engineering researcher at Georgia Tech. Operators interested in a no-cost field trial may contact shaunak.buche@gmail.com. The full method is in the FANG research paper.
+
+\vfill
+{\footnotesize \textcopyright~2026 S.~Buche and V.~Sood. All rights reserved. FANG is not open source.}
+
+\end{document}

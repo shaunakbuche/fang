@@ -42,7 +42,7 @@ By Shaunak Buche and Vishesh Sood.
 
 The biggest open question is how much tryptophan-like fluorescence a real tank biofilm carries per colony. Conservative (free bacteria only), FANG sees growth late; with fungal and biofilm biomass at 10–100× more protein per colony, it catches 86% of contaminations before "heavy". The first bench tests measure exactly this. See [`design/validation-report.md`](design/validation-report.md).
 
-The full method and results are written up in the research paper ([`web/public/fang-research-paper.pdf`](web/public/fang-research-paper.pdf)), with a one-page summary ([`web/public/fang-one-page.pdf`](web/public/fang-one-page.pdf)). Their sources are in `paper/`.
+The full method and results are written up in the research paper ([`web/public/fang-research-paper.pdf`](web/public/fang-research-paper.pdf)), with a one-page summary ([`web/public/fang-one-page.pdf`](web/public/fang-one-page.pdf)). Both use the IEEE conference template; the LaTeX sources are in `paper/ieee/` (build with `latexmk -pdf paper.tex`), and the paper's figures come from `FANG_FIGS=ieee python3 simulation/fang_sim.py`.
 
 ## Rebuild everything
 
