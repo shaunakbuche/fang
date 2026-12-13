@@ -1,7 +1,7 @@
 """Figures for fang_sim.py, drawn in the website's style.
 
 Rules: plain-language labels, direct labels instead of legends, nothing overlapping,
-the site's fonts (Lilita One, Atkinson Hyperlegible Next) and colours, and a "simulated" tag on
+the site's fonts (FANG Display, cut from Archivo, and Atkinson Hyperlegible Next) and colours, and a "simulated" tag on
 every figure because every number in them comes from a simulation.
 """
 import os
@@ -21,7 +21,7 @@ os.makedirs(FIG, exist_ok=True)
 for f in os.listdir(os.path.join(HERE, "fonts")):
     if f.endswith(".ttf"):
         font_manager.fontManager.addfont(os.path.join(HERE, "fonts", f))
-DISPLAY = "Lilita One"
+DISPLAY = "FANG Display"
 BODY = "Atkinson Hyperlegible Next"
 
 PAPER, INK, INK2, RULE = "#FFFCF2", "#0E1A40", "#4A5578", "#E6DFCB"

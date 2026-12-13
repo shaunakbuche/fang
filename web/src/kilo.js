@@ -42,8 +42,8 @@ export class Kilo {
     const stageOk = fr.bottom > nav.bottom + (narrow ? 140 : 220) && fr.top < innerHeight - 200;
     if (stageOk) {
       this.mode = 'stage';
-      const c = this.getCup(fr);
-      const cx = c ? c.x : fr.left + fr.width / 2, cy = c ? c.y : fr.top + fr.height / 2;
+      const c = this.getCup(fr), ok = c && Number.isFinite(c.x) && Number.isFinite(c.y);   // the 3D cup can report NaN before its first frame
+      const cx = ok ? c.x : fr.left + fr.width / 2, cy = ok ? c.y : fr.top + fr.height / 2;
       const top = Math.max(fr.top, nav.bottom + 12), bottom = Math.min(fr.bottom, innerHeight);
       const rx = Math.min(fr.width * 0.36, 250), ry = Math.min((bottom - top) * 0.3, 170);
       this.orbit += dt * (story > 2.9 && story < 3.9 ? 1.5 : 0.75);
@@ -89,12 +89,16 @@ export class Kilo {
       this.vy += ((ty - this.y) * k - this.vy * c) * h;
       this.x += this.vx * h; this.y += this.vy * h;
     }
+    if (!Number.isFinite(this.x + this.y + this.vx + this.vy)) { this.x = tx; this.y = ty; this.vx = this.vy = 0; }   // never stay stuck on a bad value
     this.scale += (ts - this.scale) * (1 - Math.exp(-dt * 5));
-    // heading follows velocity; parked/landed she points right with a little wiggle
+    // heading
     const sp = Math.hypot(this.vx, this.vy);
     let want;
-    if (this.mode === 'hangar' || this.mode === 'land') want = Math.sin(this.t * 1.7) * 0.06;
-    else if (sp > 25) want = Math.atan2(this.vy, this.vx);
+    // moving: nose along the velocity, always. Parked in the header she faces right; on the footer runway
+    // she arrives from the right, so she rolls out and stops facing left, the way she landed.
+    if (sp > 45) want = Math.atan2(this.vy, this.vx);
+    else if (this.mode === 'hangar') want = Math.sin(this.t * 1.7) * 0.06;
+    else if (this.mode === 'land') want = Math.PI + Math.sin(this.t * 1.7) * 0.06;
     else want = this.h + angDiff(this.h, -Math.PI / 2) * 0.02;
     const d = angDiff(this.h, want);
     const prevH = this.h;
