@@ -1,7 +1,15 @@
-// Comic sky: three parallax cloud layers and a sun. Each layer moves as one composited transform.
-const CLOUD = (w, ink) => `<svg viewBox="0 0 220 100" style="width:${w}px"><path d="M30 86q-26 0-26-22 0-20 24-22 2-26 32-28 18-12 40 2 14-14 38-2 24 0 30 22 30 2 30 26 0 24-28 24z" fill="#fff" ${ink ? 'stroke="#0E1A40" stroke-width="4" stroke-linejoin="round"' : ''}/>${ink ? '<path d="M58 60q10-10 24-4M128 50q12-8 22 0" fill="none" stroke="#CDEFFF" stroke-width="5" stroke-linecap="round"/>' : ''}</svg>`;
-const SUN = `<svg viewBox="-60 -60 120 120"><g stroke="#0E1A40" stroke-width="3.5" stroke-linejoin="round">${Array.from({ length: 12 }, (_, i) =>
-  `<path d="M0 -56 L7 -38 L-7 -38 Z" fill="#FFB000" transform="rotate(${i * 30})"/>`).join('')}<circle r="32" fill="#FFD23F"/></g><path d="M-12 4q12 12 24 0" stroke="#0E1A40" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-11" cy="-8" r="3.5" fill="#0E1A40"/><circle cx="11" cy="-8" r="3.5" fill="#0E1A40"/></svg>`;
+// Sky: three parallax layers of soft clouds and a sun glow. Each layer moves as one composited transform.
+// Soft cumulus: overlapping puffs with a sunlit top and a cool, shaded base (no ink lines).
+let cid = 0;
+const CLOUD = (w, near) => {
+  const id = 'cg' + (cid++);
+  const puffs = [[52, 64, 30], [86, 48, 38], [128, 44, 34], [160, 60, 28], [108, 70, 34], [70, 74, 26], [146, 76, 24], [32, 78, 18], [184, 78, 18]];
+  return `<svg viewBox="0 0 220 110" style="width:${w}px;overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7FBFF"/><stop offset="1" stop-color="${near ? '#C9DDF2' : '#D9E8F7'}"/></linearGradient></defs>
+    <g fill="url(#${id})">${puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}<rect x="30" y="70" width="160" height="26" rx="13"/></g>
+    <g fill="#FFFFFF" opacity=".75">${puffs.slice(0, 4).map(([x, y, r]) => `<circle cx="${x - r * .22}" cy="${y - r * .3}" r="${r * .55}"/>`).join('')}</g></svg>`;
+};
+const SUN = `<svg viewBox="-60 -60 120 120"><defs><radialGradient id="sunG"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".22" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FFE38A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs><circle r="60" fill="url(#sunG)"/><circle r="17" fill="#FFFBEA"/></svg>`;
 
 export function initSky(el, { count = 12 } = {}) {
   const layers = [

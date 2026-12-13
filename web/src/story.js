@@ -27,7 +27,7 @@ export class Story {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
-    addLights(this.scene);
+    addLights(this.scene, this.renderer);
     this.camera = new THREE.PerspectiveCamera(30, 1, 2, 3000);
     this.cpos = new THREE.Vector3(); this.ctgt = new THREE.Vector3();
     this.sfxState = {};
@@ -53,7 +53,7 @@ export class Story {
   buildEffects() {
     const s = this.scene;
     // fuel column
-    this.fuel = new THREE.Mesh(new THREE.CylinderGeometry(35, 35, 1, 48, 1, true), toon('#FFE08A', 0.5));
+    this.fuel = new THREE.Mesh(new THREE.CylinderGeometry(35, 35, 1, 48, 1, true), toon('#FFD98A', 0.5));
     this.fuel.material.side = THREE.DoubleSide;
     this.fuelTop = new THREE.Mesh(new THREE.CircleGeometry(35, 48), toon('#FFF0B8', 0.75));
     this.fuelTop.rotation.x = -Math.PI / 2;
@@ -95,6 +95,7 @@ export class Story {
     const hullMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
     const hull = new THREE.InstancedMesh(geo, hullMat, n);
     for (const m of [mesh, hull]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; this.scene.add(m); }
+    hull.visible = false;   // studio look: no ink hulls
     const data = [];
     for (let i = 0; i < n; i++) {
       const r = Math.sqrt(Math.random()) * 30, th = Math.random() * 6.283;
@@ -192,9 +193,9 @@ export class Story {
     if (P.light_pipe) { P.light_pipe.material.emissive.set(col); P.light_pipe.material.emissiveIntensity = on; }
     this.answer = on > 0.5 ? idx : -1;
 
-    this.sfx('blub', 'blub!', t > 2.3 && t < 2.95, SUMP.clone().add(new THREE.Vector3(-18, 14, 0)), -8);
-    this.sfx('zap', 'ZAP!', t > 3.05 && t < 3.85, new THREE.Vector3(-26, -8, 10), -10);
-    this.sfx('ping', 'ping!', t > 4.05, this.statusPos.clone().add(new THREE.Vector3(14, 20, 0)), 8);
+    this.sfx('blub', 'Water settles', t > 2.3 && t < 2.95, SUMP.clone().add(new THREE.Vector3(-18, 14, 0)), -8);
+    this.sfx('zap', 'UV light on', t > 3.05 && t < 3.85, new THREE.Vector3(-26, -8, 10), -10);
+    this.sfx('ping', 'Result', t > 4.05, this.statusPos.clone().add(new THREE.Vector3(14, 20, 0)), 8);
     this.renderer.render(this.scene, this.camera);
   }
 

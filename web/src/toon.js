@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export const INK = new THREE.Color('#0E1A40');
+export const STUDIO = true;
 let grad;
 export function gradientMap() {
   if (grad) return grad;
@@ -13,16 +14,20 @@ export function gradientMap() {
   return grad;
 }
 
+// Studio look (was toon): physically based plastic, glass for see-through parts; lit by an environment map.
 export function toon(color, opacity = 1) {
-  const m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: gradientMap(), transparent: true, opacity });
+  const glass = opacity < 1;
+  const m = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(color), transparent: true, opacity: glass ? Math.min(.42, opacity * .9) : opacity,
+    roughness: glass ? .05 : .4, metalness: 0, clearcoat: glass ? 1 : .35, clearcoatRoughness: glass ? .05 : .32, envMapIntensity: glass ? 1.5 : 1, ior: 1.5, specularIntensity: glass ? 1 : .6 });
   m.depthWrite = opacity >= 1;
-  m.userData.base = opacity;
+  m.userData.base = m.opacity;
   return m;
 }
 
 // Inverted hull: a back-face copy pushed out along smooth normals, drawn in ink.
 const hullCache = new WeakMap();
 export function outline(mesh, width = 0.5) {
+  if (STUDIO) return null;
   let g = hullCache.get(mesh.geometry);
   if (!g) {
     g = new THREE.BufferGeometry();
@@ -58,6 +63,7 @@ export function setOpacity(mesh, k) {
 
 // Glass parts: crisp ink edges instead of a hull (a hull would show through the glass as a solid block).
 export function inkEdges(mesh, angle = 35) {
+  if (STUDIO) return null;
   const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, angle), new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.85 }));
   l.name = mesh.name + '_ink';
   l.raycast = () => {};

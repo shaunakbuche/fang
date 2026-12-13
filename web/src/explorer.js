@@ -41,7 +41,7 @@ export class Explorer {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
-    addLights(this.scene);
+    addLights(this.scene, this.renderer);
     this.camera = new THREE.PerspectiveCamera(32, 1, 2, 4000);
     this.camera.position.set(250, 170, 260);
     this.controls = new OrbitControls(this.camera, this.canvas);

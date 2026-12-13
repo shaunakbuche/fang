@@ -8,6 +8,7 @@ import { Kilo } from './kilo.js';
 import { initPcb } from './pcb.js';
 import { Cockpit, TOUCHDOWN, track } from './cockpit.js';
 import { Displays } from './displays.js';
+import { FlightView } from './flight3d.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, el = document) => el.querySelector(s);
@@ -98,12 +99,15 @@ const gSec = $('#top'), gStage = $('#gStage'), gBeats = $$('.g-beats li'), gTick
 const gClock = $('#gClock'), fpShake = $('#fpShake'), gScroll = $('.g-scroll'), fpDus = $('#fpDus');
 const displays = new Displays(fpDus, track());
 const skyEl = $('#sky'), night = $('#night');
-const cockpit = new Cockpit($('#fpView'));
+// the outside: WebGL (bloom, haze, lit runway), or the 2D light renderer if WebGL is unavailable
+let flight = null, cockpit;
+try { flight = new FlightView($('#fpView')); cockpit = new Cockpit(null); } catch (e) { flight = null; cockpit = new Cockpit($('#fpView')); }
 const BEAT_AT = [0, .23, .4, .55, .8], ANSWER_AT = .94;   // takeoff, surge, MAYDAY, the cause, landing
 const hudTxt = ['', '', ''];
-let gBeat = 0, nightOp = -1, gWasLive = true, gAns = false, gFly = false, gWarn = false, lastP = -1, lastT = 0, lastBank = 0;
+let idleTick = 0, gBeat = 0, nightOp = -1, gWasLive = true, gAns = false, gFly = false, gWarn = false, lastP = -1, lastT = 0, lastBank = 0;
 function buildHero() {
-  cockpit.resize(gStage.clientWidth || innerWidth, gStage.clientHeight || innerHeight);
+  const sw = gStage.clientWidth || innerWidth, sh = gStage.clientHeight || innerHeight;
+  if (flight) flight.resize(sw, sh); else cockpit.resize(sw, sh);
   const w = fpDus.clientWidth, h = fpDus.clientHeight, n = w < 560 ? 2 : w < 900 ? 3 : 5;
   displays.resize(w, h, n); lastP = -1;
 }
@@ -124,10 +128,11 @@ function gatwick(r, time) {
   if (shake) fpShake.style.transform = `translate3d(${(Math.sin(time * 53) * 3 * shake).toFixed(1)}px, ${(Math.cos(time * 41) * 2.5 * shake).toFixed(1)}px, 0)`;
   else if (fpShake.style.transform) fpShake.style.transform = '';
   const strobes = p > .7 && p < .9, banking = Math.abs(cockpit.bankDelta || 0) > .0003;
-  if (p === lastP && !strobes && !banking && !(p > .25 && p < .6)) return;
+  const busy = p !== lastP || strobes || banking || (p > .25 && p < .6);
+  if (!busy && !(flight && (idleTick = (idleTick + 1) % 3) === 0)) return;   // idle: the 3D view still runs its traffic at 20 fps
   lastP = p;
   const s = cockpit.state(p, dt);
-  cockpit.render(p, time, s);
+  if (flight) flight.render(s, p, time); else cockpit.render(p, time, s);
   // instruments: the clock on the glareshield; PFD, ND and engine display on the panel
   displays.render(p, time, s);
   const clk = '00:' + String(Math.round(9 + 11 * Math.min(1, p / TOUCHDOWN))).padStart(2, '0');

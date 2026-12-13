@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { loadGLTF, loadTexture } from './assets.js';
 import { toon, outline, inkEdges } from './toon.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // Explainer colours (the real product is black acetal; colour blocks make the parts readable)
 export const PARTS = {
@@ -37,6 +38,11 @@ export async function buildCup() {
     const p = PARTS[o.name];
     if (!p) { o.visible = false; continue; }
     o.material = toon(p.color, p.opacity ?? 1);
+    const M = o.material;   // finish by part: steel pins, brass probe, rubber seals, satin housings
+    if (o.name === 'electrodes_316L') Object.assign(M, { metalness: 1, roughness: .22, clearcoat: 0 });
+    if (o.name === 'drain_probe') Object.assign(M, { metalness: .85, roughness: .3, clearcoat: 0 });
+    if (o.name.includes('oring')) Object.assign(M, { roughness: .75, clearcoat: 0, specularIntensity: .3 });
+    if (o.name === 'fused_silica_window') Object.assign(M, { opacity: .55, roughness: .02, clearcoat: 1, envMapIntensity: 2 });
     o.userData.baseY = o.position.y;
     o.userData.explode = p.explode;
     if ((p.opacity ?? 1) < 1) inkEdges(o); else outline(o, p.ink);
@@ -55,9 +61,11 @@ export async function buildCup() {
     const c = o.material.color ? o.material.color.clone() : new THREE.Color('#888');
     const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h, Math.min(1, hsl.s * 1.15), Math.min(0.75, hsl.l * 1.25 + 0.06));
     o.material = toon(c);
+    o.material.roughness = .55; o.material.clearcoat = 0;
   });
   board.add(b);
-  const top = new THREE.Mesh(new THREE.CircleGeometry(35, 96), new THREE.MeshToonMaterial({ map: tex, transparent: true }));
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const top = new THREE.Mesh(new THREE.CircleGeometry(35, 96), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .45, metalness: .1 }));
   top.rotation.x = -Math.PI / 2;
   top.position.y = 1.63;
   board.add(top);
@@ -67,7 +75,15 @@ export async function buildCup() {
   board.position.y = -8.1;
   board.userData.baseY = -8.1;
   root.add(board);
-  return { root, parts, board };
+  // soft contact shadow under the cup
+  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d');
+  const gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(14,26,64,.42)'); gr.addColorStop(.55, 'rgba(14,26,64,.16)'); gr.addColorStop(1, 'rgba(14,26,64,0)');
+  sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.scale.set(size.x * 1.5, size.z * 1.5, 1); shadow.position.set(0, box.min.y - .6, 0); shadow.renderOrder = -1;
+  root.add(shadow);
+  return { root, parts, board, shadow };
 }
 
 export function applyExplode(cup, e) {
@@ -75,8 +91,13 @@ export function applyExplode(cup, e) {
   cup.board.position.y = cup.board.userData.baseY + BOARD_EXPLODE * EXPLODE_SCALE * e;
 }
 
-export function addLights(scene) {
-  scene.add(new THREE.HemisphereLight('#ffffff', '#9fb6d9', 1.4));
-  const key = new THREE.DirectionalLight('#ffffff', 2.4); key.position.set(140, 260, 180); scene.add(key);
-  const fill = new THREE.DirectionalLight('#fff3c4', 0.8); fill.position.set(-200, 80, -120); scene.add(fill);
+// Studio lighting: a soft room for reflections, a warm key, a cool rim; filmic tone mapping.
+export function addLights(scene, renderer) {
+  if (renderer) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
+  }
+  scene.add(new THREE.HemisphereLight('#ffffff', '#9fb6d9', .55));
+  const key = new THREE.DirectionalLight('#fff4e6', 2.2); key.position.set(140, 260, 180); scene.add(key);
+  const rim = new THREE.DirectionalLight('#bfe0ff', 1.4); rim.position.set(-220, 120, -200); scene.add(rim);
 }

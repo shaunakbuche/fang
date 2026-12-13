@@ -1004,3 +1004,13 @@ details.src .sources { margin-top: 18px; }
   .team .person ul.xp.fang-list, .team .person-body > p:last-child { grid-column: 1 / -1; }
   .team .person ul.xp.fang-list { margin: 14px 0 10px; }
 }
+
+/* story effects as clean labels (was comic lettering) */
+.sfx b { font: 700 clamp(13px, 1.1vw, 15px)/1 var(--body); color: var(--ink); -webkit-text-stroke: 0; text-shadow: none; background: rgba(255, 254, 249, .92); border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 12px; box-shadow: 0 6px 18px rgba(14, 26, 64, .18); }
+
+/* Kilo: softer shadow; prop disc spins instead of flapping */
+.kilo-shadow { background: radial-gradient(closest-side, rgba(14, 26, 64, .22), rgba(14, 26, 64, 0)); }
+.kilo-prop { animation: propspin .12s linear infinite; transform-origin: 85px 48px; transform-box: view-box; }
+@keyframes propspin { from { transform: scaleY(1); } 50% { transform: scaleY(.88); } to { transform: scaleY(1); } }
+.kilo svg { filter: drop-shadow(0 1px 1px rgba(14, 26, 64, .25)); }
+.sun { width: 220px; height: 220px; } .sun svg { animation: none; }

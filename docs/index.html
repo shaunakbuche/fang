@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
 <link rel="preload" href="./models/cup.glb" as="fetch" crossorigin>
-  <script type="module" crossorigin src="./assets/index-D56CJ4J0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CX3AWTDA.css">
+  <script type="module" crossorigin src="./assets/index-BlrovsML.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcHpOem7.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,16 +67,24 @@
 <div class="kilo-shadow" id="kiloShadow" aria-hidden="true"></div>
 <button class="kilo" id="kiloPlane" aria-label="Kilo the plane. Click to hear what she says.">
   <svg viewBox="0 0 96 96" aria-hidden="true">
+    <defs>
+      <linearGradient id="kWing" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6EDF7"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E8"/></linearGradient>
+      <linearGradient id="kBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#E8B21E"/></linearGradient>
+      <linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDEFFF"/><stop offset=".5" stop-color="#5BB8F0"/><stop offset="1" stop-color="#2D6FA8"/></linearGradient>
+      <radialGradient id="kProp"><stop offset="0" stop-color="#0E1A40" stop-opacity=".05"/><stop offset=".8" stop-color="#0E1A40" stop-opacity=".22"/><stop offset="1" stop-color="#0E1A40" stop-opacity="0"/></radialGradient>
+    </defs>
     <g class="kilo-body">
-      <path d="M14 38h12l2 20H14z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3.2" stroke-linejoin="round"/>
-      <rect x="42" y="6" width="15" height="84" rx="7" fill="#FFFFFF" stroke="#0E1A40" stroke-width="3.2"/>
-      <path d="M16 44.5 70 43q12 1.5 12 5t-12 5l-54-1.5z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3.2" stroke-linejoin="round"/>
-      <path d="M60 44.2h9q4 .8 4 3.8t-4 3.8h-9z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="2.4"/>
-      <circle cx="49.5" cy="9.5" r="3.4" fill="#FF4B3E" stroke="#0E1A40" stroke-width="2"/>
-      <circle cx="49.5" cy="86.5" r="3.4" fill="#2EC97F" stroke="#0E1A40" stroke-width="2"/>
-      <path d="M22 48h26" stroke="#FF4B3E" stroke-width="3" stroke-linecap="round"/>
+      <path d="M13 39h12.5l2 18H13z" fill="url(#kBody)" stroke="#0E1A40" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="42" y="6" width="15" height="84" rx="7" fill="url(#kWing)" stroke="#0E1A40" stroke-width="2"/>
+      <path d="M44 12h11M44 84h11" stroke="#AFC0D8" stroke-width="1.4"/>
+      <path d="M15 44.5 70 43q12 1.5 12 5t-12 5l-55-1.5z" fill="url(#kBody)" stroke="#0E1A40" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 46.4 68 45.4" stroke="#FFF3B8" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+      <path d="M60 44.4h9q4 .8 4 3.6t-4 3.6h-9z" fill="url(#kGlass)" stroke="#0E1A40" stroke-width="1.6"/>
+      <path d="M62 45.6h5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+      <circle cx="49.5" cy="9.5" r="2.6" fill="#FF4B3E"/><circle cx="49.5" cy="86.5" r="2.6" fill="#2EC97F"/>
+      <path d="M22 48h24" stroke="#FF4B3E" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <g class="kilo-prop"><ellipse cx="85" cy="48" rx="2.6" ry="15" fill="#0E1A40" opacity=".35"/></g>
+    <g class="kilo-prop"><ellipse cx="85" cy="48" rx="3" ry="15" fill="url(#kProp)"/><path d="M85 35v26" stroke="#0E1A40" stroke-width="1.4" opacity=".35" stroke-linecap="round"/></g>
   </svg>
 </button>
 <div class="bubble" id="bubble" role="status" aria-live="polite"></div>

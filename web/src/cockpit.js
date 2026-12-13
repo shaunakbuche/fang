@@ -31,9 +31,9 @@ const COL = [[255, 246, 222], [255, 176, 72], [120, 160, 255], [60, 230, 120], [
 const WHITE = 0, SODIUM = 1, BLUE = 2, GREEN = 3, RED = 4, WARM = 5, COOL = 6;
 
 export class Cockpit {
-  constructor(canvas) {
-    this.c = canvas; this.ctx = canvas.getContext('2d', { alpha: false });
-    this.buildWorld(); this.bank = 0; this.lastKey = '';
+  constructor(canvas) {                 // canvas = null: flight maths only (the WebGL view draws the world)
+    this.c = canvas; this.bank = 0; this.lastKey = '';
+    if (canvas) { this.ctx = canvas.getContext('2d', { alpha: false }); this.buildWorld(); }
   }
   buildWorld() {
     const P = [], add = (x, y, z, col, I = 1) => P.push(x, y, z, col, I);
@@ -92,6 +92,7 @@ export class Cockpit {
     });
   }
   resize(w, h) {
+    if (!this.c) return;
     const dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.25);
     this.W = w; this.H = h; this.dpr = dpr;
     this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
