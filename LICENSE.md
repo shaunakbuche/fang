@@ -2,7 +2,7 @@
 
 Copyright © 2026 Shaunak Buche and Vishesh Sood. All rights reserved.
 
-FANG is not open source. The design files, firmware, scripts, documentation, figures and website in this repository are shared so that judges, partners and advisors can review the work. No licence is granted to copy, modify, manufacture, sell or distribute FANG or any part of it without written permission from the authors.
+FANG is not open source. The design files, firmware, scripts, documentation, figures and website in this repository are shared so that partners and advisors can review the work. No licence is granted to copy, modify, manufacture, sell or distribute FANG or any part of it without written permission from the authors.
 
 Patent rights are reserved. A US provisional patent application is planned.
 

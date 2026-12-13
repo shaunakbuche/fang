@@ -140,12 +140,12 @@
       }
     ]
   },
-  "budget_to_summit": {
+  "budget_to_prototype": {
     "prototype": 525.18,
     "bench_test_supplies": 600,
     "provisional_patent": 65,
     "hosting": 240
   },
-  "budget_to_summit_total": 1430.18,
+  "budget_to_prototype_total": 1430.18,
   "first_batch_cash": 12680
 }

@@ -284,7 +284,7 @@ R["network"] = dict(sources=n_src, aircraft=n_air, p_positive_from_bad_source=p_
 plots.network(post_example, bad)
 
 # ============================================================================
-# 6. ECONOMICS (same assumptions as the Lean Canvas)
+# 6. ECONOMICS (same assumptions as design/cost-model.md)
 # ============================================================================
 kit = 136.54                 # $ per lab culture test kit incl. shipping
 aircraft, tanks, flight_days = 20, 3, 200

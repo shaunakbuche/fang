@@ -6,7 +6,7 @@ Website: **https://shaunakbuche.github.io/fang/**
 
 Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, yellow or red.
 
-Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche and Vishesh Sood.
+By Shaunak Buche and Vishesh Sood.
 
 ---
 
@@ -18,10 +18,10 @@ Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche and Vishesh 
 | [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
 | [`firmware/`](firmware) | Portable C measurement core + ESP-IDF application for the ESP32-S3 | Core **21/21 host unit tests pass**; ESP32 build not yet run |
-| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model and three-year plan, Conrad evidence map, Innovation Brief draft, judge feedback applied | |
+| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model and three-year plan, planning documents | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
-| [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and pitch work | Reference |
+| [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and business work | Reference |
 
 ## Headline numbers
 

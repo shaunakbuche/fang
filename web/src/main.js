@@ -103,7 +103,7 @@ sayAt('.ground', 'Touchdown!', false);
 // ------------------------------------------------------------ hero intro (the one orchestrated moment)
 if (!reduced) {
   gsap.from('.hero h1 .line', { y: 70, rotate: -6, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(2.2)', delay: 0.1 });
-  gsap.from('.hero .lede, .hero .cta, .hero .kicker', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, delay: 0.45, ease: 'power2.out' });
+  gsap.from('.hero .lede, .hero .cta, .hero .stickers', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, delay: 0.45, ease: 'power2.out' });
   gsap.from('.stickers li', { scale: 0, rotate: -20, duration: 0.5, stagger: 0.08, delay: 0.75, ease: 'back.out(3)' });
 }
 

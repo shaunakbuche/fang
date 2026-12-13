@@ -4,9 +4,8 @@ Parts cost comes from hardware/outputs/cost_summary.json (qty 1 and qty 1,000 qu
 interpolated between them on a power-law learning curve. Everything marked ESTIMATE is our
 own number, to be replaced with a real quote.
 
-Judges' feedback on an earlier plan said early runs cost 2-4x the volume price, QA and
-calibration are easy to under-count, international shipping lands nearer $4-8 a unit, and
-tooling is often missing. Each of those has its own line here.
+Early runs cost 2-4x the volume price, QA and calibration are easy to under-count,
+international shipping lands nearer $4-8 a unit, and tooling is often missing. Each of those has its own line here.
 
 Run: python3 design/business_plan.py  ->  prints the tables and writes design/business_plan.json
 """
@@ -79,7 +78,7 @@ cum = 0
 for r in base:
     cum += r["operating_result"]; r["cumulative_result"] = cum
 
-to_summit = dict(prototype=PARTS_Q1, bench_test_supplies=600, provisional_patent=65, hosting=240)
+to_prototype = dict(prototype=PARTS_Q1, bench_test_supplies=600, provisional_patent=65, hosting=240)
 first_batch = round(CUPS[0] * unit_cost(CUPS[0], 1))
 out = dict(
     assumptions=dict(avg_cup_price=round(avg_price(), 2), aircraft_per_cup=AIRCRAFT_PER_CUP, learning_exponent=round(b, 4),
@@ -87,7 +86,7 @@ out = dict(
                      warranty_reserve=WARRANTY_RESERVE, sub_cost_share=SUB_COST_SHARE,
                      fleet_pack=dict(discount=FLEET_PACK_DISCOUNT, share=FLEET_PACK_SHARE), fixed_costs=FIXED),
     years=base, downside=dict(case=DOWNSIDE, years=down),
-    budget_to_summit=to_summit, budget_to_summit_total=round(sum(to_summit.values()), 2), first_batch_cash=first_batch)
+    budget_to_prototype=to_prototype, budget_to_prototype_total=round(sum(to_prototype.values()), 2), first_batch_cash=first_batch)
 json.dump(out, open(os.path.join(HERE, "business_plan.json"), "w"), indent=2)
 
 if __name__ == "__main__":
@@ -99,4 +98,4 @@ if __name__ == "__main__":
     print("downside (half the cups, 3 aircraft per cup):")
     for r in down:
         print(f"Y{r['year']}: {r['cups']:>5} cups  rev ${r['revenue']:,}  GP ${r['gross_profit']:,}  result ${r['operating_result']:,}")
-    print("budget to Summit", out["budget_to_summit_total"], "| first batch cash", first_batch)
+    print("budget to first prototype", out["budget_to_prototype_total"], "| first batch cash", first_batch)
