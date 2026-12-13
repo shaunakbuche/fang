@@ -18,7 +18,7 @@ By Shaunak Buche and Vishesh Sood.
 | [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
 | [`firmware/`](firmware) | Portable C measurement core + ESP-IDF application for the ESP32-S3 | Core **21/21 host unit tests pass**; ESP32 build not yet run |
-| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model and three-year plan, planning documents | |
+| [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
 | [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and business work | Reference |

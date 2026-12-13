@@ -2,6 +2,25 @@
 
 Turns every SIMULATED number in [`validation-report.md`](validation-report.md) into a measured one. Organisms are BSL-1 only. Fuel work happens in a ventilated area with no ignition sources, in small volumes.
 
+## Quick proof before 7 January 2027
+
+The full rev A board is built in January. These four tests need no FANG board and give the first MEASURED results. Do them with an adult present, ideally in a school or university lab.
+
+**Safety first.** 280 nm UV-C burns eyes and skin: keep the LED inside a closed box, wear UV-blocking glasses, never look at it. Kerosene or Jet A: under 50 mL at a time, good airflow, nothing that sparks, a closed metal can for waste. Use only BSL-1 organisms (baker's yeast, *E. coli* K-12, *Bacillus subtilis*), and bleach everything after.
+
+| # | Test | What you need | Steps | What it proves | Pass |
+|---|---|---|---|---|---|
+| Q1 | Water pins | Two stainless (316) screws 5 mm apart in a plastic lid; a multimeter; kerosene or Jet A; tap water; salt water | Measure resistance between the pins in dry fuel, then with 0.1, 0.5 and 1 mL of water added and settled. 10 repeats each. Photograph the meter. | Water is easy to tell from fuel electrically | Fuel reads open (over limit) every time; any water reads under 1 MΩ |
+| Q2 | Glow spectra (university fluorometer) | A lab spectrofluorometer with quartz cuvettes; L-tryptophan; yeast or *E. coli* K-12 at known counts | Excite at 280 nm, record emission 300–450 nm for: clean water; tryptophan at 1, 10, 100 µg/L; yeast or bacteria at 3–4 dilutions | The microbe glow is there and grows with the count | Straight-line response; record the smallest count that stands above clean water |
+| Q3 | Fuel's own glow | As Q2, plus water shaken with kerosene or Jet A for 1 hour, then separated | Record the same spectra for fuel-contacted water, alone and with tryptophan or microbes added | Jet fuel glows where microbes do, and the 350/380 nm ratio tells them apart | Ratio for fuel-water and for microbes differs by at least 3×; two-colour estimate within ±30% of the added amount |
+| Q4 | Cup mock-up | 3D-printed cup shell (from `mechanical/`), clear window insert | Drain water-in-fuel into it and film the water sliding onto the window | The cone floor collects the water where the sensor reads | Water covers the window within 30 seconds |
+
+**Report.** Save raw numbers as CSV in `bench/`, one plot per test, and a photo of each setup. On the website, change the matching line from "planned" to "measured" and add the plot.
+
+**Who can help with Q2 and Q3.** A chemistry or biology teacher, or a university lab with a spectrofluorometer (we plan to ask our Georgia Tech and Emory contacts). One afternoon covers both.
+
+## Full rev A plan (January–February 2027)
+
 | # | Test | Method | Equipment | Pass criterion |
 |---|---|---|---|---|
 | B1 | Power rails | Measure at TP1–TP4 on battery, USB and battery+USB; load-step the 3V3 rail with Wi-Fi TX | DMM, scope | 3V3 within ±3%, 3V3A ripple < 50 µV rms, VLED 9.0 ± 0.3 V |
