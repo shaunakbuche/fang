@@ -1,0 +1,193 @@
+{
+ "optics_band_fractions": {
+  "trp_350": 0.09613313865858837,
+  "trp_380": 0.03827304105659318,
+  "fuel_350": 0.0682457099537146,
+  "fuel_380": 0.0070716668708615755,
+  "trp_ratio_380_350": 0.39812536645160224,
+  "fuel_ratio_380_350": 0.10362067997618753
+ },
+ "optics": {
+  "params": {
+   "led_mW": 13.5,
+   "led_nm": 280.0,
+   "coupling": [
+    0.3,
+    0.6
+   ],
+   "trp_per_cell": 12000000.0,
+   "eps_trp": 5600.0,
+   "qy_trp": [
+    0.08,
+    0.2
+   ],
+   "depth_cm": 0.3,
+   "A_bg_280": [
+    0.05,
+    0.6
+   ],
+   "resp_350": 0.17,
+   "resp_380": 0.2,
+   "area_350_mm2": 5.7,
+   "area_380_mm2": 1.2,
+   "dist_mm": 7.0,
+   "filt_T": 0.5,
+   "filt_fwhm": 10.0,
+   "stray": [
+    0.0001,
+    0.001
+   ],
+   "od": 4.0,
+   "Rf": 100000000.0,
+   "T_int_s": 20.0,
+   "T_K": 300.0,
+   "naph_mgL": [
+    0.1,
+    2.0
+   ],
+   "eps_naph": 5600.0,
+   "qy_naph": 0.23
+  },
+  "photons_into_sample_per_s_median": 8565495196698209.0,
+  "signal_350_fA_per_1e4_cells_mL": {
+   "5": 31.912752607044606,
+   "50": 60.29520940653343,
+   "95": 104.9780634059226
+  },
+  "noise_350_fA_rms": {
+   "5": 2.2612545789489533,
+   "50": 2.2650653920904844,
+   "95": 2.276510101660195
+  },
+  "tia_johnson_fA_per_rtHz": 12.873228033403276,
+  "lod_clean_water_cells_mL": {
+   "5": 647.7305338922379,
+   "50": 1127.7821163949252,
+   "95": 2131.19708327825
+  },
+  "lod_single_colour_with_fuel_cells_mL": {
+   "5": 30185763.941564634,
+   "50": 126146306.22595344,
+   "95": 522606444.6877732
+  },
+  "lod_two_colour_with_fuel_cells_mL": {
+   "5": 1593152.7783432268,
+   "50": 6657645.086814066,
+   "95": 27581656.82149065
+  },
+  "improvement_two_colour_vs_single_median": 18.94758650859822,
+  "literature_anchor": "Low-cost 280/350 nm TLF sensor: LOD 1.4e3 CFU/mL in drinking water (Sensors 2018, 18, 2210)"
+ },
+ "impedance": {
+  "cell_constant_per_m": 328.4062092737803,
+  "z_1kHz_fresh_water_ohm": 34724.54772172658,
+  "z_1kHz_salty_water_ohm": 6548.836912392734,
+  "z_1kHz_jetA_ohm": 2843782251.0043955,
+  "fuel_to_water_ratio_1kHz": 81895.44393187553,
+  "orders_of_magnitude_separation": 4.9132597414394885,
+  "window_covered_at_mL": 0.11,
+  "electrodes_wet_at_mL": 1.08
+ },
+ "growth": {
+  "fang_lod_conservative_cells_mL": 6657645.086814066,
+  "biomass_factor": "10-100 (log-uniform), assumption",
+  "heavy_threshold": 1000000.0,
+  "doubling_days": "1-5 (log-uniform)",
+  "caught_before_heavy": {
+   "annual kit": 0.05765,
+   "monthly kit": 0.6375,
+   "FANG, conservative": 0.0,
+   "FANG, realistic biomass": 0.86375
+  },
+  "days_from_onset_to_detection": {
+   "annual kit": {
+    "5": 39.08672554510115,
+    "50": 203.26590277200745,
+    "95": 367.6495694858792
+   },
+   "monthly kit": {
+    "5": 16.918016062933592,
+    "50": 35.44999598814159,
+    "95": 55.305396289671386
+   },
+   "FANG, conservative": {
+    "5": 21.686369982862903,
+    "50": 43.82545581338794,
+    "95": 89.72975802309084
+   },
+   "FANG, realistic biomass": {
+    "5": 16.027404427634323,
+    "50": 32.61353804645538,
+    "95": 67.99213543981203
+   }
+  },
+  "days_of_warning_before_heavy": {
+   "annual kit": {
+    "5": -326.5602021698277,
+    "50": -161.8308615348351,
+    "95": 2.985476773588922
+   },
+   "monthly kit": {
+    "5": -16.321996137004568,
+    "50": 5.015141827102752,
+    "95": 30.766290418917485
+   },
+   "FANG, conservative": {
+    "5": -17.19518330572372,
+    "50": -6.297766956739309,
+    "95": -1.94129557926011
+   },
+   "FANG, realistic biomass": {
+    "5": -1.6265249486157187,
+    "50": 3.8564675526412486,
+    "95": 15.035339735180742
+   }
+  },
+  "note": "Kits detect lower levels but only on the day they are used, plus ~4 days incubation."
+ },
+ "power": {
+  "energy_per_test_J": 23.48470588235294,
+  "breakdown_J": {
+   "UV LED (100 mA, 9 V boost, 50% duty)": 10.588235294117647,
+   "ESP32-S3 active, radio off": 9.31764705882353,
+   "BLE result sync": 1.3976470588235295,
+   "analog front end + ADC + AD5933": 1.9411764705882355,
+   "status LED": 0.24
+  },
+  "tests_per_charge": 241.05049594229035,
+  "standby_days": 260.4166666666667,
+  "days_per_charge_at_6_tests_per_day": 34.805549826782745
+ },
+ "network": {
+  "sources": 6,
+  "aircraft": 25,
+  "p_positive_from_bad_source": 0.25,
+  "false_positive": 0.04,
+  "days_to_99pct_identification": {
+   "5": 2.0,
+   "50": 5.0,
+   "95": 10.0
+  },
+  "identified_within_7_days": 0.8435
+ },
+ "economics": {
+  "kit_cost_per_test": 136.54,
+  "tests_per_year": 12000,
+  "kits_per_year_usd": 1638480.0,
+  "fang_year1_usd": 4099,
+  "fang_cost_per_test": 0.34158333333333335,
+  "times_cheaper": 399.72676262503046,
+  "single_aircraft_year1_cost_per_test": 1.1316666666666666,
+  "years_of_fang_per_avoided_100k_cleaning": 24.39619419370578
+ },
+ "circuit": {
+  "tia_dc_gain_ohm": 99999871.0,
+  "tia_bandwidth_Hz": 1678.80402,
+  "tia_peaking_dB": 0.0,
+  "tia_input_noise_fA_per_rtHz_at_1kHz": 13.503273199942326,
+  "led_current_mA": 100.199992,
+  "led_rise_10_90_us": 4.379657999999993,
+  "led_overshoot_pct": 0.060925154564884676,
+  "led_settling_1pct_us": 11.858321999999994
+ }
+}

@@ -41,3 +41,21 @@ The prototype cost is dominated by two catalogue bandpass filters ($175 for 350 
 - Kits at $136.54: $1,638,480/yr. FANG: $499 + 20 × $15 × 12 = $4,099/yr. So $0.34/test, ≈400× cheaper.
 - One aircraft, first year: ($499 + $180)/600 tests = $1.13/test (121×).
 - One heavy contamination: > $100k cleaning + 3–4 days on the ground, up to ~$2M (Ground Support Worldwide, 2020). One avoided cleaning = 24 years of FANG for that school.
+
+## Three-year plan (projection)
+
+From `design/business_plan.py` (writes `business_plan.json`). Assumptions: Year 1 starts July 2027; 5 aircraft per cup; 15% of cups sold at $899; subscription $15/aircraft/month with new aircraft joining evenly through the year; 10% of subscription revenue for hosting and support; build cost follows a power-law learning curve between the qty-1 ($525.18) and qty-1,000 ($107.40) parts quotes, plus $26 assembly and shipping.
+
+| | Year 1 | Year 2 | Year 3 |
+|---|---:|---:|---:|
+| Cups sold | 40 | 250 | 1,000 |
+| Aircraft on the network (end of year) | 200 | 1,450 | 6,450 |
+| Build cost per cup | $251 | $174 | $133 |
+| Revenue | $40,360 | $288,250 | $1,270,000 |
+| Gross margin | 71% | 80% | 84% |
+
+## Funding
+
+1. **To the Summit, $1,430:** $525 prototype, $600 bench-test supplies, $65 provisional patent (micro entity), $240 hosting.
+2. **First 40 cups, ~$10,000 of build cost:** covered by pilot-customer preorders ($499 each vs $251 build cost).
+3. **Rev B:** grants and seed, using field-trial data.

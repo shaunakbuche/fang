@@ -10,6 +10,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 src, out = sys.argv[1], sys.argv[2]
+STYLE = sys.argv[3] if len(sys.argv) > 3 else "black"
+MASK, CU = {"black": ([0.075, 0.085, 0.08], [0.13, 0.16, 0.145]), "green": ([0.06, 0.42, 0.25], [0.12, 0.55, 0.33])}[STYLE]
+SUFFIX = "" if STYLE == "black" else "-" + STYLE
 
 
 def load(name):
@@ -34,8 +37,8 @@ for side in ("F", "B"):
     yy, xx = np.mgrid[0:S, 0:S]
     inside = ((xx - S / 2) ** 2 + (yy - S / 2) ** 2) <= (r - 1) ** 2
     img = np.zeros((S, S, 4), np.float32)
-    mask_col = np.array([0.075, 0.085, 0.08])
-    cu_under = np.array([0.13, 0.16, 0.145])
+    mask_col = np.array(MASK)
+    cu_under = np.array(CU)
     gold = np.array([0.80, 0.64, 0.33])
     silk_col = np.array([0.90, 0.93, 0.90])
     rgb = np.ones((S, S, 3)) * mask_col
@@ -52,6 +55,6 @@ for side in ("F", "B"):
     name = "top" if side == "F" else "bottom"
     if side == "B":
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    im.save(os.path.join(out, f"fang-pcb-{name}.png"))
-    im.resize((1024, 1024), Image.LANCZOS).save(os.path.join(out, f"fang-pcb-{name}-1k.png"))
+    im.save(os.path.join(out, f"fang-pcb-{name}{SUFFIX}.png"))
+    im.resize((1024, 1024), Image.LANCZOS).save(os.path.join(out, f"fang-pcb-{name}{SUFFIX}-1k.png"))
     print("wrote", name, im.size)

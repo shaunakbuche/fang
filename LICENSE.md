@@ -1,6 +1,6 @@
 # Licences
 
-FANG is open hardware. Copyright © 2026 Shaunak Buche, Vedant Kalipatnapu, Vishwa Rajan, Vedant Mehta.
+FANG is open hardware. Copyright © 2026 Shaunak Buche and Vishesh Sood.
 
 | Part of the repository | Licence | SPDX |
 |---|---|---|

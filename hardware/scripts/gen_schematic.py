@@ -269,7 +269,7 @@ sch = Schematic.create_new()
 sch.version, sch.generator = "20211014", "eeschema"
 sch.paper = PageSettings(paperSize="A3")
 sch.titleBlock = TitleBlock(title="FANG main board (Fuel Analysis of Nascent Growth)", date="2026-12-12",
-                            revision="A", company="FANG team: Shaunak Buche, Vedant Kalipatnapu, Vishwa Rajan, Vedant Mehta",
+                            revision="A", company="FANG team: Shaunak Buche, Vishesh Sood",
                             comments={1: "Generated from hardware/scripts/fang_design.py; do not edit by hand",
                                       2: "Open hardware: CERN-OHL-S-2.0",
                                       3: "Parts marked VERIFY need a datasheet check before fabrication"})

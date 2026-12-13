@@ -209,3 +209,8 @@ for name, p in parts.items():
     scene.add_geometry(m, node_name=name, geom_name=name)
 scene.export(os.path.join(OUT, "fang_cup.glb"))
 print(json.dumps({k: v for k, v in summary.items() if k.startswith("_")}))
+
+# web export: CadQuery's own glTF writer keeps per-face smooth normals, part names and colours
+from cadquery.occ_impl.exporters.assembly import exportGLTF  # noqa: E402
+exportGLTF(assy, os.path.join(OUT, "fang_cup_web.glb"), binary=True, tolerance=0.08, angularTolerance=0.25)
+print("web glb written")

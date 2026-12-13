@@ -1,0 +1,51 @@
+{
+  "assumptions": {
+    "blended_price": 559.0,
+    "aircraft_per_cup": 5,
+    "learning_exponent": 0.2298,
+    "sub_cost_share": 0.1
+  },
+  "years": [
+    {
+      "year": 1,
+      "cups": 40,
+      "aircraft_end": 200,
+      "unit_cost": 251.01,
+      "hardware": 22360,
+      "subscription": 18000,
+      "revenue": 40360,
+      "gross_profit": 28520,
+      "gross_margin": 0.707
+    },
+    {
+      "year": 2,
+      "cups": 250,
+      "aircraft_end": 1450,
+      "unit_cost": 173.69,
+      "hardware": 139750,
+      "subscription": 148500,
+      "revenue": 288250,
+      "gross_profit": 229979,
+      "gross_margin": 0.798
+    },
+    {
+      "year": 3,
+      "cups": 1000,
+      "aircraft_end": 6450,
+      "unit_cost": 133.4,
+      "hardware": 559000,
+      "subscription": 711000,
+      "revenue": 1270000,
+      "gross_profit": 1065500,
+      "gross_margin": 0.839
+    }
+  ],
+  "budget_to_summit": {
+    "prototype": 525.18,
+    "validation": 600,
+    "provisional_patent": 65,
+    "hosting": 240
+  },
+  "budget_to_summit_total": 1430.18,
+  "first_batch_cash": 10040
+}

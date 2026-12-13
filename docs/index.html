@@ -3,401 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FANG: Fuel Analysis of Nascent Growth</title>
-<meta name="description" content="FANG is a smart fuel-tester cup that checks aircraft fuel for microbial contamination in 60 seconds, every flight day, with no consumables. Open hardware.">
+<title>FANG: is something growing in your fuel?</title>
+<meta name="description" content="FANG is the fuel-tester cup pilots already use, with a UV sensor that checks for microbes in 60 seconds, every flight day, with no consumables. Open hardware.">
 <meta property="og:title" content="FANG: Fuel Analysis of Nascent Growth">
-<meta property="og:description" content="The cup pilots already use, now answering the question it never could: is something growing in my fuel?">
-<meta property="og:image" content="assets/img/cup-iso.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1310'/%3E%3Cpath d='M9 7h14l-2 18H11z' fill='none' stroke='%237dffb3' stroke-width='2'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%237dffb3'/%3E%3C/svg%3E">
+<meta property="og:description" content="The cup pilots already use, now answering the question it never could: is something growing in my fuel? Conrad Challenge 2026–27, Aerospace and Aviation. By Shaunak Buche and Vishesh Sood.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shaunakbuche.github.io/fang/">
+<meta property="og:image" content="https://shaunakbuche.github.io/fang/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shaunak Buche and Vishesh Sood">
+<meta name="theme-color" content="#5CC6FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFD23F'/%3E%3Cpath d='M9 7h14l-2.2 18h-9.6z' fill='%237FD3FF' stroke='%230E1A40' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='20' r='2.6' fill='%232EC97F' stroke='%230E1A40' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="preload" href="./models/cup.glb" as="fetch" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BtqYF4zC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cen_UGH4.css">
 </head>
 <body>
-<div id="progress"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="lane-line" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
 
-<header class="site">
-  <a class="brand" href="#top" aria-label="FANG home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16l-2.4 20H10.4z" fill="none" stroke="#7dffb3" stroke-width="1.6"/><path d="M10.2 18h11.6" stroke="#7dffb3" stroke-width="1.2" stroke-dasharray="1.5 2"/><circle cx="16" cy="22.5" r="2.2" fill="#7dffb3"/></svg>
-    FANG
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="FANG, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16l-2.4 20H10.4z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 17.5h12" stroke="#0E1A40" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="16" cy="21.6" r="2.6" fill="#2EC97F" stroke="#0E1A40" stroke-width="1.8"/></svg>
+    <span>FANG</span>
   </a>
-  <nav class="groups" aria-label="Sections">
-    <div class="grp"><button>How it works</button>
-      <div class="menu"><a href="#kilo-intro">Meet Kilo <span>00</span></a><a href="#drain">Drain, settle, read <span>01–03</span></a><a href="#inside">Inside the cup <span>05</span></a><a href="#fits">How it fits together <span>→</span></a></div></div>
-    <div class="grp"><button>Why it matters</button>
-      <div class="menu"><a href="#numbers">The numbers <span>$</span></a><a href="#market">Who flies it first <span>✈</span></a><a href="#roadmap">Roadmap <span>⟶</span></a></div></div>
-    <div class="grp"><button>Engineering</button>
-      <div class="menu"><a href="#hardware">Hardware <span>PCB</span></a><a href="#validation">Validation <span>SIM</span></a><a href="#firmware">Firmware <span>C</span></a></div></div>
-    <div class="grp"><button>Files</button>
-      <div class="menu"><a href="#open">Downloads <span>↓</span></a><a href="#team">Team <span>04</span></a><a href="#sources">Sources <span>[n]</span></a><a href="https://github.com/shaunakbuche/fang">GitHub <span>↗</span></a></div></div>
+  <span class="hangar" id="hangar" aria-hidden="true"></span>
+  <nav class="links" aria-label="Sections">
+    <div class="dd"><button aria-expanded="false">How it works</button>
+      <div class="dd-menu"><a href="#kilo">Meet Kilo</a><a href="#steps">Drain, settle, read</a><a href="#explore">Take the cup apart</a><a href="#board">The circuit board</a></div></div>
+    <div class="dd"><button aria-expanded="false">Why it matters</button>
+      <div class="dd-menu"><a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a></div></div>
+    <div class="dd"><button aria-expanded="false">Proof</button>
+      <div class="dd-menu"><a href="#proof">Simulations</a><a href="#risks">What could break it</a><a href="#files">Files and sources</a></div></div>
+    <a class="plain" href="#team">Team</a>
   </nav>
-  <div class="hdr-right">
-    <a class="round" href="https://github.com/shaunakbuche/fang" aria-label="GitHub repository"><svg viewBox="0 0 24 24" fill="#e7efe8"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
-    <button class="pill" id="menuBtn">Menu</button>
-  </div>
+  <a class="btn btn-small gh" href="https://github.com/shaunakbuche/fang">GitHub</a>
+  <button class="btn btn-small menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
 </header>
 
-<div id="overlay" role="dialog" aria-label="Menu">
-  <button class="round close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" stroke="#e7efe8" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <div class="cols">
-    <div><p class="label">How it works</p><a href="#kilo-intro">Meet Kilo</a><a href="#drain">Drain · settle · read</a><a href="#inside">Inside the cup</a><a href="#fits">How it fits together</a></div>
-    <div><p class="label">Why it matters</p><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#roadmap">Roadmap</a></div>
-    <div><p class="label">Engineering</p><a href="#hardware">Hardware</a><a href="#validation">Validation</a><a href="#firmware">Firmware</a></div>
-    <div><p class="label">Files</p><a href="#open">Downloads</a><a href="#team">Team</a><a href="#sources">Sources</a></div>
-  </div>
+<div class="sheet" id="sheet" hidden>
+  <a href="#kilo">Meet Kilo</a><a href="#steps">How it works</a><a href="#explore">Take the cup apart</a><a href="#board">Circuit board</a>
+  <a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#business">Business plan</a><a href="#proof">Proof</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#files">Files</a>
 </div>
 
-<div id="stage" aria-hidden="true"></div>
-<div id="labels" aria-hidden="true"></div>
-<div id="hud" aria-hidden="true">
-  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="readout l"><span>CH <b id="hud-ch">00</b>/07</span><span id="hud-name">FANG</span></div>
-  <div class="readout r"><span><i class="dot" id="hud-uv"></i>UV 280 nm <b id="hud-uvs">OFF</b></span><span>|Z| <b id="hud-z">—</b></span><span>T+<b id="hud-t">00:00</b></span></div>
-</div>
-<p class="label" id="stage-loading">loading 3D model…</p>
-
-<!-- Kilo flies here -->
-<svg id="flight" aria-hidden="true"><path class="route" id="route"/><path class="flown" id="flown"/></svg>
-<div id="kilo" title="Hi, I'm Kilo" aria-hidden="true">
-  <svg class="bob" viewBox="0 0 64 64">
-    <ellipse class="prop" cx="57.5" cy="32" rx="1.3" ry="10" fill="rgba(239,232,216,0.55)"/>
-    <path d="M10 24h7.5l1 16H10z" fill="#e3dccb"/>
-    <path d="M11 29.6 50 28.8q6.5 1 6.5 3.2T50 35.2l-39-.8z" fill="#efe8d8"/>
-    <rect x="29.5" y="3.5" width="9.5" height="57" rx="3" fill="#efe8d8"/>
-    <rect x="31.2" y="6" width="6" height="52" rx="2" fill="#dcd4c2"/>
-    <rect x="12" y="31" width="19" height="2" rx="1" fill="#7dffb3"/>
-    <rect x="44.5" y="30.5" width="5" height="3" rx="1.2" fill="#0b1310"/>
-    <circle cx="34.2" cy="5.2" r="1.7" fill="#ff6363"/><circle cx="34.2" cy="58.8" r="1.7" fill="#7dffb3"/>
+<!-- Kilo the plane: fixed layer, flies only in safe zones (the cup panel, the flight lane, the header hangar) -->
+<div class="kilo-shadow" id="kiloShadow" aria-hidden="true"></div>
+<button class="kilo" id="kilo" aria-label="Kilo the plane. Click to hear what she says.">
+  <svg viewBox="0 0 96 96" aria-hidden="true">
+    <g class="kilo-body">
+      <path d="M14 38h12l2 20H14z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3.2" stroke-linejoin="round"/>
+      <rect x="42" y="6" width="15" height="84" rx="7" fill="#FFFFFF" stroke="#0E1A40" stroke-width="3.2"/>
+      <path d="M16 44.5 70 43q12 1.5 12 5t-12 5l-54-1.5z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M60 44.2h9q4 .8 4 3.8t-4 3.8h-9z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="2.4"/>
+      <circle cx="49.5" cy="9.5" r="3.4" fill="#FF4B3E" stroke="#0E1A40" stroke-width="2"/>
+      <circle cx="49.5" cy="86.5" r="3.4" fill="#2EC97F" stroke="#0E1A40" stroke-width="2"/>
+      <path d="M22 48h26" stroke="#FF4B3E" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="kilo-prop"><ellipse cx="85" cy="48" rx="2.6" ry="15" fill="#0E1A40" opacity=".35"/></g>
   </svg>
-</div>
-<div id="kilo-say"></div>
+</button>
+<div class="bubble" id="bubble" role="status" aria-live="polite"></div>
 
-<main id="top">
-  <!-- ======================================================= HERO -->
-  <section class="hero" data-way="left">
-    <p class="label">Conrad Challenge 2026–27 · <b>Aerospace &amp; Aviation</b></p>
-    <h1>FANG<span class="thin">The fuel cup that finds<br>what's growing in your tank.</span></h1>
-    <p class="typer" id="typer"></p>
-    <div class="badges">
-      <span class="badge"><b>60 s</b> result</span>
-      <span class="badge"><b>0</b> consumables</span>
-      <span class="badge"><b>~400×</b> cheaper per test</span>
-      <span class="badge">PCB DRC <b>0 errors</b></span>
-      <span class="badge">firmware tests <b>21/21</b></span>
-      <span class="badge">open hardware <b>CERN-OHL-S</b></span>
-    </div>
-    <p class="scroll-cue">Scroll to explore <span>↓</span></p>
-  </section>
-
-  <!-- ======================================================= STORY -->
-  <section class="chapter" id="kilo-intro" data-ch="1" data-way="right" data-say="That's me up there.">
-    <div class="card">
-      <p class="label"><b>00</b> · Meet Kilo</p>
-      <h2>Kilo can't see what's eating her fuel.</h2>
-      <p class="punch">Kilo is a bush plane. She's made up. Her problem isn't.</p>
-      <p>Every morning her pilot drains a cup of fuel from each tank and holds it to the light. Clear, blue, no water drops: good to go.</p>
-      <p>But fungi and bacteria live in the thin layer of water at the bottom of fuel tanks. They need fuel, water and warmth<a class="sup" href="#s-airbus">[1]</a>. They make slime that clogs filters and acids that eat the tank. You can't see them in a cup.</p>
-      <p>So once a year a kit or a lab sample checks for them<a class="sup" href="#s-iata12">[2]</a>. Lab results take 4–10 days<a class="sup" href="#s-avweek">[3]</a>. For the other 364 days, Kilo flies blind.</p>
-      <div class="data"><div><b>&gt;$100k</b>to clean a heavily contaminated aircraft<a class="sup" href="#s-gsw">[4]</a></div><div><b>3–4 days</b>on the ground</div><div><b>3 months</b>clean to heavy in the tropics<a class="sup" href="#s-gsw">[4]</a></div></div>
-    </div>
-  </section>
-
-  <section class="chapter" id="drain" data-ch="2" data-way="left">
-    <div class="card">
-      <p class="label"><b>01</b> · Drain</p>
-      <h2>Same cup. Same 30 seconds.</h2>
-      <p>FANG <em>is</em> the fuel-tester cup. The pilot pushes the probe into the drain valve under the wing, exactly like today. Fuel fills the clear chamber, along with any water and anything living in it.</p>
-      <p>Nothing new to carry, nothing new to learn. That's the whole adoption plan.</p>
-      <div class="data"><div><b>271 mL</b>chamber</div><div><b>219 g</b>whole cup</div><div><b>fuel-safe</b>PC · POM · FKM · 316L · silica</div></div>
-    </div>
-  </section>
-
-  <section class="chapter" id="settle" data-ch="3" data-way="right">
-    <div class="card">
-      <p class="label"><b>02</b> · Settle · 30 s</p>
-      <h2>Water sinks. So do the microbes.</h2>
-      <p>Water is denser than jet fuel. The cone-shaped floor funnels every drop, and the biomass living in it, into a sump the size of a coin. The bottom of that sump is a fused-silica window.</p>
-      <p>An accelerometer waits until the cup is upright and still, then starts the clock.</p>
-      <div class="data"><div><b>0.11 mL</b>covers the window</div><div><b>1.1 mL</b>reaches the electrodes</div><div><b>±0.1 °C</b>sample temperature</div></div>
-    </div>
-  </section>
-
-  <section class="chapter tall" id="read" data-ch="4" data-way="left" data-say="Ooh, it tickles.">
-    <div class="card">
-      <p class="label"><b>03</b> · Read · 20 s</p>
-      <h2>A UV flash. Two colours back.</h2>
-      <p><b>Is there water?</b> Two stainless electrodes measure impedance. Water reads in the kilo-ohms. Jet A reads in the giga-ohms. That's a 4.9-decade gap, impossible to confuse.</p>
-      <p><b>Is something alive in it?</b> A 280 nm UV-C LED pulses 1,000 times a second. Every bacterium and fungus contains tryptophan, which absorbs 280 nm light and glows back near 350 nm.</p>
-      <p>The catch: jet fuel's naphthalene glows near 340 nm too<a class="sup" href="#s-naph">[5]</a>. So FANG reads <em>two</em> colours, 350 nm and 380 nm. Fuel barely glows at 380 nm, so the ratio between the two separates biology from fuel.</p>
-      <div class="data"><div><b>13.5 fA/√Hz</b>amplifier noise</div><div><b>~1,100 /mL</b>bacteria, clean water</div><div><b>19×</b>better with 2 colours in fuel</div></div>
-    </div>
-  </section>
-
-  <section class="chapter" id="answer" data-ch="5" data-way="right">
-    <div class="card">
-      <p class="label"><b>04</b> · Answer</p>
-      <h2>One light. No menus.</h2>
-      <div class="lights"><span class="g">GREEN · no free water</span><span class="a">AMBER · water, drain again</span><span class="r">RED · growth: ground it</span></div>
-      <p style="margin-top:16px">No water means no habitat: green. Water without biology: keep draining. Water with a rising tryptophan signal: red, and the aircraft gets a confirmatory lab test before it flies.</p>
-      <p>A dim LED, a dirty window or a tilted cup never produce a result. They abort. A wrong green is the one answer FANG is built never to give.</p>
-      <div class="data"><div><b>241</b>tests per charge</div><div><b>260 days</b>standby</div><div><b>BLE</b>to the pilot's phone</div></div>
-    </div>
-  </section>
-
-  <section class="chapter tall" id="inside" data-ch="6" data-way="left">
-    <div class="card">
-      <p class="label"><b>05</b> · Inside the cup</p>
-      <h2>Seventeen parts. One circuit board.</h2>
-      <p>Clear polycarbonate chamber. Black acetal sensor floor with the sump, window and electrodes. An optical bench that holds two filters and blocks stray LED light. Under it, the 70 mm FANG board, a 500 mAh cell and the USB-C port.</p>
-      <p>Everything that touches fuel is a material already used in fuel systems.</p>
-      <div class="data"><div><b>17</b>parts</div><div><b>100 × 80 × 112</b>mm</div><div><b>STEP</b>open CAD</div></div>
-    </div>
-  </section>
-
-  <section class="chapter" id="board" data-ch="7" data-way="right">
-    <div class="card">
-      <p class="label"><b>06</b> · The board</p>
-      <h2>Designed, routed, checked.</h2>
-      <p>116 parts in the schematic, verified pin by pin against the design file. A 70 mm round two-layer board, autorouted and passed through KiCad's design-rule check with zero errors.</p>
-      <p>The UV LED and both photodiodes sit at the centre, looking up through the window. The ESP32-S3's antenna hangs over a copper-free edge.</p>
-      <div class="data"><div><b>331/331</b>pins verified</div><div><b>0</b>DRC errors</div><div><b>$525</b>prototype BOM</div></div>
-    </div>
-  </section>
-
-  <!-- ======================================================= HOW IT FITS -->
-  <section class="flat" id="fits">
-    <div class="wrap" data-way="left">
-      <div class="sec-head"><p class="label">How FANG fits together</p><h2>Six pieces, one answer.</h2></div>
-      <div class="steps">
-        <div class="step"><a class="go" href="#drain">see it ↗</a><div class="n">1</div><h3>The cup</h3><ul><li>Replaces the tester pilots already use</li><li>Cone floor funnels water into a sump</li><li>Fuel-compatible materials only</li></ul></div>
-        <div class="step"><a class="go" href="#validation">data ↗</a><div class="n">2</div><h3>Free-water sensor</h3><ul><li>AD5933 impedance, two 316L electrodes</li><li>Water ~10⁴ Ω, Jet A ~10⁹ Ω</li><li>"No water, no bugs" decides most tests</li></ul></div>
-        <div class="step"><a class="go" href="#read">see it ↗</a><div class="n">3</div><h3>Two-colour fluorescence</h3><ul><li>280 nm LED, chopped at 1 kHz</li><li>350 nm + 380 nm channels, reference diode</li><li>Unmixes bacteria from fuel glow</li></ul></div>
-        <div class="step"><a class="go" href="#firmware">code ↗</a><div class="n">4</div><h3>Firmware</h3><ul><li>Lock-in rejects sunlight and mains hum</li><li>Self-test before every answer</li><li>UV interlock: upright, still, wet</li></ul></div>
-        <div class="step"><a class="go" href="#hardware">files ↗</a><div class="n">5</div><h3>The board</h3><ul><li>ESP32-S3, 24-bit ADC, 100 MΩ amplifiers</li><li>9 V boost + precision LED current sink</li><li>KiCad, Gerbers, BOM, all open</li></ul></div>
-        <div class="step"><a class="go" href="#network">model ↗</a><div class="n">6</div><h3>The FANG Network</h3><ul><li>Every reading is time- and place-stamped</li><li>Maps contamination across a fleet</li><li>Traces it back to the fuel truck</li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================= NUMBERS -->
-  <section class="flat alt" id="numbers">
-    <div class="wrap" data-way="right" data-say="Wait, how often?">
-      <div class="swap" id="swap">
-        <p class="small">Microbial check today</p>
-        <div class="big"><div class="before">every 365 days</div><div class="after">every flight day</div></div>
-        <p class="with">WITH FANG</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="v">$137 <small>→</small> $0.34</div><div class="c">per test. A FUELSTAT One kit lists at $135.95<a class="sup" href="#s-kit">[6]</a>; FANG is $499 once plus $15 per aircraft per month.</div><div class="src">model: simulation/fang_sim.py §6</div></div>
-        <div class="stat"><div class="v" data-count="99.7">99.7<small>%</small></div><div class="c">smaller blind spot: from 365 days between checks to 1.</div><div class="src">IATA guidance: test at least every 12 months<a class="sup" href="#s-iata12">[2]</a></div></div>
-        <div class="stat"><div class="v">$10k–150k</div><div class="c">per hour an airliner sits on the ground (Boeing estimate).</div><div class="src"><a href="#s-aog">[7]</a></div></div>
-        <div class="stat"><div class="v">≤$2M</div><div class="c">total cost of one heavy contamination event: cleaning plus days of lost flying.</div><div class="src"><a href="#s-gsw">[4]</a></div></div>
-      </div>
-      <div class="calc">
-        <div class="ledger">
-          <div><span class="k">A 20-aircraft flight school, 3 tanks, 200 flight days</span><span class="x">12,000 tests/yr</span></div>
-          <div><span class="k">Test kits at $136.54</span><span class="x">$1,638,480</span></div>
-          <div><span class="k">FANG: $499 + 20 × $15 × 12</span><span class="x">$4,099</span></div>
-          <div class="hl"><span class="k">Cost per test</span><span class="x">$136.54 → $0.34 (≈400×)</span></div>
-          <div><span class="k">One aircraft, first year</span><span class="x">$1.13 per test (121×)</span></div>
-          <div class="hl"><span class="k">One avoided $100k tank cleaning pays for</span><span class="x">24 years of FANG</span></div>
+<main id="main">
+  <!-- ====================================================== HERO + STORY share one pinned cup -->
+  <div class="story" id="top">
+    <div class="story-text">
+      <section class="hero" aria-labelledby="h1">
+        <p class="kicker">Conrad Challenge 2026–27, Aerospace and Aviation</p>
+        <h1 id="h1"><span class="line">Is something</span> <span class="line">growing in</span> <span class="line">your fuel?</span></h1>
+        <p class="lede">FANG is the fuel-tester cup pilots already use, with a UV sensor inside that finds microbes in 60 seconds. No kits, no lab, every flight day.</p>
+        <div class="cta">
+          <a class="btn btn-yellow" href="#steps">See how it works</a>
+          <a class="btn" href="#explore">Take it apart</a>
         </div>
-        <div class="card" style="backdrop-filter:none">
-          <p class="label"><b>Caveat</b></p>
-          <p style="color:var(--muted);font-size:15px">Nobody tests 12,000 times a year with kits. That's the point: at $137 a test, operators test once a year and hope. The fair comparison is the blind spot. FANG makes daily testing cost less than one kit a month.</p>
-          <p style="color:var(--muted);font-size:15px;margin:0">FANG doesn't replace a lab. It tells you <em>when</em> to send a sample, weeks before you would have.</p>
+        <ul class="stickers" aria-label="Key facts">
+          <li class="st-yellow">60 seconds</li><li class="st-blue">no consumables</li><li class="st-pink">about 400× cheaper per test</li>
+        </ul>
+      </section>
+
+      <section class="comic" id="kilo" aria-labelledby="kilo-h">
+        <h2 id="kilo-h">Meet Kilo.</h2>
+        <p class="sub">A bush plane. She's made up; her problem is real.</p>
+        <div class="strip">
+          <figure class="frame f1">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#7FD3FF"/><g fill="#fff" stroke="#0E1A40" stroke-width="3"><path d="M40 52q6-16 22-10 8-12 22-2 14 0 12 14H40z"/><path d="M160 34q5-12 18-8 7-9 18-1 11 0 9 11h-45z"/></g><path d="M0 128h240v22H0z" fill="#2EC97F" stroke="#0E1A40" stroke-width="3"/><g transform="translate(78 70) rotate(-8)"><path d="M0 18h70q14 2 14 8t-14 8H0z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3"/><rect x="26" y="4" width="34" height="9" rx="4" fill="#fff" stroke="#0E1A40" stroke-width="3"/><path d="M-4 16l-8-12h10l8 12z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3"/><circle cx="20" cy="38" r="6" fill="#0E1A40"/><circle cx="62" cy="38" r="6" fill="#0E1A40"/></g></svg>
+            <figcaption>Kilo flies medicine to a valley with no road.</figcaption>
+          </figure>
+          <figure class="frame f2">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#FFD23F"/><g opacity=".25" fill="#0E1A40"><circle cx="20" cy="20" r="3"/><circle cx="40" cy="20" r="3"/><circle cx="30" cy="34" r="3"/><circle cx="210" cy="120" r="3"/><circle cx="190" cy="120" r="3"/><circle cx="200" cy="134" r="3"/></g><path d="M92 36h56l-8 92h-40z" fill="#E8FBFF" stroke="#0E1A40" stroke-width="3.4" stroke-linejoin="round"/><path d="M96 70h48l-6 58h-36z" fill="#FFE7A6" stroke="#0E1A40" stroke-width="3"/><g transform="translate(168 30)"><path d="M0 0h58q8 0 8 8v22q0 8-8 8H18l-12 12 2-12H0q-8 0-8-8V8q0-8 8-8z" fill="#fff" stroke="#0E1A40" stroke-width="3"/><text x="29" y="25" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="15" fill="#0E1A40">Clear!</text></g></svg>
+            <figcaption>Every morning her pilot drains fuel into a cup. Clear. Good to go?</figcaption>
+          </figure>
+          <figure class="frame f3">
+            <svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#FF8FB1"/><path d="M0 104q60-14 120 0t120 0v46H0z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="3"/><g stroke="#0E1A40" stroke-width="3"><circle cx="70" cy="118" r="13" fill="#2EC97F"/><circle cx="120" cy="124" r="10" fill="#2EC97F"/><circle cx="168" cy="116" r="14" fill="#2EC97F"/></g><g fill="#0E1A40"><circle cx="66" cy="116" r="2.4"/><circle cx="75" cy="116" r="2.4"/><circle cx="117" cy="122" r="2"/><circle cx="124" cy="122" r="2"/><circle cx="164" cy="113" r="2.4"/><circle cx="173" cy="113" r="2.4"/></g><path d="M64 123q6 5 12 0M162 121q6 5 12 0" stroke="#0E1A40" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="120" y="56" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="30" fill="#fff" stroke="#0E1A40" stroke-width="5" paint-order="stroke">hehehe</text></svg>
+            <figcaption>But microbes live in the water at the bottom of the tank, and a cup can't see them.</figcaption>
+          </figure>
+        </div>
+        <ul class="facts">
+          <li><b>4–10 days</b> to get lab results back<a class="cite" href="#s3">3</a></li>
+          <li><b>once a year</b> is the usual test interval<a class="cite" href="#s2">2</a></li>
+          <li><b>$100k+</b> to clean one badly contaminated aircraft<a class="cite" href="#s4">4</a></li>
+        </ul>
+      </section>
+
+      <section class="steps" id="steps" aria-label="How FANG works">
+        <article class="step" data-step="1">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Drain</h3>
+          <p>The pilot pushes the probe into the drain valve under the wing, exactly like today. Fuel, water and anything living in it fill the clear chamber.</p>
+          <p class="note">Nothing new to carry or learn.</p>
+        </article>
+        <article class="step" data-step="2">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Settle</h3>
+          <p>Water is heavier than jet fuel. The cone floor funnels every drop, and the microbes in it, onto a small quartz window at the bottom.</p>
+          <p class="note">0.11 mL of water covers the window.</p>
+        </article>
+        <article class="step" data-step="3">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Read</h3>
+          <p>Two steel pins check for water. Then a UV light flashes 1,000 times a second. Microbes glow back; FANG reads the glow in two colours so jet fuel's own glow can be subtracted.</p>
+          <p class="note">About 1,100 bacteria per mL in clean water.</p>
+        </article>
+        <article class="step" data-step="4">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Answer</h3>
+          <p>One light. Green: no water, nothing can grow. Amber: water, drain again. Red: something is growing, send a sample to the lab before flying.</p>
+          <div class="lights" aria-hidden="true"><span class="g">Green</span><span class="a">Amber</span><span class="r">Red</span></div>
+        </article>
+      </section>
+    </div>
+
+    <div class="story-stage" aria-hidden="true">
+      <div class="stage-frame" id="stageFrame">
+        <canvas id="stage"></canvas>
+        <div class="sfx" id="sfx"></div>
+        <p class="stage-cap" id="stageCap">Drag the page to fly through it</p>
+        <div class="loading" id="stageLoading"><span>Loading the cup…</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================== SUMMARY (boarding pass) -->
+  <section class="summary" id="summary" aria-labelledby="summary-h">
+    <div class="wrap">
+      <div class="head"><h2 id="summary-h">The short version.</h2></div>
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-route">
+            <div><span class="lbl">From</span><b>One lab test a year</b></div>
+            <svg class="pass-plane" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h44" stroke="#0E1A40" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M44 5l16 7-16 7 3-7z" fill="#FFD23F" stroke="#0E1A40" stroke-width="2.6" stroke-linejoin="round"/></svg>
+            <div><span class="lbl">To</span><b>A check every flight day</b></div>
+          </div>
+          <dl class="pass-grid">
+            <div><dt>The problem</dt><dd>Microbes grow wherever water sits in a fuel tank. They clog filters and eat tank walls<a class="cite" href="#s1">1</a>. A test kit costs about $137<a class="cite" href="#s6">6</a> and a lab takes 4 to 10 days<a class="cite" href="#s3">3</a>, so most operators test once a year<a class="cite" href="#s2">2</a>.</dd></div>
+            <div><dt>Our fix</dt><dd>The fuel-tester cup pilots already use, with a UV sensor in its floor. Drain, wait 60 seconds, read one light. No kits, nothing to throw away.</dd></div>
+            <div><dt>Who flies it first</dt><dd>Bush planes that carry medicine, then flight schools in hot, wet states like Georgia, Florida and Texas.</dd></div>
+            <div><dt>Intended impact</dt><dd>Fewer clogged filters and surprise groundings. Medicine flights that leave on time. Fewer single-use kits, and biocide only where a test says it's needed.</dd></div>
+          </dl>
+        </div>
+        <div class="pass-stub" aria-label="Key numbers">
+          <p><span class="lbl">Per test</span><b>$0.34</b></p>
+          <p><span class="lbl">Answer in</span><b>60 s</b></p>
+          <p><span class="lbl">Cup</span><b>$499</b></p>
+          <p class="pass-code" aria-hidden="true"></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================================================== EXPLORE -->
+  <section class="explore" id="explore" aria-labelledby="explore-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="explore-h">Take the cup apart.</h2>
+        <p class="sub">Tap a number to see what each part does. Drag to turn it.</p>
+      </div>
+      <div class="explorer" id="explorer">
+        <canvas id="explorerCanvas"></canvas>
+        <div class="hotspots" id="hotspots"></div>
+        <div class="toolbar" role="group" aria-label="View">
+          <button class="btn btn-small is-on" data-mode="assembled">Together</button>
+          <button class="btn btn-small" data-mode="exploded">Pull apart</button>
+          <button class="btn btn-small" data-mode="xray">X-ray</button>
+        </div>
+        <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="cardTitle" hidden>
+          <button class="close" id="cardClose" aria-label="Close">×</button>
+          <h3 id="cardTitle"></h3>
+          <p id="cardText"></p>
+        </div>
+        <div class="loading" id="explorerLoading"><span>Loading the 3D cup…</span></div>
+      </div>
+      <ol class="partlist" id="partlist" aria-label="Parts"></ol>
+    </div>
+  </section>
+
+  <!-- ====================================================== BOARD -->
+  <section class="board" id="board" aria-labelledby="board-h">
+    <div class="wrap"><div class="panel two">
+      <div class="head">
+        <h2 id="board-h">The brain under the window.</h2>
+        <p class="sub">A 70 mm circuit board, designed in KiCad, checked pin by pin and routed with zero design-rule errors. Tap a chip.</p>
+        <dl class="specs">
+          <div><dt>116</dt><dd>parts in the schematic</dd></div>
+          <div><dt>331 of 331</dt><dd>pins match the design file</dd></div>
+          <div><dt>0</dt><dd>design-rule errors</dd></div>
+          <div><dt>$525</dt><dd>to build the prototype</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn btn-yellow" href="https://github.com/shaunakbuche/fang/raw/main/hardware/outputs/fang-gerbers.zip">Download Gerbers</a>
+          <a class="btn" href="https://github.com/shaunakbuche/fang/blob/main/hardware/outputs/fang-schematic.pdf">Schematic</a>
+          <a class="btn" href="https://github.com/shaunakbuche/fang/blob/main/hardware/outputs/fang-bom.csv">Parts list</a>
         </div>
       </div>
-    </div>
+      <div class="pcb" id="pcb">
+        <img src="./img/board-top.webp" alt="Top side of the FANG circuit board" width="1200" height="1200" loading="lazy" decoding="async">
+        <div class="chips" id="chips"></div>
+        <div class="card card-pcb" id="chipCard" hidden><button class="close" aria-label="Close">×</button><h3></h3><p></p></div>
+      </div>
+    </div></div>
   </section>
 
-  <!-- ======================================================= MARKET -->
-  <section class="flat" id="market">
-    <div class="wrap" data-way="left">
-      <div class="sec-head"><p class="label">Who flies it first</p><h2>Start where nobody checks the fuel.</h2><p class="lede">The first users are the aircraft with the most water in their fuel, the most heat, and the fewest labs nearby. Then the much larger market of tropical flight schools, charter operators and airlines.</p></div>
-      <div class="mkt">
-        <div class="m"><p class="tier">Early adopters</p><h3>Humanitarian bush aviation</h3><p>Single-engine turboprops into dirt strips, often refuelled from drums and remote tanks, in hot, humid climates. A grounded aircraft here means a clinic doesn't get medicine.</p>
-          <div class="figs"><div><b>117–138</b>MAF aircraft<a class="sup" href="#s-maf">[8]</a></div><div><b>~1,400</b>remote destinations</div><div><b>362</b>UNHAS destinations, 2025<a class="sup" href="#s-unhas">[9]</a></div></div></div>
-        <div class="m"><p class="tier">Scale market</p><h3>Flight schools, charter and airlines in the tropics</h3><p>Low-utilisation aircraft are as exposed as parked ones<a class="sup" href="#s-lht">[10]</a>. Fleets in hot regions already test monthly; FANG makes it daily and cheaper.</p>
-          <div class="figs"><div><b>$499</b>flight schools</div><div><b>$899</b>repair shops</div><div><b>$15</b>per aircraft / month</div></div></div>
-        <div class="m"><p class="tier">Why now</p><h3>The industry is already worried</h3><p>In May 2026 JIG, IATA, Airlines for America and the IATA Fuel Quality Pool issued a joint notice about rising reports of microbial contamination in airport fuel systems<a class="sup" href="#s-jig">[11]</a>.</p>
-          <div class="figs"><div><b>2026</b>joint industry notice</div><div><b>D6469</b>ASTM guide</div><div><b>GM-MCAFT</b>IATA guidance</div></div></div>
+  <!-- ====================================================== NUMBERS -->
+  <section class="numbers" id="numbers" aria-labelledby="numbers-h">
+    <div class="wrap"><div class="panel panel-yellow">
+      <div class="head"><h2 id="numbers-h">Test every flight day for less than one kit a month.</h2></div>
+      <div class="tiles">
+        <div class="tile t-big">
+          <p class="from">$137</p><p class="to">$0.34</p>
+          <p>per test. A FUELSTAT One kit lists at $135.95<a class="cite" href="#s6">6</a>; FANG is $499 once, plus $15 per aircraft a month.</p>
+          <span class="burst" aria-hidden="true">400×<br>cheaper</span>
+        </div>
+        <div class="tile t-blue"><p class="big">365 → 1</p><p>days between checks. The blind spot shrinks by 99.7%.</p></div>
+        <div class="tile t-pink"><p class="big">$10k–150k</p><p>an hour, what an airliner costs when it can't fly (Boeing estimate)<a class="cite" href="#s7">7</a>.</p></div>
+        <div class="tile t-white"><p class="big">24 years</p><p>of FANG for a 20-plane flight school, paid for by one avoided $100k tank cleaning.</p></div>
       </div>
-    </div>
+      <details class="ledger">
+        <summary>Show the math</summary>
+        <table>
+          <tr><td>20 aircraft, 3 tanks, 200 flight days</td><td>12,000 tests a year</td></tr>
+          <tr><td>With kits at $136.54</td><td>$1,638,480</td></tr>
+          <tr><td>With FANG: $499 + 20 × $15 × 12</td><td>$4,099</td></tr>
+          <tr><td>Cost per test</td><td>$0.34, about 400× less</td></tr>
+          <tr><td>One aircraft, first year</td><td>$1.13 per test</td></tr>
+        </table>
+        <p>Nobody actually runs 12,000 kits. At $137 a test, operators test once a year and hope. The fair comparison is the blind spot: FANG makes daily testing cheaper than one kit a month. It doesn't replace the lab; it tells you when to send a sample.</p>
+      </details>
+    </div></div>
   </section>
 
-  <!-- ======================================================= HARDWARE -->
-  <section class="flat alt" id="hardware">
-    <div class="wrap" data-way="right" data-say="My brain!">
-      <div class="sec-head"><p class="label">Hardware · rev A</p><h2>Every file to build one.</h2><p class="lede">Schematic, board and BOM all come from one Python design file, so they can't disagree with each other. Rebuild everything with one script.</p></div>
-      <div class="tabs" role="tablist">
-        <button class="on" data-tab="t-3d">3D board</button><button data-tab="t-pcb">PCB</button><button data-tab="t-sch">Schematic</button><button data-tab="t-bom">BOM</button><button data-tab="t-cup">Enclosure</button>
+  <!-- ====================================================== MARKET -->
+  <section class="market" id="market" aria-labelledby="market-h">
+    <div class="wrap">
+      <div class="head"><h2 id="market-h">Start where nobody tests the fuel.</h2>
+        <p class="sub">Hot, wet places with drum fuel and no lab nearby come first. Then the much bigger market of tropical flight schools, charter operators and airlines.</p></div>
+      <div class="mk">
+        <article class="mk-a"><h3>Humanitarian bush planes</h3><p>Single-engine planes into dirt strips, often fuelled from drums. When one is grounded, a clinic misses its medicine.</p>
+          <p class="mk-n"><b>117–138</b> MAF aircraft<a class="cite" href="#s8">8</a> <b>362</b> UNHAS destinations in 2025<a class="cite" href="#s9">9</a></p></article>
+        <article class="mk-b"><h3>Flight schools and charter in the tropics</h3><p>Planes that sit between flights are as exposed as parked ones<a class="cite" href="#s10">10</a>. Fleets in hot places already test monthly.</p>
+          <p class="mk-n"><b>$499</b> flight schools <b>$899</b> repair shops <b>$15</b> per plane a month</p></article>
+        <article class="mk-c"><h3>The industry is already worried</h3><p>In May 2026 JIG, IATA, Airlines for America and the IATA Fuel Quality Pool warned about rising microbial contamination in airport fuel<a class="cite" href="#s11">11</a>.</p></article>
       </div>
-      <div class="panel on" id="t-3d"><div class="frame" id="viewer3d"><p class="label cap">drag to rotate · scroll to zoom</p><div class="loading" id="viewer-loading">Loading the FANG board…</div></div></div>
-      <div class="panel" id="t-pcb"><div class="boards">
-        <div class="frame"><p class="label cap">top</p><img src="assets/img/fang-pcb-top-1k.png" alt="FANG PCB top side render" loading="lazy"></div>
-        <div class="frame"><p class="label cap">bottom</p><img src="assets/img/fang-pcb-bottom-1k.png" alt="FANG PCB bottom side render" loading="lazy"></div></div></div>
-      <div class="panel" id="t-sch"><a class="frame" href="assets/img/fang-schematic.jpg" target="_blank" rel="noopener"><img src="assets/img/fang-schematic.jpg" alt="FANG rev A schematic, six functional blocks" loading="lazy" style="background:#f5f4ef"></a></div>
-      <div class="panel" id="t-bom"><div class="frame" style="padding:8px 8px 0;max-height:560px;overflow:auto"><table class="bom" id="bomTable"><thead><tr><th>Part</th><th>Qty</th><th>MPN</th><th>Qty 1</th><th>Qty 1k</th><th>Why</th></tr></thead><tbody></tbody></table></div></div>
-      <div class="panel" id="t-cup"><div class="boards">
-        <div class="frame"><img src="assets/img/cup-iso.png" alt="FANG cup assembled" loading="lazy"></div>
-        <div class="frame"><img src="assets/img/cup-exploded.png" alt="FANG cup exploded view" loading="lazy"></div></div></div>
-      <div class="kv">
-        <div><b>116</b><span>schematic parts</span></div><div><b>64</b><span>nets</span></div><div><b>331/331</b><span>pins match the design</span></div>
-        <div><b>0</b><span>DRC violations</span></div><div><b>70 mm</b><span>round, 2-layer</span></div><div><b>$525</b><span>prototype BOM</span></div>
-        <div><b>$107</b><span>parts at 1k units</span></div><div><b>73%</b><span>margin at $499</span></div>
-      </div>
-      <p class="caveat">Prices are distributor estimates and must be re-quoted. Rev A uses catalogue optics (Hamamatsu TO-can photodiodes, 12.5 mm hard-coated filters); the cost-down plan (SMD UV photodiodes, custom 6 mm filters, ESP32 capacitive water sensing in place of the AD5933) targets $75 in parts. Pinouts of parts marked VERIFY in the design file get a datasheet check before fabrication.</p>
-      <div class="btns">
-        <a class="btn solid" href="https://github.com/shaunakbuche/fang/raw/main/hardware/outputs/fang-gerbers.zip">Gerbers ↓</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/blob/main/hardware/outputs/fang-schematic.pdf">Schematic PDF</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/blob/main/hardware/outputs/fang-bom.csv">BOM CSV</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/hardware/kicad">KiCad project</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/raw/main/hardware/outputs/fang-pcb.step">Board STEP</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/mechanical">Enclosure CAD</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================= VALIDATION -->
-  <section class="flat" id="validation">
-    <div class="wrap" data-way="left">
-      <div class="sec-head"><p class="label">Validation · design stage</p><h2>The physics, checked before we build.</h2><p class="lede">Every curve below is simulated from published constants and datasheet values, with Monte Carlo over the inputs we're unsure of. The script is in the repo, and the bench-test plan says how each number gets measured on real hardware.</p></div>
-      <div class="vgrid">
-        <div class="fig"><img src="assets/img/optics_spectra.png" alt="Emission spectra of tryptophan and jet fuel aromatics with the two filter bands" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED</span><h3>Why two colours</h3><p>At 380 nm, bacterial tryptophan keeps 40% of its 350 nm signal. Jet-fuel naphthalenes keep 10%. That difference is what separates them.</p><div class="nums"><span>Trp 380/350 = 0.40</span><span>fuel 380/350 = 0.10</span></div></div></div>
-        <div class="fig"><img src="assets/img/optics_lod_montecarlo.png" alt="Limit of detection Monte Carlo histograms" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED</span><h3>Limit of detection</h3><p>In clean water the electronics resolve ~1,100 bacteria/mL, in line with a published low-cost tryptophan sensor (1,400 CFU/mL)<a class="sup" href="#s-tlf">[12]</a>. In tank water, fuel glow dominates: two colours cut the detection limit 19×.</p><div class="nums"><span>clean 1.1e3 /mL</span><span>1 colour 1.3e8</span><span>2 colours 6.7e6</span></div></div></div>
-        <div class="fig"><img src="assets/img/growth_early_warning.png" alt="Early warning simulation" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED</span><h3>The early-warning race</h3><p>20,000 contaminations with 1–5 day doubling times. Counting only the tryptophan inside free bacteria, FANG sees growth too late. Counting fungal hyphae and biofilm (10–100× more protein per colony), it catches 86% before "heavy". That factor is our biggest unknown, and the first thing the bench tests measure.</p><div class="nums"><span>annual kit 6%</span><span>monthly kit 64%</span><span>FANG 86% (realistic) · 0% (conservative)</span></div></div></div>
-        <div class="fig"><img src="assets/img/impedance_spectra.png" alt="Impedance of water vs fuel" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED</span><h3>Free water: no contest</h3><p>Two 1.5 mm stainless pins 6 mm apart. Water reads 6.5–35 kΩ at 1 kHz; Jet A with antistatic additive reads 2.8 GΩ.</p><div class="nums"><span>4.9 decades apart</span><span>trips at 1.1 mL</span></div></div></div>
-        <div class="fig wide"><img src="assets/img/circuit_spice.png" alt="SPICE results for the amplifier and LED driver" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED · ngspice</span><h3>Circuits</h3><p>The 100 MΩ amplifier is flat to 1.68 kHz with no peaking, and its noise is set by the feedback resistor. The LED current sink settles to 100.2 mA in 12 µs with 0.06% overshoot, so a 1 kHz chop is clean.</p><div class="nums"><span>TIA 100 MV/A</span><span>13.5 fA/√Hz</span><span>LED 100.2 mA</span><span>rise 4.4 µs</span></div></div></div>
-        <div class="fig" id="network"><img src="assets/img/network_source_tracing.png" alt="Bayesian source tracing" loading="lazy"><div class="txt"><span class="sim-badge">SIMULATED</span><h3>FANG Network: find the truck</h3><p>Six fuel sources and 40 aircraft at one base. One truck is contaminated. Combining every cup's readings, Bayesian inference names the bad source.</p><div class="nums"><span>median 5 days</span><span>84% within a week</span></div></div></div>
-        <div class="fig"><img src="assets/img/power_budget.png" alt="Energy budget per test" loading="lazy"><div class="txt"><span class="sim-badge">CALCULATED</span><h3>Battery</h3><p>Most of a test's energy goes to keeping the ESP32 awake during the 60 s, not to the LED.</p><div class="nums"><span>23.5 J / test</span><span>241 tests / charge</span><span>260 days standby</span></div></div></div>
-      </div>
-      <h3 style="margin:70px 0 6px;font-size:clamp(26px,3vw,40px)">What could break FANG, and what we did about it.</h3>
-      <div class="risks">
-        <div class="risk"><h3>Jet fuel glows too</h3><p>Naphthalene (~1.8% of Jet A) fluoresces at 337 nm under 280 nm light<a class="sup" href="#s-naph">[5]</a>, right on top of tryptophan. A single-colour sensor would read fuel as bugs.</p><p class="fix">Second colour at 380 nm and unmixing in firmware (19× better). Next: fluorescence lifetime. Tryptophan decays in ~3 ns, naphthalene in tens of ns.</p></div>
-        <div class="risk"><h3>How much glow is a colony?</h3><p>Our detection limit depends on how much protein a real tank biofilm carries per colony. Literature gives a wide range.</p><p class="fix">Bench calibration with lab-grown fuel microbes and real water bottoms, side by side with FUELSTAT kits.</p></div>
-        <div class="risk"><h3>UV-C next to people</h3><p>280 nm light is harmful to eyes and skin.</p><p class="fix">The LED fires only when the cup is upright, still and full, behind 2 mm of floor. Its 9 V boost is pulled off in hardware by default.</p></div>
-        <div class="risk"><h3>Certification</h3><p>Anything installed on an aircraft needs approval.</p><p class="fix">FANG never touches the aircraft: it's ground equipment, like the cup it replaces. A RED still goes to a lab before maintenance acts.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================= FIRMWARE -->
-  <section class="flat alt" id="firmware">
-    <div class="wrap" data-way="right">
-      <div class="sec-head"><p class="label">Firmware · ESP32-S3</p><h2>The logic is tested before the board exists.</h2></div>
-      <div class="fw">
-<pre class="term"><span class="dim">$ cc -O2 -std=c99 -Wall -Wextra -Werror fang_core.c test_fang_core.c -lm</span>
-<span class="dim">$ ./fang_tests</span>
-FANG core tests
-  lock-in (noise): recovered 0.832 uV (true 1.000), std err 0.171 uV
-  lock-in (+2 mV hum): recovered 0.850 uV
-  unmix: tryptophan 1.0000 (true 1), fuel 100.00 (true 100)
-  fuel ratio learned: 0.1040 (true 0.104)
-  RED reason: water with microbial growth: ground and sample
-<span class="ok">21 passed, 0 failed</span>
-<span class="am">esp32/ drivers: written to the datasheets, not yet run on hardware</span></pre>
-        <ol class="flow">
-          <li><b>Wait for still.</b> LIS3DH confirms the cup is upright and not moving.</li>
-          <li><b>Settle 30 s.</b> Water and biomass sink into the sump.</li>
-          <li><b>Water check.</b> AD5933 |Z| at 1 kHz: under 3 MΩ is water.</li>
-          <li><b>Interlock.</b> UV only if upright, still and wet.</li>
-          <li><b>Lock-in, three channels.</b> Reference, 350 nm, 380 nm; 6 s each at 1 kHz.</li>
-          <li><b>Unmix.</b> Divide by the reference, solve for tryptophan and fuel, correct for temperature.</li>
-          <li><b>Decide.</b> GREEN / AMBER / RED, or abort on any failed self-test.</li>
+      <div class="reach">
+        <h3>How we reach them</h3>
+        <ol>
+          <li><b>Show it at the fuel drain.</b> A 60-second demo beats a brochure. We start with flight schools near us in Georgia, then Florida and Texas.</li>
+          <li><b>Go where pilots gather.</b> Fly-ins, flight-school groups and mission-aviation networks, where one operator tells the next.</li>
+          <li><b>Let the data sell the next cup.</b> Every FANG Network map shows a fleet manager what their neighbours' fuel looks like.</li>
         </ol>
+        <p class="reach-n"><b>1,105</b> flight-school businesses in the US<a class="cite" href="#s15">15</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ======================================================= ROADMAP -->
-  <section class="flat" id="roadmap">
-    <div class="wrap" data-way="left" data-say="Next stop: the Summit.">
-      <div class="sec-head"><p class="label">Roadmap</p><h2>From files to fuel.</h2></div>
-      <div class="timeline">
-        <div class="tl done"><p class="d">Oct 29, 2026</p><h3>Lean Canvas</h3><p>Problem, market, unit economics.</p></div>
-        <div class="tl done"><p class="d">Dec 2026</p><h3>Rev A designed</h3><p>Schematic, PCB, enclosure, simulations, firmware core.</p></div>
-        <div class="tl now"><p class="d">Jan 7, 2027</p><h3>Innovation Stage</h3><p>Brief, video, this site.</p></div>
-        <div class="tl todo"><p class="d">Jan–Feb 2027</p><h3>Build + bench</h3><p>Tryptophan standards, naphthalene spikes, lab-grown fuel microbes. With help from Georgia Tech and Emory.</p></div>
-        <div class="tl todo"><p class="d">Mar 2027</p><h3>Field trial</h3><p>A flight school and a bush operator, FANG next to FUELSTAT kits.</p></div>
-        <div class="tl todo"><p class="d">Apr 21–24, 2027</p><h3>Innovation Summit</h3><p>Pitch with field data.</p></div>
-        <div class="tl todo"><p class="d">Late 2027</p><h3>Rev B + Network</h3><p>Cost-down to $75 parts. FANG Network beta.</p></div>
+  <!-- ====================================================== BUSINESS -->
+  <section class="business" id="business" aria-labelledby="business-h">
+    <div class="wrap"><div class="panel">
+      <div class="head"><h2 id="business-h">How FANG pays its own way.</h2>
+        <p class="sub">Sell the cup once. Charge $15 a month per aircraft for logging, alerts and the FANG Network. Costs come from our parts list; the plan comes from a script in the repo you can rerun.</p></div>
+
+      <div class="biz-tiles">
+        <div class="tile t-blue"><p class="big">$499</p><p>flight schools, $899 repair shops, plus $15 per aircraft a month.</p></div>
+        <div class="tile t-white"><p class="big">$133</p><p>to build one cup at 1,000 units: $107 of parts plus assembly and shipping. The prototype costs $525.</p></div>
+        <div class="tile t-yellow"><p class="big">73%</p><p>gross margin on a $499 cup, 85% on $899. About 80% after the rev C cost-down to $75 of parts.</p></div>
       </div>
-    </div>
+
+      <h3 class="biz-h">Against what's on the market</h3>
+      <p class="swipe" aria-hidden="true">Swipe the table to compare →</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison with existing fuel tests">
+        <table class="compare">
+          <thead><tr><th scope="col"></th><th scope="col">Lab culture</th><th scope="col">MicrobMonitor2 gel</th><th scope="col">FUELSTAT kit</th><th scope="col" class="us">FANG</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Answer in</th><td>4 to 10 days<a class="cite" href="#s3">3</a></td><td>up to 4 days<a class="cite" href="#s16">16</a></td><td>10 to 15 minutes<a class="cite" href="#s17">17</a></td><td class="us">60 seconds</td></tr>
+            <tr><th scope="row">Each test uses up</th><td>a sample and shipping</td><td>a gel bottle</td><td>a whole kit, about $137<a class="cite" href="#s6">6</a></td><td class="us">nothing</td></tr>
+            <tr><th scope="row">Checks for water too</th><td>no</td><td>no</td><td>no</td><td class="us">yes</td></tr>
+            <tr><th scope="row">Every flight day?</th><td>no</td><td>no</td><td>too costly</td><td class="us">yes, $0.34 a test</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="biz-note">FANG doesn't replace these tests. A red light still goes to the lab; FANG tells you when to send it.</p>
+
+      <div class="biz-two">
+        <div>
+          <h3 class="biz-h">Three-year plan</h3>
+          <table class="plan">
+            <thead><tr><th scope="col"></th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cups sold</th><td>40</td><td>250</td><td>1,000</td></tr>
+              <tr><th scope="row">Aircraft on the network</th><td>200</td><td>1,450</td><td>6,450</td></tr>
+              <tr><th scope="row">Cost to build a cup</th><td>$251</td><td>$174</td><td>$133</td></tr>
+              <tr><th scope="row">Revenue</th><td>$40k</td><td>$288k</td><td>$1.27M</td></tr>
+              <tr><th scope="row">Gross margin</th><td>71%</td><td>80%</td><td>84%</td></tr>
+            </tbody>
+          </table>
+          <p class="biz-note">A projection, not a promise. Year 1 starts July 2027. We assume five aircraft per cup and a 15% share of $899 sales; build cost falls along a learning curve between our 1-unit and 1,000-unit quotes. <a href="https://github.com/shaunakbuche/fang/blob/main/design/business_plan.py">See the script</a>.</p>
+        </div>
+        <div>
+          <h3 class="biz-h">Funding, step by step</h3>
+          <ol class="fund">
+            <li><b>$1,430 to the Summit.</b> $525 prototype, $600 lab supplies for bench tests, $65 provisional patent filing, $240 hosting. Team and school support, plus pitch prizes.</li>
+            <li><b>$10,000 for the first 40 cups.</b> Pilot customers pay $499 up front for a cup that costs $251 to build, so preorders pay for the batch.</li>
+            <li><b>Grants and seed for rev B.</b> Field data from the trial is what we take to aviation-safety and student-innovation grants.</li>
+          </ol>
+          <h3 class="biz-h">Why it's hard to copy</h3>
+          <ul class="moat">
+            <li><b>The data.</b> Every bench and field test pairs a FANG reading with a lab result. That jet-fuel calibration set only grows with use.</li>
+            <li><b>The network.</b> Each new cup makes everyone's fuel map sharper.</li>
+            <li><b>The method.</b> We published the design openly. US law gives inventors one year after their own disclosure to file, and we plan to file a provisional patent on the two-colour cup before the Summit.</li>
+          </ul>
+        </div>
+      </div>
+    </div></div>
   </section>
 
-  <!-- ======================================================= TEAM -->
-  <section class="flat alt" id="team">
-    <div class="wrap" data-way="right">
-      <div class="sec-head"><p class="label">Team</p><h2>Four students. Second Conrad.</h2><p class="lede">We built Vigil, a reusable vital-sign headband that won the 2025–26 Power Pitch Award in Health &amp; Nutrition. FANG is what we learned from it: one narrow user, one simple form factor, real numbers.</p></div>
-      <div class="team">
-        <div class="mem"><div class="av">SB</div><h3>Shaunak Buche</h3></div>
-        <div class="mem"><div class="av">VK</div><h3>Vedant Kalipatnapu</h3></div>
-        <div class="mem"><div class="av">VR</div><h3>Vishwa Rajan</h3></div>
-        <div class="mem"><div class="av">VM</div><h3>Vedant Mehta</h3></div>
+  <!-- ====================================================== PROOF -->
+  <section class="proof" id="proof" aria-labelledby="proof-h">
+    <div class="wrap"><div class="panel">
+      <div class="head"><h2 id="proof-h">The physics, checked before we build.</h2>
+        <p class="sub">Every chart is simulated from published constants and datasheets. The scripts are in the repo, and the bench-test plan says how each one gets measured on real hardware.</p></div>
+      <div class="figs">
+        <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow spectra of bacteria and jet fuel with FANG's two colour bands" loading="lazy" decoding="async" width="1319" height="661"><figcaption><b>Why two colours.</b> At 380 nm bacteria keep 40% of their glow; jet fuel keeps 10%.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="Limit of detection histograms" loading="lazy" decoding="async" width="1360" height="691"><figcaption><b>Detection limit.</b> ~1,100 bacteria/mL in clean water, matching a published sensor (1,400)<a class="cite" href="#s12">12</a>. In tank water two colours do 19× better than one.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="Early warning simulation" loading="lazy" decoding="async" width="1400" height="559"><figcaption><b>The early-warning race.</b> 20,000 simulated contaminations. Counting fungus and biofilm, FANG catches 86% before they turn heavy; monthly kits catch 64%. Counting only free bacteria, FANG is too late. That unknown is our first bench test.</figcaption></figure>
+        <figure class="fig"><img src="./img/impedance_spectra.webp" alt="Water versus fuel impedance" loading="lazy" decoding="async" width="1336" height="666"><figcaption><b>Water vs fuel.</b> 4.9 orders of magnitude apart. Impossible to confuse.</figcaption></figure>
+        <figure class="fig"><img src="./img/network_source_tracing.webp" alt="Finding the contaminated fuel truck" loading="lazy" decoding="async" width="1319" height="637"><figcaption><b>Find the bad truck.</b> Combining every cup's readings names the contaminated fuel source in a median of 5 days.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/circuit_spice.webp" alt="Amplifier and LED driver circuit simulations" loading="lazy" decoding="async" width="1400" height="389"><figcaption><b>Circuits.</b> The 100 MΩ amplifier is flat to 1.7 kHz; the UV light's current settles to 100.2 mA in 12 µs.</figcaption></figure>
       </div>
-    </div>
+      <h3 class="risk-h" id="risks">What could break FANG, and what we did about it</h3>
+      <div class="notes">
+        <div class="pin"><h4>Jet fuel glows too</h4><p>Naphthalene in Jet A glows at 337 nm under UV<a class="cite" href="#s5">5</a>, right where microbes do.</p><p class="fix">Second colour at 380 nm, 19× better. Next: glow lifetime (3 ns vs tens of ns).</p></div>
+        <div class="pin"><h4>How bright is a colony?</h4><p>Real tank biofilm may carry far more protein per colony than free bacteria. Nobody has measured it for fuel.</p><p class="fix">Bench tests with lab-grown fuel microbes next to FUELSTAT kits.</p></div>
+        <div class="pin"><h4>UV next to people</h4><p>280 nm light hurts eyes and skin.</p><p class="fix">It only fires when the cup is upright, still and full. The 9 V supply is off by default in hardware.</p></div>
+        <div class="pin"><h4>Certification</h4><p>Anything installed on an aircraft needs approval.</p><p class="fix">FANG never touches the aircraft. A red result still goes to a lab first.</p></div>
+      </div>
+    </div></div>
   </section>
 
-  <!-- ======================================================= OPEN -->
-  <section class="flat" id="open">
-    <div class="wrap" data-way="left">
-      <div class="sec-head"><p class="label">Open hardware</p><h2>Take it. Build it. Improve it.</h2><p class="lede">Hardware under CERN-OHL-S-2.0, firmware and scripts under MIT, docs under CC BY 4.0. Everything on this page regenerates from the repository.</p></div>
-      <div class="btns">
-        <a class="btn solid" href="https://github.com/shaunakbuche/fang">GitHub repository ↗</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/hardware">hardware/</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/mechanical">mechanical/</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/simulation">simulation/</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/firmware">firmware/</a>
-        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/docs">docs/</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================= SOURCES -->
-  <section class="flat alt" id="sources">
-    <div class="wrap" data-way="right">
-      <div class="sec-head"><p class="label">Sources</p><h2>Check our work.</h2></div>
-      <div class="marquee" id="marquee"><div class="track">
-        <span>IATA GM-MCAFT</span><span>ASTM D6469</span><span>ASTM D7978</span><span>JIG · IATA · A4A · IFQP joint notice 2026</span><span>Sensors 2018, 18, 2210</span><span>Water Research 2018</span><span>Airbus Safety First</span><span>US 10,895,533</span><span>WFP UNHAS 2025</span><span>MAF</span>
-        <span>IATA GM-MCAFT</span><span>ASTM D6469</span><span>ASTM D7978</span><span>JIG · IATA · A4A · IFQP joint notice 2026</span><span>Sensors 2018, 18, 2210</span><span>Water Research 2018</span><span>Airbus Safety First</span><span>US 10,895,533</span><span>WFP UNHAS 2025</span><span>MAF</span>
-      </div><button id="marqueeBtn">Pause</button></div>
-      <ol class="sources">
-        <li id="s-airbus"><a href="https://safetyfirst.airbus.com/app/themes/mh_newsdesk/iframe.php?p=73571">Airbus Safety First: Fuel microbiological contamination treatment</a></li>
-        <li id="s-iata12"><a href="https://conidia.com/aviation-fuel-testing/">Conidia: IATA recommends a jet-fuel microbial test at least every 12 months</a></li>
-        <li id="s-avweek"><a href="https://aviationweek.com/asia-air-transport-mro/japanese/fuel-tanks-parked-aircraft-face-additional-inspections">Aviation Week: sampling, shipping and lab results take 4–10 days</a></li>
-        <li id="s-gsw"><a href="https://www.aviationpros.com/gse/fueling-equipment-accessories/quality-control/article/21149610/how-fuel-contamination-threatens-grounded-aircraft">Ground Support Worldwide (2020): How fuel contamination threatens grounded aircraft</a></li>
-        <li id="s-naph"><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10895533">US 10,895,533: native fluorescence of Jet A naphthalene (~1.8 wt%) at 280 nm excitation</a></li>
-        <li id="s-kit"><a href="https://www.aircraftspruce.com/catalog/pnpages/05-29013.php">Aircraft Spruce: FUELSTAT One individual jet fuel test kit, $135.95</a></li>
-        <li id="s-aog"><a href="https://en.wikipedia.org/wiki/Aircraft_on_ground">Aircraft on ground: Boeing cost estimate</a></li>
-        <li id="s-maf"><a href="https://myjobscotland.gov.uk/organisations/maf-uk">MAF UK: 138 light aircraft, 26 countries, ~1,400 destinations</a> · <a href="https://australianaviation.com.au/?p=1407687">Australian Aviation (2025): fleet of 117</a></li>
-        <li id="s-unhas"><a href="https://wfp.org/logistics/aviation">WFP: UNHAS carried over 240,000 passengers to ~362 destinations in 2025</a></li>
-        <li id="s-lht"><a href="https://aviationweek.com/mro/microbial-mitigation-matters-more-fleets-remain-idle">Aviation Week: Lufthansa Technik on low-utilisation aircraft</a></li>
-        <li id="s-jig"><a href="https://www.iata.org/contentassets/b7d9bbf3fe334d52aa02d67cc2e51337/joint-notice-to-industry_mbg-in-aviation-fuel_may-2026.pdf">JIG · IATA · A4A · IFQP: Joint Notice to Industry, MBG in aviation fuel (May 2026)</a></li>
-        <li id="s-tlf"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6068492">Sensors 2018: low-cost tryptophan fluorescence sensor, LOD 1.4×10³ CFU/mL</a></li>
-        <li><a href="https://link.springer.com/10.1007/s40710-024-00696-5">Environmental Processes 2024: TLF sensors with 275 nm LEDs and ~357 nm filters</a></li>
-        <li><a href="https://discovery-pp.ucl.ac.uk/10045166/1/Taylor_Sorensen_etal_2018.pdf">Sorensen et al. 2018: TLF threshold values for faecally contaminated water</a></li>
-        <li><a href="https://store.astm.org/d7978-25a.html">ASTM D7978: light, moderate and heavy microbial contamination categories</a></li>
-        <li><a href="https://www.iata.org/en/store/publications/manuals-standards-and-regulations/guidance-material-on-microbiological-contamination-in-aircraft-fuel-tanks--gm-mcaft__gm-mcaft/">IATA Guidance Material on Microbiological Contamination in Aircraft Fuel Tanks</a></li>
+  <!-- ====================================================== ROADMAP -->
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <div class="head"><h2 id="roadmap-h">Cleared for takeoff.</h2></div>
+      <ol class="runway">
+        <li class="done"><time>Oct 29, 2026</time><b>Lean Canvas</b><span>Problem, market, unit economics.</span></li>
+        <li class="done"><time>Dec 2026</time><b>Rev A designed</b><span>Circuit board, cup, simulations, firmware core.</span></li>
+        <li class="now"><time>Jan 7, 2027</time><b>Innovation Stage</b><span>Brief, video and this site.</span></li>
+        <li><time>Jan–Feb 2027</time><b>Build and bench test</b><span>Lab-grown fuel microbes, with help from Georgia Tech and Emory.</span></li>
+        <li><time>Mar 2027</time><b>Field trial</b><span>A flight school and a bush operator, FANG next to kits.</span></li>
+        <li><time>Apr 21–24, 2027</time><b>Innovation Summit</b><span>Pitch with field data.</span></li>
+        <li><time>Late 2027</time><b>Rev B and the FANG Network</b><span>Cheaper parts, fleet-wide maps.</span></li>
       </ol>
     </div>
   </section>
+
+  <!-- ====================================================== TEAM -->
+  <section class="team" id="team" aria-labelledby="team-h">
+    <div class="wrap"><div class="panel panel-pink two">
+      <div class="head"><h2 id="team-h">Two students, one cup.</h2>
+        <p class="sub">We kept coming back to one question. Pilots check their fuel for water before every flight, so why do they check for microbes only once a year? The answer was cost and time. FANG is our fix for both.</p>
+        <ul class="people">
+          <li><span class="av a1">SB</span>Shaunak Buche</li><li><span class="av a2">VS</span>Vishesh Sood</li>
+        </ul>
+        <p class="team-help">Getting help from Georgia Tech and Emory to build and bench-test FANG.</p>
+      </div>
+      <dl class="mvv">
+        <div class="m1"><dt>Mission</dt><dd>Give every pilot a fuel answer before every flight, cheap enough to use every day.</dd></div>
+        <div class="m2"><dt>Vision</dt><dd>A live map of fuel health, built from thousands of cups, that finds a bad fuel truck in days instead of after a grounding.</dd></div>
+        <div class="m3"><dt>Values</dt><dd><b>Show the math.</b> Every number has a source or a script. <b>Name our weak spots.</b> Our risks are on this page. <b>Build for the person holding the cup.</b> One light, 60 seconds.</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <!-- ====================================================== FILES + SOURCES -->
+  <section class="files" id="files" aria-labelledby="files-h">
+    <div class="wrap"><div class="panel">
+      <div class="head"><h2 id="files-h">Take it. Build it. Make it better.</h2>
+        <p class="sub">Hardware under CERN-OHL-S-2.0, code under MIT, docs under CC BY 4.0. Everything on this page rebuilds from the repository.</p></div>
+      <div class="row">
+        <a class="btn btn-yellow" href="https://github.com/shaunakbuche/fang">Open the repository</a>
+        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/hardware">Circuit board</a>
+        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/mechanical">Cup CAD</a>
+        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/simulation">Simulations</a>
+        <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/firmware">Firmware</a>
+        <a class="btn" href="https://github.com/shaunakbuche/fang/blob/main/design/validation-report.md">Validation report</a>
+      </div>
+      <h3 class="src-h">Sources</h3>
+      <ol class="sources">
+        <li id="s1"><a href="https://safetyfirst.airbus.com/app/themes/mh_newsdesk/iframe.php?p=73571">Airbus Safety First: fuel microbiological contamination</a></li>
+        <li id="s2"><a href="https://conidia.com/aviation-fuel-testing/">Conidia: IATA recommends a microbial test at least every 12 months</a></li>
+        <li id="s3"><a href="https://aviationweek.com/asia-air-transport-mro/japanese/fuel-tanks-parked-aircraft-face-additional-inspections">Aviation Week: lab results take 4–10 days</a></li>
+        <li id="s4"><a href="https://www.aviationpros.com/gse/fueling-equipment-accessories/quality-control/article/21149610/how-fuel-contamination-threatens-grounded-aircraft">Ground Support Worldwide (2020): how fuel contamination threatens grounded aircraft</a></li>
+        <li id="s5"><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10895533">US 10,895,533: Jet A naphthalene fluorescence under 280 nm light</a></li>
+        <li id="s6"><a href="https://www.aircraftspruce.com/catalog/pnpages/05-29013.php">Aircraft Spruce: FUELSTAT One test kit, $135.95</a></li>
+        <li id="s7"><a href="https://en.wikipedia.org/wiki/Aircraft_on_ground">Aircraft on ground: Boeing cost estimate</a></li>
+        <li id="s8"><a href="https://myjobscotland.gov.uk/organisations/maf-uk">MAF UK: 138 light aircraft in 26 countries</a>; <a href="https://australianaviation.com.au/?p=1407687">Australian Aviation (2025): fleet of 117</a></li>
+        <li id="s9"><a href="https://wfp.org/logistics/aviation">WFP: UNHAS flew 240,000 passengers to about 362 destinations in 2025</a></li>
+        <li id="s10"><a href="https://aviationweek.com/mro/microbial-mitigation-matters-more-fleets-remain-idle">Aviation Week: Lufthansa Technik on low-utilisation aircraft</a></li>
+        <li id="s11"><a href="https://www.iata.org/contentassets/b7d9bbf3fe334d52aa02d67cc2e51337/joint-notice-to-industry_mbg-in-aviation-fuel_may-2026.pdf">JIG, IATA, A4A, IFQP: joint notice on microbes in aviation fuel (May 2026)</a></li>
+        <li id="s12"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6068492">Sensors 2018: low-cost tryptophan sensor, 1,400 CFU/mL</a></li>
+        <li id="s13"><a href="https://link.springer.com/10.1007/s40710-024-00696-5">Environmental Processes 2024: tryptophan sensors with 275 nm LEDs</a></li>
+        <li id="s14"><a href="https://store.astm.org/d7978-25a.html">ASTM D7978: light, moderate and heavy contamination categories</a></li>
+        <li id="s15"><a href="https://www.ibisworld.com/industry-statistics/number-of-businesses/flying-schools-united-states/">IBISWorld: 1,105 flight-school businesses in the US (2025)</a></li>
+        <li id="s16"><a href="https://s3.eu-west-1.amazonaws.com/media.echamicrobiology.co.uk/2021/02/EP259-MM2-Quick-Guide-Aircraft-Fuel-Tank-Samples_130121.pdf">ECHA: MicrobMonitor2 quick guide, read after 4 days</a></li>
+        <li id="s17"><a href="https://txtav.com/en/parts/featured/fuelstat-plus">Textron Aviation: FUELSTAT Plus gives results in 10 to 15 minutes</a></li>
+      </ol>
+    </div></div>
+  </section>
 </main>
 
-<footer>
+<footer class="foot">
+  <div class="ground" aria-hidden="true">
+    <div class="trees"></div>
+    <div class="tarmac" id="landing"><i></i></div>
+  </div>
   <div class="wrap">
-    <span>FANG · Fuel Analysis of Nascent Growth · Conrad Challenge 2026–27</span>
-    <span>Simulated results are labelled. Kilo is fictional.</span>
-    <a href="#top">Back to top ↑</a>
+    <p>FANG, Fuel Analysis of Nascent Growth. Built by Shaunak Buche and Vishesh Sood for the Conrad Challenge 2026–27, Aerospace and Aviation.</p>
+    <p>Simulated results are labelled. Kilo is fictional, and she always lands safely.</p>
+    <a href="#top">Take off again</a>
   </div>
 </footer>
-
-<script type="module" src="assets/main.js"></script>
-<script type="module" src="assets/story.js"></script>
 </body>
 </html>

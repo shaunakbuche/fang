@@ -31,14 +31,15 @@ rng = np.random.default_rng(20261212)
 R = {}
 
 # ---------------------------------------------------------------- plot style (matches the website)
-BG, FG, MUTED, GRID = "#0b100e", "#e6efe8", "#8fa197", "#1f2a25"
-GREEN, AMBER, RED, BLUE, VIOLET = "#7dffb3", "#ffb547", "#ff5d5d", "#7cc7ff", "#b69cff"
+BG, FG, MUTED, GRID = "#FFFCF2", "#0E1A40", "#4A5578", "#EDE6D3"
+GREEN, AMBER, RED, BLUE, VIOLET = "#1FB872", "#F5A300", "#FF4B3E", "#1E9BF0", "#7B5CFF"
 plt.rcParams.update({
     "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": FG,
-    "axes.labelcolor": MUTED, "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "font.size": 11,
-    "axes.titleweight": "regular", "axes.titlesize": 13, "axes.titlecolor": FG, "legend.frameon": False,
-    "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False,
+    "axes.labelcolor": FG, "axes.edgecolor": FG, "axes.linewidth": 2.2, "xtick.color": FG, "ytick.color": FG,
+    "xtick.major.width": 1.6, "ytick.major.width": 1.6, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 1.0,
+    "font.size": 11.5, "axes.titleweight": "bold", "axes.titlesize": 14, "axes.titlecolor": FG, "legend.frameon": False,
+    "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 2.6,
+    "patch.edgecolor": FG, "patch.linewidth": 1.2,
 })
 
 
@@ -48,8 +49,7 @@ def save(fig, name):
 
 
 def tag(ax):
-    ax.text(0.995, 1.01, "SIMULATED", transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=8, color=AMBER, family="DejaVu Sans Mono")
+    ax.figure.text(0.995, 0.005, "simulated", ha="right", va="bottom", fontsize=9, color=RED, fontweight="bold")
 
 
 # ============================================================================
