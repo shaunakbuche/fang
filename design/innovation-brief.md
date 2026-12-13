@@ -29,7 +29,7 @@ We are Shaunak Buche and Vishesh Sood. Between us we cover every job the company
 
 We started with one question. Pilots check their fuel for water before every flight, so why check for microbes only once a year? The answer was cost and time. We set out to fix both.
 
-We are getting help from Georgia Tech and Emory to build and bench-test FANG. Our values are simple: show the math, name our weak spots and build for the person holding the cup.
+We build FANG at Georgia Tech's Hive Makerspace and test it through Georgia Tech's Daniel Guggenheim School of Aerospace Engineering. Our field trial starts at Gwinnett County Airport (Briscoe Field) in May 2027. Our values are simple: show the math, name our weak spots and build for the person holding the cup.
 
 ## 3. Opportunity
 

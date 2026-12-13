@@ -73,7 +73,7 @@ fang_result_t fang_decide(const fang_test_t *t, const fang_limits_t *L, const ch
     else if (t->water == FANG_IMP_FAULT) { r = FANG_ABORT; w = "electrode fault"; }
     else if (t->water == FANG_DRY) { r = FANG_GREEN; w = "no free water: no habitat for microbes"; }
     else if (!t->optics.valid) { r = FANG_YELLOW; w = "water found, optics invalid: re-test"; }
-    else if (t->optics.trp >= L->trp_red) { r = FANG_RED; w = "water with microbial growth: ground and sample"; }
+    else if (t->optics.trp >= L->trp_red) { r = FANG_RED; w = "water with microbial growth: send a sample to the lab"; }
     else if (t->optics.trp >= L->trp_yellow) { r = FANG_YELLOW; w = "water with rising biology: drain and re-test"; }
     else { r = FANG_YELLOW; w = "free water, no growth yet: keep draining"; }
     if (why) *why = w;

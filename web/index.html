@@ -45,7 +45,7 @@
   <span class="hangar" id="hangar" aria-hidden="true"></span>
   <nav class="links" aria-label="Sections">
     <div class="dd"><button aria-expanded="false">Product</button>
-      <div class="dd-menu"><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">The circuit board</a></div></div>
+      <div class="dd-menu"><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#worked">The test in numbers</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">The circuit board</a><a href="#app">The app</a></div></div>
     <div class="dd"><button aria-expanded="false">Proof</button>
       <div class="dd-menu"><a href="#built">What we've built</a><a href="#proof">Proof so far</a><a href="#bench">Bench tests</a><a href="#original">Originality check</a><a href="#questions">Questions we expect</a><a href="#files">Files and sources</a><a href="./fang-research-paper.pdf">Research paper (PDF)</a></div></div>
     <div class="dd"><button aria-expanded="false">Business</button>
@@ -58,7 +58,7 @@
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">Circuit board</a>
+  <a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#worked">The test in numbers</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">Circuit board</a><a href="#app">The app</a>
   <a href="#built">What we've built</a><a href="#proof">Simulations</a><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#questions">Questions</a><a href="#files">Files</a><a href="./fang-research-paper.pdf">Research paper</a>
 </div>
 
@@ -166,7 +166,7 @@
             <div><dt>What it is</dt><dd>The clear fuel cup pilots already use, with a UV sensor in its floor. It checks for water and microbes in 60 seconds.</dd></div>
             <div><dt>Who buys first</dt><dd>Jet-fuel operators in hot, wet places. First, bush planes that fly medicine. Then charter fleets and flight schools in Georgia, Florida and Texas.</dd></div>
             <div><dt>Impact</dt><dd>Fewer clogged engines and surprise groundings. Fewer thrown-away kits, and biocide only when a test calls for it.</dd></div>
-            <div><dt>Where we are</dt><dd>The design is finished. We build the prototype and start bench tests in January 2027.</dd></div>
+            <div><dt>Where we are</dt><dd>The design is finished. We build it at Georgia Tech's Hive Makerspace, test it through Georgia Tech Aerospace Engineering, then start a field trial at Gwinnett County Airport in May 2027.</dd></div>
           </dl>
         </div>
         <div class="pass-stub" aria-label="Key numbers">
@@ -327,6 +327,23 @@
       </section>
     </div>
   </div>
+  <!-- ====================================================== THE SAME TEST, IN NUMBERS -->
+  <section class="worked" id="worked" aria-labelledby="worked-h">
+    <div class="wrap">
+      <div class="head"><h2 id="worked-h">The same test, in numbers</h2>
+        <p class="sub">One example from our model, step by step. Bench tests set the real levels.</p></div>
+      <ol class="calc">
+        <li><b>Check for water</b><span class="eq">|Z| = 34 kΩ</span><span>Under 3 MΩ, so there is free water. The UV light may turn on.</span></li>
+        <li><b>Read two colours</b><span class="eq">350 nm: 1,260 pA<br>380 nm: 144 pA</span><span>Each is a 6-second read that only counts light flashing in step with the LED.</span></li>
+        <li><b>Know the fuel</b><span class="eq">fuel 0.100, microbes 0.40</span><span>Share of each glow that shows up at 380 nm. The fuel's share is learned from this fuel's dry drains.</span></li>
+        <li><b>Subtract the fuel</b><span class="eq">(144 − 0.100 × 1,260) ÷ (0.40 − 0.100) = 60 pA</span><span>That is the microbe glow. The fuel's own 1,200 pA is taken out.</span></li>
+        <li><b>Check the error</b><span class="eq">±12 pA</span><span>If the fuel's share is 3% off, the answer moves 12 pA. 60 pA is five times that, so it is real.</span></li>
+        <li class="calc-end"><b>Decide</b><span class="eq">60 ÷ 150 = 0.40</span><span>Red is set at 150 pA in this example. 0.40 is past the yellow line at 0.35: drain and re-test, and watch the trend.</span><em class="res-chip">Yellow</em></li>
+      </ol>
+      <p class="calc-note">Example numbers from our optical model (simulated). The formula is the same one the firmware runs.</p>
+    </div>
+  </section>
+
   <!-- ====================================================== WHY FANG WINS: the comparison, full-bleed -->
   <section class="versus" id="compare" aria-labelledby="compare-h">
     <div class="wrap">
@@ -437,7 +454,7 @@
             <tr><th scope="row">Self-check</th><td>UV light current, a reference sensor and the water pins, on every test</td></tr>
             <tr><th scope="row">Needs signal?</th><td>No. Results go to the FANG Network through a phone later.</td></tr>
             <tr><th scope="row">Main parts</th><td>280 nm UV LED, two UV photodiodes, AD5933 water chip, ESP32-S3. All sold today.</td></tr>
-            <tr><th scope="row">Status</th><td>Design finished. Build and bench tests start January 2027.</td></tr>
+            <tr><th scope="row">Status</th><td>Design finished. Build and bench tests from January 2027. Field trial at Briscoe Field from May 2027.</td></tr>
             <tr><th scope="row">Patent</th><td>Provisional filing planned for spring 2027</td></tr>
           </tbody>
         </table>
@@ -470,6 +487,78 @@
       </div>
     </div></div>
   </section>
+  <!-- ====================================================== THE APP -->
+  <section class="app" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="head"><h2 id="app-h">The FANG app</h2>
+        <p class="sub">Each cup sends its result to a phone, then to the FANG Network. This is the rev A design, shown with example data.</p></div>
+      <div class="phones">
+        <figure class="phone">
+          <div class="ph-screen">
+            <div class="ph-bar"><span>07:42</span><span>FANG</span></div>
+            <p class="ph-meta">Aircraft 07<br><b>Left wing sump</b></p>
+            <div class="ph-result"><i aria-hidden="true"></i><div><b>Yellow</b><span>Rising biology. Drain and re-test.</span></div></div>
+            <dl class="ph-rows">
+              <div><dt>Free water</dt><dd>Yes, 34 kΩ</dd></div>
+              <div><dt>Microbe glow</dt><dd>60 pA</dd></div>
+              <div><dt>Share of red level</dt><dd>0.40</dd></div>
+              <div><dt>Fuel glow removed</dt><dd>1,200 pA</dd></div>
+              <div><dt>Self-checks</dt><dd>LED, window, still</dd></div>
+            </dl>
+            <div class="ph-btns"><span class="ph-btn">Re-test</span><span class="ph-btn ph-ghost">Log a lab sample</span></div>
+          </div>
+          <figcaption><b>Every test, with its numbers.</b> The same values as the worked example.</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="ph-screen">
+            <div class="ph-bar"><span>07:43</span><span>FANG</span></div>
+            <p class="ph-meta">Aircraft 07<br><b>Last 6 weeks</b></p>
+            <svg class="ph-chart" viewBox="0 0 240 150" role="img" aria-label="Microbe glow rising over six weeks, just past the yellow line, toward the red level">
+              <line x1="28" y1="16.0" x2="232" y2="16.0" stroke="#FF4B3E" stroke-width="2" stroke-dasharray="5 4"/><text x="30" y="11.0" font-size="10" fill="#0E1A40">red 1.0</text>
+              <line x1="28" y1="87.5" x2="232" y2="87.5" stroke="#E0A800" stroke-width="2" stroke-dasharray="5 4"/><text x="30" y="82.5" font-size="10" fill="#0E1A40">yellow 0.35</text>
+              <line x1="28" y1="126" x2="232" y2="126" stroke="#0E1A40" stroke-width="1.5"/>
+              <polyline points="40,121.6 78,119.4 116,116.1 154,109.5 192,99.6 228,82.0" fill="none" stroke="#0E1A40" stroke-width="2.5" stroke-linejoin="round"/>
+              <g fill="#FFFCF2" stroke="#0E1A40" stroke-width="2"><circle cx="40" cy="121.6" r="3.5"/><circle cx="78" cy="119.4" r="3.5"/><circle cx="116" cy="116.1" r="3.5"/><circle cx="154" cy="109.5" r="3.5"/><circle cx="192" cy="99.6" r="3.5"/></g>
+              <circle cx="228" cy="82.0" r="5" fill="#FFD23F" stroke="#0E1A40" stroke-width="2"/><text x="220" y="73.0" text-anchor="end" font-size="10" font-weight="700" fill="#0E1A40">0.40</text>
+              <text x="40" y="142" text-anchor="middle" font-size="10" fill="#3B4668">wk 1</text><text x="228" y="142" text-anchor="middle" font-size="10" fill="#3B4668">today</text>
+            </svg>
+            <p class="ph-note">Rising for 3 weeks. At this pace it reaches red in about 12 days.</p>
+            <ul class="ph-tanks"><li><i class="g"></i>Right wing sump: dry</li><li><i class="g"></i>Centre tank: dry</li><li><i class="y"></i>Left wing sump: rising</li></ul>
+            <div class="ph-btns"><span class="ph-btn">Share with maintenance</span><span class="ph-btn ph-ghost">Remind me before the next flight</span></div>
+          </div>
+          <figcaption><b>Trends, not just one test.</b> Days of warning before red.</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="ph-screen">
+            <div class="ph-bar"><span>07:45</span><span>FANG Network</span></div>
+            <div class="ph-alert"><b>Truck 2 is the likely source: 99%</b><span>Three planes fuelled from it show rising glow. Check its filter and sump.</span></div>
+            <svg class="ph-map" viewBox="0 0 240 190" role="img" aria-label="Map of an airport ramp: lines link fuel truck 2 to three aircraft with rising readings">
+              <rect x="10" y="150" width="220" height="16" rx="3" fill="#3B4668"/><line x1="24" y1="158" x2="216" y2="158" stroke="#FFFCF2" stroke-width="2" stroke-dasharray="10 8"/>
+              <g stroke="#FF4B3E" stroke-width="2" stroke-dasharray="4 3"><line x1="120" y1="46" x2="56" y2="92"/><line x1="120" y1="46" x2="118" y2="110"/><line x1="120" y1="46" x2="191" y2="96"/></g>
+              <g font-size="10" fill="#0E1A40" text-anchor="middle">
+                <rect x="20" y="24" width="40" height="22" rx="4" fill="#FFFCF2" stroke="#0E1A40" stroke-width="2"/><text x="40" y="39">T1</text>
+                <rect x="100" y="24" width="40" height="22" rx="4" fill="#FFE1DE" stroke="#FF4B3E" stroke-width="3"/><text x="120" y="39">T2</text>
+                <rect x="180" y="24" width="40" height="22" rx="4" fill="#FFFCF2" stroke="#0E1A40" stroke-width="2"/><text x="200" y="39">T3</text>
+              </g>
+              <g stroke="#0E1A40" stroke-width="2">
+                <circle cx="52" cy="98" r="8" fill="#FFD23F"/><circle cx="118" cy="118" r="8" fill="#FFD23F"/><circle cx="196" cy="102" r="8" fill="#FFD23F"/>
+                <circle cx="24" cy="128" r="8" fill="#2EC97F"/><circle cx="84" cy="134" r="8" fill="#2EC97F"/><circle cx="156" cy="134" r="8" fill="#2EC97F"/><circle cx="220" cy="128" r="8" fill="#2EC97F"/>
+              </g>
+              <text x="120" y="184" text-anchor="middle" font-size="10" fill="#3B4668">fuel trucks (top), planes (dots), runway</text>
+            </svg>
+            <dl class="ph-rows">
+              <div><dt>Planes fuelled from truck 2</dt><dd>07, 12, 19</dd></div>
+              <div><dt>Other trucks</dt><dd>No rise</dd></div>
+            </dl>
+            <div class="ph-btns"><span class="ph-btn">Tell the fuel supplier</span></div>
+          </div>
+          <figcaption><b>The network finds the source.</b> In our model it names a bad truck in about 5 days.</figcaption>
+        </figure>
+      </div>
+      <p class="calc-note">App design, rev A. Example data, not real readings.</p>
+    </div>
+  </section>
+
   <!-- ====================================================== PROOF -->
   <section class="proof" id="proof" aria-labelledby="proof-h">
     <div class="wrap"><div class="head"><h2 id="proof-h">Proof so far</h2>
@@ -487,7 +576,7 @@
         <li><b>Microbe glow</b><span>A lab fluorometer reads yeast and bacteria at known counts under 280 nm light.</span><em>Planned, with a university lab</em></li>
         <li><b>Fuel's own glow</b><span>Water that has touched jet fuel, with and without microbes. Checks the two-colour trick.</span><em>Planned, with a university lab</em></li>
         <li><b>Cup mock-up</b><span>A 3D-printed cup shows water sliding onto the window.</span><em>Planned, December 2026</em></li>
-        <li><b>Full prototype</b><span>The FANG board next to FUELSTAT kits on the same samples. Target: 80% agreement.</span><em>January–February 2027</em></li>
+        <li><b>Full prototype</b><span>The FANG board next to FUELSTAT kits on the same samples. Target: 80% agreement.</span><em>January–April 2027, through Georgia Tech Aerospace Engineering</em></li>
       </ol>
       <p class="bench-link"><a href="https://github.com/shaunakbuche/fang/blob/main/design/bench-test-plan.md">Read the full test plan</a> or <a href="https://github.com/shaunakbuche/fang/blob/main/design/validation-report.md">the validation report</a>.</p>
     </div></div>
@@ -602,13 +691,12 @@
       <ol class="runway">
         <li class="done"><time>Oct 2026</time><b>The plan</b><span>Problem, market, unit economics.</span></li>
         <li class="now"><time>Dec 2026</time><b>Rev A designed</b><span>Circuit board, cup, simulations, firmware core.</span></li>
-        <li><time>Jan–Feb 2027</time><b>Build and bench test</b><span>Lab-grown fuel microbes, with help from Georgia Tech and Emory.</span></li>
-        <li><time>Mar 2027</time><b>Field trial</b><span>A flight school and a bush operator, FANG next to kits.</span></li>
-        <li><time>Apr 2027</time><b>Field results</b><span>Share the trial data with operators and fuel-quality groups.</span></li>
-        <li><time>Late 2027</time><b>Rev B and the FANG Network</b><span>Cheaper parts, fleet-wide maps.</span></li>
+        <li><time>Jan–Apr 2027</time><b>Build and bench test</b><span>Built at Georgia Tech's Hive Makerspace. Tested through Georgia Tech Aerospace Engineering.</span></li>
+        <li><time>May 2027</time><b>Field trial at Briscoe Field</b><span>Gwinnett County Airport. FANG runs next to the usual fuel checks and kits.</span></li>
+        <li><time>Late 2027</time><b>Field results and rev B</b><span>Share the trial data with operators and fuel-quality groups. Cheaper parts, fleet-wide maps.</span></li>
       </ol>
       <div class="trial">
-        <p><b>Fly on jet fuel? Join the spring 2027 field trial.</b> FANG runs next to your usual fuel checks, at no cost to you.</p>
+        <p><b>Our field trial starts at Briscoe Field in May 2027.</b> Fly on jet fuel somewhere else? FANG can run next to your usual fuel checks too, at no cost to you.</p>
         <a class="btn btn-yellow" href="mailto:shaunak.buche@gmail.com?subject=FANG%20field%20trial">Email us about the trial</a>
       </div>
     </div>
@@ -646,7 +734,7 @@
         <div class="m2"><dt>Vision</dt><dd>A live map of fuel health from thousands of cups. It finds a bad fuel truck in days, not after a grounding.</dd></div>
         <div class="m3"><dt>Values</dt><dd>We show where every number comes from, we list our own risks on this page, and we design for the pilot holding the cup.</dd></div>
       </dl>
-      <p class="team-help">Getting help from Georgia Tech and Emory to build and bench-test FANG.</p>
+      <p class="team-help">We build FANG at Georgia Tech's Hive Makerspace and test it through Georgia Tech Aerospace Engineering. Our field trial starts at Gwinnett County Airport in May 2027.</p>
     </div></div>
   </section>
   <!-- ====================================================== PARTNERS -->
@@ -654,9 +742,9 @@
     <div class="wrap">
       <div class="head"><h2 id="partners-h">Partners</h2></div>
       <ul class="partner-row">
-        <li data-partner="georgia-tech"><b>Georgia Tech</b><span>Georgia Institute of Technology, Atlanta</span></li>
-        <li data-partner="harvard"><b>Harvard University</b><span>Cambridge, Massachusetts</span></li>
-        <li data-partner="gwinnett-airport"><b>Gwinnett County Airport</b><span>Briscoe Field (LZU), Lawrenceville, Georgia</span></li>
+        <li data-partner="georgia-tech"><b>Georgia Tech</b><span>We build at the Hive Makerspace and test through the Daniel Guggenheim School of Aerospace Engineering.</span></li>
+        <li data-partner="harvard"><b>Harvard University</b><span>Research partner. Cambridge, Massachusetts.</span></li>
+        <li data-partner="gwinnett-airport"><b>Gwinnett County Airport</b><span>Field trial at Briscoe Field (LZU), Lawrenceville, Georgia, from May 2027.</span></li>
       </ul>
     </div>
   </section>
@@ -704,7 +792,7 @@
         <li id="s10"><a href="https://aviationweek.com/mro/microbial-mitigation-matters-more-fleets-remain-idle">Aviation Week: Lufthansa Technik on low-utilisation aircraft</a></li>
         <li id="s11"><a href="https://www.iata.org/contentassets/b7d9bbf3fe334d52aa02d67cc2e51337/joint-notice-to-industry_mbg-in-aviation-fuel_may-2026.pdf">JIG, IATA, A4A, IFQP: joint notice on microbes in aviation fuel (May 2026)</a></li>
         <li id="s12"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6068492">Sensors 2018: low-cost tryptophan sensor, 1,400 CFU/mL</a></li>
-        <li id="s13"><a href="https://link.springer.com/10.1007/s40710-024-00696-5">Environmental Processes 2024: tryptophan sensors with 275 nm LEDs</a></li>
+        <li id="s13"><a href="https://link.springer.com/10.1007/s40710-024-00696-5">Environmental Processes 2024: multi-wavelength fluorescence monitoring of faecal contamination in water</a></li>
         <li id="s14"><a href="https://store.astm.org/d7978-25a.html">ASTM D7978: light, moderate and heavy contamination categories</a></li>
         <li id="s15"><a href="https://www.ibisworld.com/industry-statistics/number-of-businesses/flying-schools-united-states/">IBISWorld: 1,105 flight-school businesses in the US (2025)</a></li>
         <li id="s16"><a href="https://s3.eu-west-1.amazonaws.com/media.echamicrobiology.co.uk/2021/02/EP259-MM2-Quick-Guide-Aircraft-Fuel-Tank-Samples_130121.pdf">ECHA: MicrobMonitor2 quick guide, read after 4 days</a></li>

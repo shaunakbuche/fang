@@ -188,14 +188,14 @@ With the selected passbands, tryptophan retains 40\% of its 350-nm signal at 380
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/spectra.pdf}
+\includegraphics[width=0.92\columnwidth]{figs/spectra.pdf}
 \caption{Modeled normalized emission of tryptophan and jet-fuel naphthalenes under 280-nm excitation, with the two detection passbands (shaded). Simulated.}
 \label{fig:spectra}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/lod_cdf.pdf}
+\includegraphics[width=0.92\columnwidth]{figs/lod_cdf.pdf}
 \caption{Cumulative distribution of the limit of detection over 200\,000 Monte Carlo draws. Simulated.}
 \label{fig:lod}
 \end{figure}
@@ -220,7 +220,7 @@ FANG, biomass factor 10--100 & 86\% & 33 \\
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/growth.pdf}
+\includegraphics[width=0.92\columnwidth]{figs/growth.pdf}
 \caption{Example contamination event (doubling time 2.5 days) with the detection levels of each method and the heavy threshold. Simulated.}
 \label{fig:growth}
 \end{figure}
@@ -230,7 +230,7 @@ At 1~kHz the electrode impedance is approximately 35~k$\Omega$ in fresh water, 6
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/impedance.pdf}
+\includegraphics[width=0.92\columnwidth]{figs/impedance.pdf}
 \caption{Electrode impedance magnitude versus frequency; the vertical line marks the 1-kHz measurement frequency. Simulated.}
 \label{fig:imp}
 \end{figure}
@@ -240,7 +240,7 @@ The transimpedance amplifier has a dc gain of 100~M$\Omega$, a $-3$-dB bandwidth
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/circuits.pdf}
+\includegraphics[width=0.84\columnwidth]{figs/circuits.pdf}
 \caption{ngspice results. (a) Transimpedance amplifier frequency response. (b) LED current over three chop cycles. Simulated with vendor macro-models.}
 \label{fig:circ}
 \end{figure}
@@ -271,7 +271,7 @@ The posterior identified the contaminated source with 0.99 probability after a m
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figs/network.pdf}
+\includegraphics[width=0.92\columnwidth]{figs/network.pdf}
 \caption{Posterior probability of each of six fuel sources being contaminated, updated daily, for one simulated run. Simulated.}
 \label{fig:net}
 \end{figure}
@@ -311,7 +311,7 @@ As ground equipment, FANG does not require airworthiness approval. It does requi
 A search of patents, products and literature in December 2026~\cite{orig} found no system combining a drain sampling cup, TLF of the settled water, a second color to cancel fuel fluorescence, and free-water sensing in one reading. The closest patent describes an in-tank light-scattering detector~\cite{hsc}; the closest product, an ATP test, requires reagents and a separate reader; and TLF sensors for drinking water do not address fuel fluorescence. If two-color unmixing proves insufficient, fluorescence lifetime offers a further discriminant: tryptophan decays in approximately 3~ns and naphthalene in tens of nanoseconds, so frequency-domain detection near 10~MHz could separate them independently of spectra.
 
 \section{Planned Experimental Validation}\label{sec:val}
-Table~\ref{tab:val} lists the bench tests that will replace simulated values with measurements, in the order in which they constrain the design~\cite{benchplan}. All organisms are biosafety level~1, fuel volumes are small, and UV work is performed in an enclosure.
+Table~\ref{tab:val} lists the bench tests that will replace simulated values with measurements, in the order in which they constrain the design~\cite{benchplan}. All organisms are biosafety level~1, fuel volumes are small, and UV work is performed in an enclosure. Bench testing will be conducted through the Daniel Guggenheim School of Aerospace Engineering at Georgia Tech, followed by a field trial at Gwinnett County Airport--Briscoe Field beginning in May 2027, in which FANG will run alongside routine fuel checks and immunoassay kits.
 
 \begin{table}[!t]
 \caption{Bench Tests and Pass Criteria}\label{tab:val}
@@ -336,7 +336,7 @@ Field comparison & FANG vs.\ immunoassay on split samples & $\geq80\%$ agreement
 FANG moves microbial screening into the one fuel check performed before every flight. The rev~A design is complete and verified, and the models indicate that a two-color fluorescence cup can make daily screening practical at approximately \$0.34 per test. Whether it detects contamination in time depends on the biomass factor, which is the first quantity the bench program will measure; those measurements will be reported, including where the instrument fails.
 
 \section*{Acknowledgment}
-The authors are receiving support from Georgia Tech and Emory University to build and bench-test FANG. Design files, simulation code and results are available for review at \url{https://github.com/shaunakbuche/fang}. FANG is not open source; \textcopyright~2026 S.~Buche and V.~Sood, all rights reserved.
+The authors thank their partners at Georgia Tech and Gwinnett County Airport. Design files, simulation code and results are available for review at \url{https://github.com/shaunakbuche/fang}. FANG is not open source; \textcopyright~2026 S.~Buche and V.~Sood, all rights reserved.
 
 \begin{thebibliography}{00}
 \bibitem{airbus} Airbus, ``Fuel microbiological contamination treatment,'' \textit{Safety First}. Accessed: Dec. 13, 2026. [Online]. Available: \url{https://safetyfirst.airbus.com/app/themes/mh_newsdesk/iframe.php?p=73571}
