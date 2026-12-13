@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap">
 <link rel="preload" href="./models/cup.glb" as="fetch" crossorigin>
-  <script type="module" crossorigin src="./assets/index-HwPnk-KD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FDHtNpEf.css">
+  <script type="module" crossorigin src="./assets/index-Dxbv0y0f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-npUjEHRQ.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,21 +47,21 @@
   <span class="hangar" id="hangar" aria-hidden="true"></span>
   <nav class="links" aria-label="Sections">
     <div class="dd"><button aria-expanded="false">Product</button>
-      <div class="dd-menu"><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#worked">The test in numbers</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">The circuit board</a><a href="#app">The app</a></div></div>
-    <div class="dd"><button aria-expanded="false">Proof</button>
-      <div class="dd-menu"><a href="#built">What we've built</a><a href="#proof">Proof so far</a><a href="#bench">Bench tests</a><a href="#original">Originality check</a><a href="#questions">Questions we expect</a><a href="#files">Files and sources</a><a href="./fang-research-paper.pdf">Research paper (PDF)</a></div></div>
+      <div class="dd-menu"><a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a></div></div>
     <div class="dd"><button aria-expanded="false">Business</button>
       <div class="dd-menu"><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a></div></div>
     <a class="plain" href="#team">Team</a>
     <a class="plain" href="#partners">Partners</a>
+    <div class="dd"><button aria-expanded="false">Technical</button>
+      <div class="dd-menu"><a href="#worked">One test, in numbers</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">The circuit board</a><a href="#app">The app</a><a href="#proof">Simulations</a><a href="#bench">Bench tests</a><a href="#original">Originality check</a><a href="#questions">Questions we expect</a><a href="#files">Files and sources</a><a href="./fang-research-paper.pdf">Research paper (PDF)</a></div></div>
   </nav>
   <a class="btn btn-small gh" href="https://github.com/shaunakbuche/fang">GitHub</a>
   <button class="btn btn-small menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#worked">The test in numbers</a><a href="#compare">Why FANG wins</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">Circuit board</a><a href="#app">The app</a>
-  <a href="#built">What we've built</a><a href="#proof">Simulations</a><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#questions">Questions</a><a href="#files">Files</a><a href="./fang-research-paper.pdf">Research paper</a>
+  <a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#partners">Partners</a>
+  <a href="#technical">Technical details</a><a href="#worked">One test, in numbers</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">Circuit board</a><a href="#app">The app</a><a href="#proof">Simulations</a><a href="#questions">Questions</a><a href="#files">Files</a><a href="./fang-research-paper.pdf">Research paper</a>
 </div>
 
 <!-- Kilo the plane: fixed layer, flies only in safe zones (the cup panel, the flight lane, the header hangar) -->
@@ -329,23 +329,6 @@
       </section>
     </div>
   </div>
-  <!-- ====================================================== THE SAME TEST, IN NUMBERS -->
-  <section class="worked" id="worked" aria-labelledby="worked-h">
-    <div class="wrap">
-      <div class="head"><h2 id="worked-h">The same test, in numbers</h2>
-        <p class="sub">One example from our model, step by step. Bench tests set the real levels.</p></div>
-      <ol class="calc">
-        <li><b>Check for water</b><span class="eq">|Z| = 34 kΩ</span><span>Under 3 MΩ, so there is free water. The UV light may turn on.</span></li>
-        <li><b>Read two colours</b><span class="eq">350 nm: 1,260 pA<br>380 nm: 144 pA</span><span>Each is a 6-second read that only counts light flashing in step with the LED.</span></li>
-        <li><b>Know the fuel</b><span class="eq">fuel 0.100, microbes 0.40</span><span>Share of each glow that shows up at 380 nm. The fuel's share is learned from this fuel's dry drains.</span></li>
-        <li><b>Subtract the fuel</b><span class="eq">(144 − 0.100 × 1,260) ÷ (0.40 − 0.100) = 60 pA</span><span>That is the microbe glow. The fuel's own 1,200 pA is taken out.</span></li>
-        <li><b>Check the error</b><span class="eq">±12 pA</span><span>If the fuel's share is 3% off, the answer moves 12 pA. 60 pA is five times that, so it is real.</span></li>
-        <li class="calc-end"><b>Decide</b><span class="eq">60 ÷ 150 = 0.40</span><span>Red is set at 150 pA in this example. 0.40 is past the yellow line at 0.35: drain and re-test, and watch the trend.</span><em class="res-chip">Yellow</em></li>
-      </ol>
-      <p class="calc-note">Example numbers from our optical model (simulated). The formula is the same one the firmware runs.</p>
-    </div>
-  </section>
-
   <!-- ====================================================== WHY FANG WINS: the comparison, full-bleed -->
   <section class="versus" id="compare" aria-labelledby="compare-h">
     <div class="wrap">
@@ -407,6 +390,208 @@
       </div>
       <p class="vs-note">FANG doesn't replace lab tests. A red light means "send a sample to the lab", so you know when to send one.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== MARKET -->
+  <section class="market" id="market" aria-labelledby="market-h">
+    <div class="wrap">
+      <div class="head"><h2 id="market-h">Who buys it first</h2>
+        <p class="sub">Jet-fuel operators in hot, wet places with no lab nearby. Then charter fleets, flight schools and airlines.</p></div>
+      <div class="mk">
+        <article class="mk-a"><h3>Humanitarian bush planes</h3><p>Single-engine planes into dirt strips, often fuelled from drums. When one is grounded, a clinic misses its medicine.</p>
+          <p class="mk-n"><b>117–138</b> MAF aircraft<a class="cite" href="#s8">8</a> <b>362</b> UNHAS destinations in 2025<a class="cite" href="#s9">9</a></p></article>
+        <article class="mk-b"><h3>Charter and diesel-trainer schools in hot places</h3><p>Planes that sit between flights grow microbes too<a class="cite" href="#s10">10</a>. Turboprops, helicopters and diesel trainers burn jet fuel. That's the fuel FANG is tuned for.</p>
+          <p class="mk-n"><b>$499</b> flight schools <b>$899</b> repair shops <b>$15</b> per plane a month</p></article>
+        <article class="mk-c"><h3>The industry is already worried</h3><p>In May 2026, four big aviation fuel groups sent a joint warning. Microbes in airport fuel are on the rise<a class="cite" href="#s11">11</a>.</p></article>
+      </div>
+      <dl class="who">
+        <div><dt>Uses it</dt><dd>The pilot or mechanic at the fuel drain.</dd></div>
+        <div><dt>Buys it</dt><dd>The director of maintenance or chief pilot, or the owner at a small school.</dd></div>
+        <div><dt>Pays for it</dt><dd>The operator. For humanitarian fleets, often their donors.</dd></div>
+        <div><dt>Wants it most</dt><dd>Anyone who has paid for a tank cleaning or waited a week for lab results.</dd></div>
+      </dl>
+      <div class="reach" id="reach">
+        <h3>How we reach them</h3>
+        <ol>
+          <li><b>Demos at the fuel drain.</b> We test the operator's own fuel in front of them, then run a 3-month trial next to their usual kits. We start near us in Georgia, then Florida and Texas.</li>
+          <li><b>Fly-ins and pilot groups.</b> Flight-school associations and mission-aviation networks, where operators talk to each other.</li>
+          <li><b>Shared data.</b> Each FANG Network map shows a fleet manager what nearby fuel looks like.</li>
+        </ol>
+        <p class="reach-n">There are 1,105 flight-school businesses in the US<a class="cite" href="#s15">15</a>. They become a bigger market as diesel trainers spread.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ====================================================== NUMBERS -->
+  <section class="numbers" id="numbers" aria-labelledby="numbers-h">
+    <div class="wrap"><div class="head"><h2 id="numbers-h">What a test costs</h2></div><div class="panel panel-yellow">
+      
+      <div class="roi" id="roi">
+        <h3>Try your own fleet</h3>
+        <p class="roi-lead">A kit costs $137 a test<a class="cite" href="#s6">6</a>. A grounded airliner costs $10,000 to $150,000 an hour<a class="cite" href="#s7">7</a>.</p>
+        <div class="roi-in">
+          <label for="roiN">Aircraft <output id="roiNOut" for="roiN">20</output></label>
+          <input type="range" id="roiN" min="1" max="60" value="20">
+          <label for="roiD">Flight days a year <output id="roiDOut" for="roiD">200</output></label>
+          <input type="range" id="roiD" min="50" max="350" step="10" value="200">
+        </div>
+        <div class="roi-out" aria-live="polite">
+          <p><span class="lbl">FANG, first year</span><b id="roiF">$4,099</b><span class="roi-s" id="roiFs">1 cup + $15 per plane a month: $0.34 a test</span></p>
+          <p><span class="lbl">Kits, once a month per plane</span><b id="roiM">$32,770</b><span class="roi-s">and still blind 29 days a month</span></p>
+          <p><span class="lbl">Kits, every flight day</span><b id="roiK">$1.64M</b><span class="roi-s">the same coverage as FANG</span></p>
+          <p><span class="lbl">One avoided $100k cleaning pays for</span><b id="roiY">24 years</b><span class="roi-s">of FANG</span></p>
+        </div>
+        <p class="roi-note">We assume 3 fuel checks per plane per day and one cup per 20 planes. A kit costs $136.54<a class="cite" href="#s6">6</a>.</p>
+      </div>
+    </div></div>
+  </section>
+  <!-- ====================================================== BUSINESS -->
+  <section class="business" id="business" aria-labelledby="business-h">
+    <div class="wrap"><div class="head"><h2 id="business-h">Business plan</h2>
+        <p class="sub">We sell the cup and charge a monthly fee per plane for logs, alerts and the FANG Network. Part costs come from our parts list. Other costs are estimates.</p></div><div class="panel">
+      
+
+      <table class="unit">
+        <tbody>
+          <tr><th scope="row">Price</th><td>$499 for schools and operators, $899 for repair shops, plus $15 per plane a month. 10% off for 5 or more cups.</td></tr>
+          <tr><th scope="row">Cost to build and ship one cup</th><td>$158 at 1,000 a year, of which $107 is parts. About $317 for our first 40.</td></tr>
+          <tr><th scope="row">Gross margin</th><td>68% on a $499 cup, 82% on $899, about 75% after the rev C cost-down</td></tr>
+        </tbody>
+      </table>
+
+      <div class="biz-two">
+        <div>
+          <h3 class="biz-h">Three-year plan</h3>
+          <figure class="chart">
+            <svg class="biz-chart" viewBox="0 0 520 300" role="img" aria-labelledby="chartT chartD">
+              <title id="chartT">Revenue each year, split into costs and the result after costs</title>
+              <desc id="chartD">Year 1: revenue $40k, costs $22k, result $18k. Year 2: revenue $285k, costs $142k, result $142k. Year 3: revenue $1.26M, costs $345k, result $911k.</desc>
+              <g class="grid"><line x1="60" x2="510" y1="169.2" y2="169.2"/><line x1="60" x2="510" y1="88.5" y2="88.5"/><line x1="60" x2="510" y1="250" y2="250" class="base"/></g>
+              <g class="ax"><text x="52" y="173" text-anchor="end">$0.5M</text><text x="52" y="92" text-anchor="end">$1M</text><text x="52" y="254" text-anchor="end">$0</text></g>
+              <g class="key"><rect x="64" y="8" width="14" height="14" rx="3" class="c-cost"/><text x="84" y="20">All costs</text><rect x="160" y="8" width="14" height="14" rx="3" class="c-res"/><text x="180" y="20">Result after costs</text></g>
+              <g class="bars">
+                <rect x="80" y="246.5" width="90" height="3.5" class="c-cost"><title>Year 1 costs: $21,501</title></rect>
+                <rect x="80" y="241.6" width="90" height="3" class="c-res"><title>Year 1 result: $18,300</title></rect>
+                <rect x="215" y="227" width="90" height="23" class="c-cost"><title>Year 2 costs: $142,334</title></rect>
+                <rect x="215" y="202" width="90" height="23" class="c-res"><title>Year 2 result: $142,422</title></rect>
+                <rect x="350" y="194.3" width="90" height="55.7" rx="0" class="c-cost"><title>Year 3 costs: $344,751</title></rect>
+                <rect x="350" y="45.1" width="90" height="147.2" class="c-res"><title>Year 3 result: $911,274</title></rect>
+              </g>
+              <g class="vals"><text x="125" y="233" text-anchor="middle">$40k</text><text x="260" y="193" text-anchor="middle">$285k</text><text x="395" y="36" text-anchor="middle">$1.26M</text></g>
+              <g class="seg"><text x="448" y="122">$911k</text><text x="448" y="226">$345k</text></g>
+              <g class="ax"><text x="125" y="272" text-anchor="middle">Year 1</text><text x="260" y="272" text-anchor="middle">Year 2</text><text x="395" y="272" text-anchor="middle">Year 3</text></g>
+            </svg>
+          </figure>
+          <p class="biz-note">A plan, not a promise. Year 1 starts July 2027. Year 2 adds $30k for moulds and $25k for safety testing. The bottom row sells half as many cups. <a href="https://github.com/shaunakbuche/fang/blob/main/design/business_plan.py">See the script</a>.</p>
+        </div>
+        <div>
+          <h3 class="biz-h" id="funding">Funding, step by step</h3>
+          <ol class="fund">
+            <li><b>$1,430 for the prototype and tests.</b> $525 prototype, $600 lab supplies, $65 patent filing, $240 hosting. From us and our school, plus student grants we can apply for now: 1517 Medici and Emergent Ventures.</li>
+            <li><b>About $12,700 for the first 40 cups.</b> Preorders pay about $545 a cup, and each costs $317 to build. So the batch pays for itself.</li>
+            <li><b>$69k for year 2's moulds and safety tests.</b> From year 1 profit, grants, humanitarian partners and preorders. Investors come last.</li>
+          </ol>
+
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <!-- ====================================================== ROADMAP -->
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <div class="head"><h2 id="roadmap-h">Roadmap</h2></div>
+      <ol class="runway">
+        <li class="done"><time>Oct 2026</time><b>The plan</b><span>Problem, market, unit economics.</span></li>
+        <li class="now"><time>Dec 2026</time><b>Rev A designed</b><span>Circuit board, cup, simulations, firmware core.</span></li>
+        <li><time>Jan–Apr 2027</time><b>Build and bench test</b><span>Built at Georgia Tech's Hive Makerspace. Tested through Georgia Tech Aerospace Engineering.</span></li>
+        <li><time>May 2027</time><b>Field trial at Briscoe Field</b><span>Gwinnett County Airport. FANG runs next to the usual fuel checks and kits.</span></li>
+        <li><time>Late 2027</time><b>Field results and rev B</b><span>Share the trial data with operators and fuel-quality groups. Cheaper parts, fleet-wide maps.</span></li>
+      </ol>
+      <div class="trial">
+        <p><b>Our field trial starts at Briscoe Field in May 2027.</b> Fly on jet fuel somewhere else? FANG can run next to your usual fuel checks too, at no cost to you.</p>
+        <a class="btn btn-yellow" href="mailto:shaunak.buche@gmail.com?subject=FANG%20field%20trial">Email us about the trial</a>
+      </div>
+    </div>
+  </section>
+  <!-- ====================================================== TEAM: founders side by side, then mission, vision, values -->
+  <section class="team" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="team-h">Team</h2>
+        <p class="sub">We started with one question. Pilots check their fuel for water before every flight, so why do they check for microbes only once a year? Cost and time. FANG is our answer to both.</p>
+      </div>
+      <div class="panel">
+      <div class="crew">
+        <article class="person p1">
+          <img class="face" src="./img/team/shaunak.webp" alt="Shaunak Buche" width="560" height="560" loading="lazy" decoding="async">
+          <div class="person-body">
+            <h3>Shaunak Buche</h3>
+            <p class="title">Co-founder and CEO. Product and engineering.</p>
+            <ul class="xp fang-list" aria-label="Background"><li>Medtech founder</li><li>Researcher at Harvard</li><li>Researcher with the United Nations</li></ul>
+            <p>Shaunak sets FANG's direction and leads the product: the cup, the circuit board, the firmware and the science behind the glow test. He also runs bench testing, safety certification and the patent filing.</p>
+          </div>
+        </article>
+        <article class="person p2">
+          <img class="face" src="./img/team/vishesh.webp" alt="Vishesh Sood" width="560" height="560" loading="lazy" decoding="async">
+          <div class="person-body">
+            <h3>Vishesh Sood</h3>
+            <p class="title">Co-founder and COO. Business and operations.</p>
+            <ul class="xp fang-list" aria-label="Background"><li>Machine-learning and engineering researcher at Georgia Tech</li></ul>
+            <p>Vishesh runs the business side: customers and field trials, sales and partnerships, pricing, the budget and fundraising. He also runs operations, from suppliers and assembly to shipping and support, and leads the machine learning behind the FANG Network's fuel maps.</p>
+          </div>
+        </article>
+      </div>
+      <dl class="mvv">
+        <div class="m1"><dt>Mission</dt><dd>Give every pilot a fuel test they can afford to run before every flight.</dd></div>
+        <div class="m2"><dt>Vision</dt><dd>A live map of fuel health from thousands of cups. It finds a bad fuel truck in days, not after a grounding.</dd></div>
+        <div class="m3"><dt>Values</dt><dd>We show where every number comes from, we list our own risks on this page, and we design for the pilot holding the cup.</dd></div>
+      </dl>
+      <p class="team-help">We build FANG at Georgia Tech's Hive Makerspace and test it through Georgia Tech Aerospace Engineering. Our field trial starts at Gwinnett County Airport in May 2027.</p>
+    </div></div>
+  </section>
+  <!-- ====================================================== PARTNERS -->
+  <section class="partners" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="head"><h2 id="partners-h">Partners</h2></div>
+      <ul class="partner-row">
+        <li data-partner="georgia-tech"><b>Georgia Tech</b><span>We build at the Hive Makerspace and test through the Daniel Guggenheim School of Aerospace Engineering.</span></li>
+        <li data-partner="harvard"><b>Harvard University</b><span>Research partner. Cambridge, Massachusetts.</span></li>
+        <li data-partner="gwinnett-airport"><b>Gwinnett County Airport</b><span>Field trial at Briscoe Field (LZU), Lawrenceville, Georgia, from May 2027.</span></li>
+      </ul>
+    </div>
+  </section>
+  <!-- ====================================================== TECHNICAL DETAILS: everything below is the deep version -->
+  <section class="tech-intro" id="technical" aria-labelledby="technical-h">
+    <div class="wrap">
+      <div class="head"><h2 id="technical-h">Technical details</h2>
+        <p class="sub">Everything above is the short version. Below is the engineering: the math of one test, the cup and board up close, the app, our simulations and the questions we expect.</p></div>
+      <ul class="tech-links">
+        <li><a href="#worked">One test, in numbers</a></li>
+        <li><a href="#explore">Take the cup apart</a></li>
+        <li><a href="#ramp">Specifications</a></li>
+        <li><a href="#board">The circuit board</a></li>
+        <li><a href="#app">The app</a></li>
+        <li><a href="#proof">Simulations and bench tests</a></li>
+        <li><a href="#questions">Questions we expect</a></li>
+        <li><a href="#files">Files and sources</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================================================== THE SAME TEST, IN NUMBERS -->
+  <section class="worked" id="worked" aria-labelledby="worked-h">
+    <div class="wrap">
+      <div class="head"><h2 id="worked-h">One test, in numbers</h2>
+        <p class="sub">One example from our model, step by step. Bench tests set the real levels.</p></div>
+      <ol class="calc">
+        <li><b>Check for water</b><span class="eq">|Z| = 34 kΩ</span><span>Under 3 MΩ, so there is free water. The UV light may turn on.</span></li>
+        <li><b>Read two colours</b><span class="eq">350 nm: 1,260 pA<br>380 nm: 144 pA</span><span>Each is a 6-second read that only counts light flashing in step with the LED.</span></li>
+        <li><b>Know the fuel</b><span class="eq">fuel 0.100, microbes 0.40</span><span>Share of each glow that shows up at 380 nm. The fuel's share is learned from this fuel's dry drains.</span></li>
+        <li><b>Subtract the fuel</b><span class="eq">(144 − 0.100 × 1,260) ÷ (0.40 − 0.100) = 60 pA</span><span>That is the microbe glow. The fuel's own 1,200 pA is taken out.</span></li>
+        <li><b>Check the error</b><span class="eq">±12 pA</span><span>If the fuel's share is 3% off, the answer moves 12 pA. 60 pA is five times that, so it is real.</span></li>
+        <li class="calc-end"><b>Decide</b><span class="eq">60 ÷ 150 = 0.40</span><span>Red is set at 150 pA in this example. 0.40 is past the yellow line at 0.35: drain and re-test, and watch the trend.</span><em class="res-chip">Yellow</em></li>
+      </ol>
+      <p class="calc-note">Example numbers from our optical model (simulated). The formula is the same one the firmware runs.</p>
     </div>
   </section>
 
@@ -582,173 +767,6 @@
       </ol>
       <p class="bench-link"><a href="https://github.com/shaunakbuche/fang/blob/main/design/bench-test-plan.md">Read the full test plan</a> or <a href="https://github.com/shaunakbuche/fang/blob/main/design/validation-report.md">the validation report</a>.</p>
     </div></div>
-  </section>
-  <!-- ====================================================== MARKET -->
-  <section class="market" id="market" aria-labelledby="market-h">
-    <div class="wrap">
-      <div class="head"><h2 id="market-h">Who buys it first</h2>
-        <p class="sub">Jet-fuel operators in hot, wet places with no lab nearby. Then charter fleets, flight schools and airlines.</p></div>
-      <div class="mk">
-        <article class="mk-a"><h3>Humanitarian bush planes</h3><p>Single-engine planes into dirt strips, often fuelled from drums. When one is grounded, a clinic misses its medicine.</p>
-          <p class="mk-n"><b>117–138</b> MAF aircraft<a class="cite" href="#s8">8</a> <b>362</b> UNHAS destinations in 2025<a class="cite" href="#s9">9</a></p></article>
-        <article class="mk-b"><h3>Charter and diesel-trainer schools in hot places</h3><p>Planes that sit between flights grow microbes too<a class="cite" href="#s10">10</a>. Turboprops, helicopters and diesel trainers burn jet fuel. That's the fuel FANG is tuned for.</p>
-          <p class="mk-n"><b>$499</b> flight schools <b>$899</b> repair shops <b>$15</b> per plane a month</p></article>
-        <article class="mk-c"><h3>The industry is already worried</h3><p>In May 2026, four big aviation fuel groups sent a joint warning. Microbes in airport fuel are on the rise<a class="cite" href="#s11">11</a>.</p></article>
-      </div>
-      <dl class="who">
-        <div><dt>Uses it</dt><dd>The pilot or mechanic at the fuel drain.</dd></div>
-        <div><dt>Buys it</dt><dd>The director of maintenance or chief pilot, or the owner at a small school.</dd></div>
-        <div><dt>Pays for it</dt><dd>The operator. For humanitarian fleets, often their donors.</dd></div>
-        <div><dt>Wants it most</dt><dd>Anyone who has paid for a tank cleaning or waited a week for lab results.</dd></div>
-      </dl>
-      <div class="reach" id="reach">
-        <h3>How we reach them</h3>
-        <ol>
-          <li><b>Demos at the fuel drain.</b> We test the operator's own fuel in front of them, then run a 3-month trial next to their usual kits. We start near us in Georgia, then Florida and Texas.</li>
-          <li><b>Fly-ins and pilot groups.</b> Flight-school associations and mission-aviation networks, where operators talk to each other.</li>
-          <li><b>Shared data.</b> Each FANG Network map shows a fleet manager what nearby fuel looks like.</li>
-        </ol>
-        <p class="reach-n">There are 1,105 flight-school businesses in the US<a class="cite" href="#s15">15</a>. They become a bigger market as diesel trainers spread.</p>
-      </div>
-    </div>
-  </section>
-  <!-- ====================================================== NUMBERS -->
-  <section class="numbers" id="numbers" aria-labelledby="numbers-h">
-    <div class="wrap"><div class="head"><h2 id="numbers-h">What a test costs</h2></div><div class="panel panel-yellow">
-      
-      <div class="roi" id="roi">
-        <h3>Try your own fleet</h3>
-        <p class="roi-lead">A kit costs $137 a test<a class="cite" href="#s6">6</a>. A grounded airliner costs $10,000 to $150,000 an hour<a class="cite" href="#s7">7</a>.</p>
-        <div class="roi-in">
-          <label for="roiN">Aircraft <output id="roiNOut" for="roiN">20</output></label>
-          <input type="range" id="roiN" min="1" max="60" value="20">
-          <label for="roiD">Flight days a year <output id="roiDOut" for="roiD">200</output></label>
-          <input type="range" id="roiD" min="50" max="350" step="10" value="200">
-        </div>
-        <div class="roi-out" aria-live="polite">
-          <p><span class="lbl">FANG, first year</span><b id="roiF">$4,099</b><span class="roi-s" id="roiFs">1 cup + $15 per plane a month: $0.34 a test</span></p>
-          <p><span class="lbl">Kits, once a month per plane</span><b id="roiM">$32,770</b><span class="roi-s">and still blind 29 days a month</span></p>
-          <p><span class="lbl">Kits, every flight day</span><b id="roiK">$1.64M</b><span class="roi-s">the same coverage as FANG</span></p>
-          <p><span class="lbl">One avoided $100k cleaning pays for</span><b id="roiY">24 years</b><span class="roi-s">of FANG</span></p>
-        </div>
-        <p class="roi-note">We assume 3 fuel checks per plane per day and one cup per 20 planes. A kit costs $136.54<a class="cite" href="#s6">6</a>.</p>
-      </div>
-    </div></div>
-  </section>
-  <!-- ====================================================== BUSINESS -->
-  <section class="business" id="business" aria-labelledby="business-h">
-    <div class="wrap"><div class="head"><h2 id="business-h">Business plan</h2>
-        <p class="sub">We sell the cup and charge a monthly fee per plane for logs, alerts and the FANG Network. Part costs come from our parts list. Other costs are estimates.</p></div><div class="panel">
-      
-
-      <table class="unit">
-        <tbody>
-          <tr><th scope="row">Price</th><td>$499 for schools and operators, $899 for repair shops, plus $15 per plane a month. 10% off for 5 or more cups.</td></tr>
-          <tr><th scope="row">Cost to build and ship one cup</th><td>$158 at 1,000 a year, of which $107 is parts. About $317 for our first 40.</td></tr>
-          <tr><th scope="row">Gross margin</th><td>68% on a $499 cup, 82% on $899, about 75% after the rev C cost-down</td></tr>
-        </tbody>
-      </table>
-
-      <div class="biz-two">
-        <div>
-          <h3 class="biz-h">Three-year plan</h3>
-          <figure class="chart">
-            <svg class="biz-chart" viewBox="0 0 520 300" role="img" aria-labelledby="chartT chartD">
-              <title id="chartT">Revenue each year, split into costs and the result after costs</title>
-              <desc id="chartD">Year 1: revenue $40k, costs $22k, result $18k. Year 2: revenue $285k, costs $142k, result $142k. Year 3: revenue $1.26M, costs $345k, result $911k.</desc>
-              <g class="grid"><line x1="60" x2="510" y1="169.2" y2="169.2"/><line x1="60" x2="510" y1="88.5" y2="88.5"/><line x1="60" x2="510" y1="250" y2="250" class="base"/></g>
-              <g class="ax"><text x="52" y="173" text-anchor="end">$0.5M</text><text x="52" y="92" text-anchor="end">$1M</text><text x="52" y="254" text-anchor="end">$0</text></g>
-              <g class="key"><rect x="64" y="8" width="14" height="14" rx="3" class="c-cost"/><text x="84" y="20">All costs</text><rect x="160" y="8" width="14" height="14" rx="3" class="c-res"/><text x="180" y="20">Result after costs</text></g>
-              <g class="bars">
-                <rect x="80" y="246.5" width="90" height="3.5" class="c-cost"><title>Year 1 costs: $21,501</title></rect>
-                <rect x="80" y="241.6" width="90" height="3" class="c-res"><title>Year 1 result: $18,300</title></rect>
-                <rect x="215" y="227" width="90" height="23" class="c-cost"><title>Year 2 costs: $142,334</title></rect>
-                <rect x="215" y="202" width="90" height="23" class="c-res"><title>Year 2 result: $142,422</title></rect>
-                <rect x="350" y="194.3" width="90" height="55.7" rx="0" class="c-cost"><title>Year 3 costs: $344,751</title></rect>
-                <rect x="350" y="45.1" width="90" height="147.2" class="c-res"><title>Year 3 result: $911,274</title></rect>
-              </g>
-              <g class="vals"><text x="125" y="233" text-anchor="middle">$40k</text><text x="260" y="193" text-anchor="middle">$285k</text><text x="395" y="36" text-anchor="middle">$1.26M</text></g>
-              <g class="seg"><text x="448" y="122">$911k</text><text x="448" y="226">$345k</text></g>
-              <g class="ax"><text x="125" y="272" text-anchor="middle">Year 1</text><text x="260" y="272" text-anchor="middle">Year 2</text><text x="395" y="272" text-anchor="middle">Year 3</text></g>
-            </svg>
-          </figure>
-          <p class="biz-note">A plan, not a promise. Year 1 starts July 2027. Year 2 adds $30k for moulds and $25k for safety testing. The bottom row sells half as many cups. <a href="https://github.com/shaunakbuche/fang/blob/main/design/business_plan.py">See the script</a>.</p>
-        </div>
-        <div>
-          <h3 class="biz-h" id="funding">Funding, step by step</h3>
-          <ol class="fund">
-            <li><b>$1,430 for the prototype and tests.</b> $525 prototype, $600 lab supplies, $65 patent filing, $240 hosting. From us and our school, plus student grants we can apply for now: 1517 Medici and Emergent Ventures.</li>
-            <li><b>About $12,700 for the first 40 cups.</b> Preorders pay about $545 a cup, and each costs $317 to build. So the batch pays for itself.</li>
-            <li><b>$69k for year 2's moulds and safety tests.</b> From year 1 profit, grants, humanitarian partners and preorders. Investors come last.</li>
-          </ol>
-
-        </div>
-      </div>
-    </div></div>
-  </section>
-  <!-- ====================================================== ROADMAP -->
-  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-h">
-    <div class="wrap">
-      <div class="head"><h2 id="roadmap-h">Roadmap</h2></div>
-      <ol class="runway">
-        <li class="done"><time>Oct 2026</time><b>The plan</b><span>Problem, market, unit economics.</span></li>
-        <li class="now"><time>Dec 2026</time><b>Rev A designed</b><span>Circuit board, cup, simulations, firmware core.</span></li>
-        <li><time>Jan–Apr 2027</time><b>Build and bench test</b><span>Built at Georgia Tech's Hive Makerspace. Tested through Georgia Tech Aerospace Engineering.</span></li>
-        <li><time>May 2027</time><b>Field trial at Briscoe Field</b><span>Gwinnett County Airport. FANG runs next to the usual fuel checks and kits.</span></li>
-        <li><time>Late 2027</time><b>Field results and rev B</b><span>Share the trial data with operators and fuel-quality groups. Cheaper parts, fleet-wide maps.</span></li>
-      </ol>
-      <div class="trial">
-        <p><b>Our field trial starts at Briscoe Field in May 2027.</b> Fly on jet fuel somewhere else? FANG can run next to your usual fuel checks too, at no cost to you.</p>
-        <a class="btn btn-yellow" href="mailto:shaunak.buche@gmail.com?subject=FANG%20field%20trial">Email us about the trial</a>
-      </div>
-    </div>
-  </section>
-  <!-- ====================================================== TEAM: founders side by side, then mission, vision, values -->
-  <section class="team" id="team" aria-labelledby="team-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="team-h">Team</h2>
-        <p class="sub">We started with one question. Pilots check their fuel for water before every flight, so why do they check for microbes only once a year? Cost and time. FANG is our answer to both.</p>
-      </div>
-      <div class="panel">
-      <div class="crew">
-        <article class="person p1">
-          <img class="face" src="./img/team/shaunak.webp" alt="Shaunak Buche" width="560" height="560" loading="lazy" decoding="async">
-          <div class="person-body">
-            <h3>Shaunak Buche</h3>
-            <p class="title">Co-founder and CEO. Product and engineering.</p>
-            <ul class="xp fang-list" aria-label="Background"><li>Medtech founder</li><li>Researcher at Harvard</li><li>Researcher with the United Nations</li></ul>
-            <p>Shaunak sets FANG's direction and leads the product: the cup, the circuit board, the firmware and the science behind the glow test. He also runs bench testing, safety certification and the patent filing.</p>
-          </div>
-        </article>
-        <article class="person p2">
-          <img class="face" src="./img/team/vishesh.webp" alt="Vishesh Sood" width="560" height="560" loading="lazy" decoding="async">
-          <div class="person-body">
-            <h3>Vishesh Sood</h3>
-            <p class="title">Co-founder and COO. Business and operations.</p>
-            <ul class="xp fang-list" aria-label="Background"><li>Machine-learning and engineering researcher at Georgia Tech</li></ul>
-            <p>Vishesh runs the business side: customers and field trials, sales and partnerships, pricing, the budget and fundraising. He also runs operations, from suppliers and assembly to shipping and support, and leads the machine learning behind the FANG Network's fuel maps.</p>
-          </div>
-        </article>
-      </div>
-      <dl class="mvv">
-        <div class="m1"><dt>Mission</dt><dd>Give every pilot a fuel test they can afford to run before every flight.</dd></div>
-        <div class="m2"><dt>Vision</dt><dd>A live map of fuel health from thousands of cups. It finds a bad fuel truck in days, not after a grounding.</dd></div>
-        <div class="m3"><dt>Values</dt><dd>We show where every number comes from, we list our own risks on this page, and we design for the pilot holding the cup.</dd></div>
-      </dl>
-      <p class="team-help">We build FANG at Georgia Tech's Hive Makerspace and test it through Georgia Tech Aerospace Engineering. Our field trial starts at Gwinnett County Airport in May 2027.</p>
-    </div></div>
-  </section>
-  <!-- ====================================================== PARTNERS -->
-  <section class="partners" id="partners" aria-labelledby="partners-h">
-    <div class="wrap">
-      <div class="head"><h2 id="partners-h">Partners</h2></div>
-      <ul class="partner-row">
-        <li data-partner="georgia-tech"><b>Georgia Tech</b><span>We build at the Hive Makerspace and test through the Daniel Guggenheim School of Aerospace Engineering.</span></li>
-        <li data-partner="harvard"><b>Harvard University</b><span>Research partner. Cambridge, Massachusetts.</span></li>
-        <li data-partner="gwinnett-airport"><b>Gwinnett County Airport</b><span>Field trial at Briscoe Field (LZU), Lawrenceville, Georgia, from May 2027.</span></li>
-      </ul>
-    </div>
   </section>
   <!-- ====================================================== HARD QUESTIONS -->
   <section class="questions" id="questions" aria-labelledby="questions-h">

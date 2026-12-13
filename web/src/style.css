@@ -1180,3 +1180,9 @@ main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1
   .phones { grid-template-columns: repeat(3, minmax(260px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 -4px; }
   .phone { scroll-snap-align: center; }
 }
+
+/* technical details: a marked boundary, then a row of links into the deep sections */
+.tech-intro .wrap::before { content: ''; display: block; border-top: 3px dashed rgba(14, 26, 64, .35); margin-bottom: clamp(44px, 5vw, 72px); }
+.tech-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tech-links a { display: inline-block; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 15.5px; text-decoration: none; }
+.tech-links a:hover, .tech-links a:focus-visible { background: var(--yellow); }
