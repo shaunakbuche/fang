@@ -48,7 +48,12 @@ function computeAnchors() {
   anchors = [[0, 0], [center($('#kilo')), 0.7], ...steps.map((s, i) => [center(s), 1.45 + i])];
   const last = anchors[anchors.length - 1];
   anchors.push([last[0] + innerHeight * 0.45, last[1] + 0.5]);
+  // on phones the pinned cup slides away while the problem and fix are read, so the text gets the whole screen
+  const top = el => el.getBoundingClientRect().top + window.scrollY;
+  away = narrow() ? [top($('#problem')) - innerHeight * 0.5, top($('#kilo')) - innerHeight * 0.85] : null;
 }
+let away = null, isAway = false;
+const storyStage = $('.story-stage');
 function storyT(y) {
   if (y <= anchors[0][0]) return 0;
   for (let i = 1; i < anchors.length; i++) {
@@ -72,7 +77,7 @@ new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { startExplorer(
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { initPcb($('#pcb')); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#pcb'));
 
 // ------------------------------------------------------------ Kilo
-const kilo = new Kilo({ el: $('#kilo'), shadow: $('#kiloShadow'), bubble: $('#bubble'), hangar: $('#hangar'), landing: $('#landing'),
+const kilo = new Kilo({ el: $('#kiloPlane'), shadow: $('#kiloShadow'), bubble: $('#bubble'), hangar: $('#hangar'), landing: $('#landing'),
   stageFrame, getCup: fr => story?.cupScreen(fr), reduced });
 const hangarEl = $('#hangar'), landingEl = $('#landing');
 const readLane = () => { kilo.lane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane')) || 0; };
@@ -88,6 +93,8 @@ sayAt('#explore', 'Tap the numbers!');
 sayAt('#summary', 'Boarding now!');
 sayAt('#numbers', '400× cheaper. Wow.');
 sayAt('#business', 'Show me the money!');
+sayAt('#ramp', 'Built tough!');
+sayAt('#questions', 'Ask me anything!');
 sayAt('#proof', 'Science time.');
 sayAt('#roadmap', 'Cleared for takeoff!');
 sayAt('#team', 'My crew!');
@@ -112,6 +119,8 @@ gsap.ticker.add((time, deltaMs) => {
   sky(y);
   bar.style.transform = `scaleX(${lenis.limit > 0 ? (y / lenis.limit).toFixed(4) : 0})`;
   const T = anchors.length ? storyT(y) : 0;
+  const nowAway = !!away && y > away[0] && y < away[1];
+  if (nowAway !== isAway) { isAway = nowAway; storyStage.classList.toggle('stage-away', nowAway); }
   if (story) { story.setT(T); story.update(dt); }
   if (explorer) explorer.update(dt);
   kilo.update(dt, y, story ? story.Ts : T, R);
@@ -123,3 +132,23 @@ gsap.ticker.add((time, deltaMs) => {
 });
 computeAnchors();
 addEventListener('load', () => ScrollTrigger.refresh());
+
+// ---------- ROI calculator: same formulas as simulation/fang_sim.py section 6
+(() => {
+  const n = $('#roiN'), d = $('#roiD');
+  if (!n || !d) return;
+  const KIT = 136.54, CUP = 499, SUB = 15 * 12, PER_CUP = 20, DRAINS = 3;
+  const usd = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e5 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v).toLocaleString('en-US');
+  const update = () => {
+    const N = +n.value, D = +d.value, cups = Math.ceil(N / PER_CUP);
+    const fang = CUP * cups + N * SUB;
+    $('#roiNOut').textContent = N; $('#roiDOut').textContent = D;
+    $('#roiF').textContent = usd(fang);
+    $('#roiFs').textContent = `${cups} cup${cups > 1 ? 's' : ''} + $15 per plane a month: $${(fang / (N * DRAINS * D)).toFixed(2)} a test`;
+    $('#roiM').textContent = usd(N * 12 * KIT);
+    $('#roiK').textContent = usd(N * DRAINS * D * KIT);
+    const yrs = 100000 / fang;
+    $('#roiY').textContent = yrs >= 10 ? `${Math.round(yrs)} years` : `${yrs.toFixed(1)} years`;
+  };
+  n.addEventListener('input', update); d.addEventListener('input', update); update();
+})();

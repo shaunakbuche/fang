@@ -35,11 +35,11 @@
   <span class="hangar" id="hangar" aria-hidden="true"></span>
   <nav class="links" aria-label="Sections">
     <div class="dd"><button aria-expanded="false">How it works</button>
-      <div class="dd-menu"><a href="#kilo">Meet Kilo</a><a href="#steps">Drain, settle, read</a><a href="#explore">Take the cup apart</a><a href="#board">The circuit board</a></div></div>
+      <div class="dd-menu"><a href="#problem">The problem</a><a href="#fix">How FANG fixes it</a><a href="#kilo">Meet Kilo</a><a href="#steps">Drain, settle, read</a><a href="#explore">Take the cup apart</a><a href="#board">The circuit board</a><a href="#ramp">Built for a busy ramp</a></div></div>
     <div class="dd"><button aria-expanded="false">Why it matters</button>
-      <div class="dd-menu"><a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a></div></div>
+      <div class="dd-menu"><a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#business">Business plan</a><a href="#questions">Hard questions</a><a href="#roadmap">Roadmap</a></div></div>
     <div class="dd"><button aria-expanded="false">Proof</button>
-      <div class="dd-menu"><a href="#proof">Simulations</a><a href="#risks">What could break it</a><a href="#files">Files and sources</a></div></div>
+      <div class="dd-menu"><a href="#real">It already happened</a><a href="#proof">Simulations</a><a href="#false-alarms">False alarms</a><a href="#risks">What could break it</a><a href="#files">Files and sources</a></div></div>
     <a class="plain" href="#team">Team</a>
   </nav>
   <a class="btn btn-small gh" href="https://github.com/shaunakbuche/fang">GitHub</a>
@@ -47,13 +47,13 @@
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <a href="#kilo">Meet Kilo</a><a href="#steps">How it works</a><a href="#explore">Take the cup apart</a><a href="#board">Circuit board</a>
-  <a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#business">Business plan</a><a href="#proof">Proof</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#files">Files</a>
+  <a href="#problem">The problem</a><a href="#fix">How FANG fixes it</a><a href="#kilo">Meet Kilo</a><a href="#steps">How it works</a><a href="#explore">Take the cup apart</a><a href="#board">Circuit board</a>
+  <a href="#summary">The short version</a><a href="#numbers">The numbers</a><a href="#market">Who flies it first</a><a href="#ramp">Built for a busy ramp</a><a href="#business">Business plan</a><a href="#questions">Hard questions</a><a href="#proof">Proof</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#files">Files</a>
 </div>
 
 <!-- Kilo the plane: fixed layer, flies only in safe zones (the cup panel, the flight lane, the header hangar) -->
 <div class="kilo-shadow" id="kiloShadow" aria-hidden="true"></div>
-<button class="kilo" id="kilo" aria-label="Kilo the plane. Click to hear what she says.">
+<button class="kilo" id="kiloPlane" aria-label="Kilo the plane. Click to hear what she says.">
   <svg viewBox="0 0 96 96" aria-hidden="true">
     <g class="kilo-body">
       <path d="M14 38h12l2 20H14z" fill="#FFD23F" stroke="#0E1A40" stroke-width="3.2" stroke-linejoin="round"/>
@@ -76,14 +76,57 @@
       <section class="hero" aria-labelledby="h1">
         <p class="kicker">Conrad Challenge 2026–27, Aerospace and Aviation</p>
         <h1 id="h1"><span class="line">Is something</span> <span class="line">growing in</span> <span class="line">your fuel?</span></h1>
-        <p class="lede">FANG is the fuel-tester cup pilots already use, with a UV sensor inside that finds microbes in 60 seconds. No kits, no lab, every flight day.</p>
+        <p class="lede">Microbes can grow inside a plane's fuel tank. They can choke an engine. Pilots can't see them. FANG can, in 60 seconds.</p>
         <div class="cta">
-          <a class="btn btn-yellow" href="#steps">See how it works</a>
-          <a class="btn" href="#explore">Take it apart</a>
+          <a class="btn btn-yellow" href="#problem">See the problem</a>
+          <a class="btn" href="#fix">See the fix</a>
         </div>
         <ul class="stickers" aria-label="Key facts">
           <li class="st-yellow">60 seconds</li><li class="st-blue">no consumables</li><li class="st-pink">about 400× cheaper per test</li>
         </ul>
+      </section>
+
+      <section class="problem" id="problem" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+        <ol class="chain">
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 20 14 30 14 40a18 18 0 0 0 36 0c0-10-10-20-18-34z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 42a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div><b>Water gets in.</b><span>Damp air in the tank turns into water. Water is heavy, so it sinks to the bottom.</span></div></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#0E1A40" stroke-width="3.5" stroke-linecap="round"><path d="M12 22l8 6M52 22l-8 6M10 40h10M54 40H44M16 54l7-6M48 54l-7-6"/></g><ellipse cx="32" cy="38" rx="15" ry="17" fill="#2EC97F" stroke="#0E1A40" stroke-width="3.5"/><circle cx="26" cy="34" r="3" fill="#0E1A40"/><circle cx="38" cy="34" r="3" fill="#0E1A40"/><path d="M26 44q6 4 12 0" stroke="#0E1A40" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Microbes grow in it.</b><span>Bacteria and fungi live in that water. They feed on the fuel.</span></div></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="52" height="16" rx="5" fill="#FFFCF2" stroke="#0E1A40" stroke-width="3.5"/><path d="M30 24v16" stroke="#0E1A40" stroke-width="3"/><circle cx="38" cy="32" r="5" fill="#2EC97F" stroke="#0E1A40" stroke-width="2.5"/><circle cx="46" cy="30" r="4" fill="#2EC97F" stroke="#0E1A40" stroke-width="2.5"/><circle cx="45" cy="36" r="3.5" fill="#2EC97F" stroke="#0E1A40" stroke-width="2.5"/><path d="M50 14l4-6M54 16l6-2M18 50l-4 6" stroke="#FF4B3E" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>They clog the fuel system.</b><span>Their slime blocks filters and eats tank walls<a class="cite" href="#s1">1</a>. An engine can lose power.</span></div></li>
+        </ol>
+        <h3 class="blind-h">Why nobody catches it in time</h3>
+        <ul class="blind">
+          <li><b>The cup can't see them.</b> Before every flight, pilots drain fuel into a clear cup. It shows water and dirt. Microbes are too small to see.</li>
+          <li><b>Tests are slow or costly.</b> A test kit costs $137<a class="cite" href="#s6">6</a>. A lab takes 4 to 10 days<a class="cite" href="#s3">3</a>.</li>
+          <li class="hot"><b>So most planes get tested once a year<a class="cite" href="#s2">2</a>.</b> That leaves 364 days where nobody knows.</li>
+        </ul>
+      </section>
+
+      <section class="real" id="real" aria-labelledby="real-h">
+        <h2 id="real-h">It already happened.</h2>
+        <article class="case c1">
+          <p class="when">London Gatwick, 26 February 2020</p>
+          <h3>An Airbus A321 declared a MAYDAY at 500 feet.</h3>
+          <p>Days earlier, mechanics had treated its tanks for microbes. The chemical dose was 38 times too strong. It gummed up both engines. The crew landed safely 11 minutes later<a class="cite" href="#s18">18</a>.</p>
+        </article>
+        <article class="case c2">
+          <p class="when">A small piston plane</p>
+          <h3>The engine lost power and the plane made an emergency landing.</h3>
+          <p>Investigators found microbes blocking the fuel. They were growing right next to the drain the pilot checks<a class="cite" href="#s19">19</a>.</p>
+        </article>
+        <p class="real-n">Microbes are usually found late. By then the fix is big, and big fixes can go wrong. FANG checks every day, so growth is caught while it's small.</p>
+      </section>
+
+      <section class="fix" id="fix" aria-labelledby="fix-h">
+        <h2 id="fix-h">How FANG fixes it</h2>
+        <p class="sub">FANG is the same clear cup pilots already use. We added a sensor in the floor.</p>
+        <ol class="pairs">
+          <li><p class="was">Microbes are invisible.</p><p class="now">FANG shines UV light on the water. Microbes glow. A sensor sees the glow.</p></li>
+          <li><p class="was">Jet fuel glows too.</p><p class="now">FANG looks at two colours of glow. Fuel and microbes glow differently, so FANG can tell them apart.</p></li>
+          <li><p class="was">Water is easy to miss.</p><p class="now">Two steel pins sit at the bottom. Water carries electricity. Fuel doesn't.</p></li>
+          <li><p class="was">A kit costs $137.</p><p class="now">FANG uses no kits. A test costs about 34 cents.</p></li>
+          <li><p class="was">A lab takes days.</p><p class="now">FANG answers in 60 seconds with one light.</p></li>
+          <li class="last"><p class="was">So people test once a year.</p><p class="now">So you can test before every flight.</p></li>
+        </ol>
       </section>
 
       <section class="comic" id="kilo" aria-labelledby="kilo-h">
@@ -100,39 +143,34 @@
           </figure>
           <figure class="frame f3">
             <svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#FF8FB1"/><path d="M0 104q60-14 120 0t120 0v46H0z" fill="#7FD3FF" stroke="#0E1A40" stroke-width="3"/><g stroke="#0E1A40" stroke-width="3"><circle cx="70" cy="118" r="13" fill="#2EC97F"/><circle cx="120" cy="124" r="10" fill="#2EC97F"/><circle cx="168" cy="116" r="14" fill="#2EC97F"/></g><g fill="#0E1A40"><circle cx="66" cy="116" r="2.4"/><circle cx="75" cy="116" r="2.4"/><circle cx="117" cy="122" r="2"/><circle cx="124" cy="122" r="2"/><circle cx="164" cy="113" r="2.4"/><circle cx="173" cy="113" r="2.4"/></g><path d="M64 123q6 5 12 0M162 121q6 5 12 0" stroke="#0E1A40" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="120" y="56" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="30" fill="#fff" stroke="#0E1A40" stroke-width="5" paint-order="stroke">hehehe</text></svg>
-            <figcaption>But microbes live in the water at the bottom of the tank, and a cup can't see them.</figcaption>
+            <figcaption>But microbes hide in the water at the bottom. The cup can't see them.</figcaption>
           </figure>
         </div>
-        <ul class="facts">
-          <li><b>4–10 days</b> to get lab results back<a class="cite" href="#s3">3</a></li>
-          <li><b>once a year</b> is the usual test interval<a class="cite" href="#s2">2</a></li>
-          <li><b>$100k+</b> to clean one badly contaminated aircraft<a class="cite" href="#s4">4</a></li>
-        </ul>
       </section>
 
       <section class="steps" id="steps" aria-label="How FANG works">
         <article class="step" data-step="1">
           <span class="num" aria-hidden="true">1</span>
           <h3>Drain</h3>
-          <p>The pilot pushes the probe into the drain valve under the wing, exactly like today. Fuel, water and anything living in it fill the clear chamber.</p>
+          <p>The pilot pushes the probe into the drain under the wing, just like today. Fuel fills the clear cup.</p>
           <p class="note">Nothing new to carry or learn.</p>
         </article>
         <article class="step" data-step="2">
           <span class="num" aria-hidden="true">2</span>
           <h3>Settle</h3>
-          <p>Water is heavier than jet fuel. The cone floor funnels every drop, and the microbes in it, onto a small quartz window at the bottom.</p>
-          <p class="note">0.11 mL of water covers the window.</p>
+          <p>Water is heavier than fuel, so it sinks. The cone-shaped floor slides it, and any microbes, onto a small window.</p>
+          <p class="note">About two drops of water cover the window.</p>
         </article>
         <article class="step" data-step="3">
           <span class="num" aria-hidden="true">3</span>
           <h3>Read</h3>
-          <p>Two steel pins check for water. Then a UV light flashes 1,000 times a second. Microbes glow back; FANG reads the glow in two colours so jet fuel's own glow can be subtracted.</p>
-          <p class="note">About 1,100 bacteria per mL in clean water.</p>
+          <p>Two steel pins check for water. Then UV light shines up through the window. Microbes glow. FANG reads two colours to tell their glow from the fuel's.</p>
+          <p class="note">It can spot about 2,000 bacteria in one mL of water.</p>
         </article>
         <article class="step" data-step="4">
           <span class="num" aria-hidden="true">4</span>
           <h3>Answer</h3>
-          <p>One light. Green: no water, nothing can grow. Amber: water, drain again. Red: something is growing, send a sample to the lab before flying.</p>
+          <p>One light. Green: no water, so nothing can grow. Amber: water found, drain again. Red: something is growing. Send a sample to a lab before flying.</p>
           <div class="lights" aria-hidden="true"><span class="g">Green</span><span class="a">Amber</span><span class="r">Red</span></div>
         </article>
       </section>
@@ -160,10 +198,8 @@
             <div><span class="lbl">To</span><b>A check every flight day</b></div>
           </div>
           <dl class="pass-grid">
-            <div><dt>The problem</dt><dd>Microbes grow wherever water sits in a fuel tank. They clog filters and eat tank walls<a class="cite" href="#s1">1</a>. A test kit costs about $137<a class="cite" href="#s6">6</a> and a lab takes 4 to 10 days<a class="cite" href="#s3">3</a>, so most operators test once a year<a class="cite" href="#s2">2</a>.</dd></div>
-            <div><dt>Our fix</dt><dd>The fuel-tester cup pilots already use, with a UV sensor in its floor. Drain, wait 60 seconds, read one light. No kits, nothing to throw away.</dd></div>
-            <div><dt>Who flies it first</dt><dd>Bush planes that carry medicine, then flight schools in hot, wet states like Georgia, Florida and Texas.</dd></div>
-            <div><dt>Intended impact</dt><dd>Fewer clogged filters and surprise groundings. Medicine flights that leave on time. Fewer single-use kits, and biocide only where a test says it's needed.</dd></div>
+            <div><dt>Who flies it first</dt><dd>Planes that burn jet fuel in hot, wet places. First, bush planes that carry medicine. Then charter fleets and flight schools in Georgia, Florida and Texas.</dd></div>
+            <div><dt>Intended impact</dt><dd>Fewer clogged engines and surprise groundings. Medicine flights that leave on time. Less waste from throwaway kits. Chemicals only when a test says so.</dd></div>
           </dl>
         </div>
         <div class="pass-stub" aria-label="Key numbers">
@@ -207,7 +243,7 @@
     <div class="wrap"><div class="panel two">
       <div class="head">
         <h2 id="board-h">The brain under the window.</h2>
-        <p class="sub">A 70 mm circuit board, designed in KiCad, checked pin by pin and routed with zero design-rule errors. Tap a chip.</p>
+        <p class="sub">A round circuit board, 70 mm across. Every connection is checked, with zero errors. Tap a chip to see what it does.</p>
         <dl class="specs">
           <div><dt>116</dt><dd>parts in the schematic</dd></div>
           <div><dt>331 of 331</dt><dd>pins match the design file</dd></div>
@@ -228,6 +264,30 @@
     </div></div>
   </section>
 
+  <!-- ====================================================== RAMP: practicality -->
+  <section class="ramp" id="ramp" aria-labelledby="ramp-h">
+    <div class="wrap">
+      <div class="head"><h2 id="ramp-h">Built for a busy ramp.</h2>
+        <p class="sub">A good idea has to survive a hot ramp, a tired mechanic and a dead phone. Here's how FANG holds up. And here's what it must pass before we sell it.</p></div>
+      <div class="ramp-tiles">
+        <div class="tile t-white"><p class="big">≈250</p><p>tests per USB-C charge. That's 4 busy days at a 20-plane school, or 36 days at 6 tests a day. Asleep, it lasts 260 days.</p></div>
+        <div class="tile t-blue"><p class="big">No signal</p><p>needed. The answer is on the cup. Results reach the FANG Network whenever a phone is nearby.</p></div>
+        <div class="tile t-yellow"><p class="big">Self-check</p><p>on every test. It checks the UV light, a reference sensor and the water pins. If something's off, a purple light says test again.</p></div>
+        <div class="tile t-white"><p class="big">Off the shelf</p><p>Every part is sold today: the UV light, the sensors, the water chip, the ESP32. No scientific breakthrough needed, just careful engineering.</p></div>
+      </div>
+      <div class="cert">
+        <h3>The path to selling it</h3>
+        <ol>
+          <li><b>It stays on the ground.</b> FANG is ground equipment, like the cup it replaces. So it doesn't need aircraft approval.</li>
+          <li><b>Prove it against the standards.</b> We test FANG next to the official lab test (ASTM D7978) and kit test (ASTM D8070). The goal: agree at least 80% of the time.</li>
+          <li><b>Spark safety at the fuel drain.</b> Fuelling areas count as danger zones for sparks<a class="cite" href="#s20">20</a>. FANG uses very little power and is sealed. Before we sell it, it gets a spark-safety test (IECEx, or UL 913 in the US).</li>
+          <li><b>UV eye safety.</b> The UV light only turns on inside a full, upright cup. An eye-safety test (IEC 62471) will confirm it.</li>
+          <li><b>Industry acceptance.</b> We share our test data with fuel-quality groups. Then operators can add FANG to their own checklists.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- ====================================================== NUMBERS -->
   <section class="numbers" id="numbers" aria-labelledby="numbers-h">
     <div class="wrap"><div class="panel panel-yellow">
@@ -235,23 +295,39 @@
       <div class="tiles">
         <div class="tile t-big">
           <p class="from">$137</p><p class="to">$0.34</p>
-          <p>per test. A FUELSTAT One kit lists at $135.95<a class="cite" href="#s6">6</a>; FANG is $499 once, plus $15 per aircraft a month.</p>
+          <p>per test. A test kit costs $135.95<a class="cite" href="#s6">6</a>. FANG costs $499 once, plus $15 per plane a month.</p>
           <span class="burst" aria-hidden="true">400×<br>cheaper</span>
         </div>
         <div class="tile t-blue"><p class="big">365 → 1</p><p>days between checks. The blind spot shrinks by 99.7%.</p></div>
         <div class="tile t-pink"><p class="big">$10k–150k</p><p>an hour, what an airliner costs when it can't fly (Boeing estimate)<a class="cite" href="#s7">7</a>.</p></div>
-        <div class="tile t-white"><p class="big">24 years</p><p>of FANG for a 20-plane flight school, paid for by one avoided $100k tank cleaning.</p></div>
+        <div class="tile t-white"><p class="big">24 years</p><p>of FANG for a 20-plane school. One avoided $100k tank cleaning pays for it all.</p></div>
+      </div>
+      <div class="roi" id="roi">
+        <h3>Try your own fleet</h3>
+        <div class="roi-in">
+          <label for="roiN">Aircraft <output id="roiNOut" for="roiN">20</output></label>
+          <input type="range" id="roiN" min="1" max="60" value="20">
+          <label for="roiD">Flight days a year <output id="roiDOut" for="roiD">200</output></label>
+          <input type="range" id="roiD" min="50" max="350" step="10" value="200">
+        </div>
+        <div class="roi-out" aria-live="polite">
+          <p><span class="lbl">FANG, first year</span><b id="roiF">$4,099</b><span class="roi-s" id="roiFs">1 cup + $15 per plane a month: $0.34 a test</span></p>
+          <p><span class="lbl">Kits, once a month per plane</span><b id="roiM">$32,770</b><span class="roi-s">and still blind 29 days a month</span></p>
+          <p><span class="lbl">Kits, every flight day</span><b id="roiK">$1.64M</b><span class="roi-s">the same coverage as FANG</span></p>
+          <p><span class="lbl">One avoided $100k cleaning pays for</span><b id="roiY">24 years</b><span class="roi-s">of FANG</span></p>
+        </div>
+        <p class="roi-note">We assume 3 fuel checks per plane per day and one cup per 20 planes. A kit costs $136.54<a class="cite" href="#s6">6</a>.</p>
       </div>
       <details class="ledger">
         <summary>Show the math</summary>
         <table>
-          <tr><td>20 aircraft, 3 tanks, 200 flight days</td><td>12,000 tests a year</td></tr>
+          <tr><td>20 aircraft flying on jet fuel, 3 tanks, 200 flight days</td><td>12,000 tests a year</td></tr>
           <tr><td>With kits at $136.54</td><td>$1,638,480</td></tr>
           <tr><td>With FANG: $499 + 20 × $15 × 12</td><td>$4,099</td></tr>
           <tr><td>Cost per test</td><td>$0.34, about 400× less</td></tr>
           <tr><td>One aircraft, first year</td><td>$1.13 per test</td></tr>
         </table>
-        <p>Nobody actually runs 12,000 kits. At $137 a test, operators test once a year and hope. The fair comparison is the blind spot: FANG makes daily testing cheaper than one kit a month. It doesn't replace the lab; it tells you when to send a sample.</p>
+        <p>Nobody really buys 12,000 kits. At $137 a test, people test once a year and hope. So here's the fair comparison. With FANG, testing every day costs less than one kit a month per plane. FANG doesn't replace the lab. It tells you when to send a sample.</p>
       </details>
     </div></div>
   </section>
@@ -260,22 +336,28 @@
   <section class="market" id="market" aria-labelledby="market-h">
     <div class="wrap">
       <div class="head"><h2 id="market-h">Start where nobody tests the fuel.</h2>
-        <p class="sub">Hot, wet places with drum fuel and no lab nearby come first. Then the much bigger market of tropical flight schools, charter operators and airlines.</p></div>
+        <p class="sub">We start in hot, wet places with no lab nearby. Then we grow to charter fleets, flight schools and airlines.</p></div>
       <div class="mk">
         <article class="mk-a"><h3>Humanitarian bush planes</h3><p>Single-engine planes into dirt strips, often fuelled from drums. When one is grounded, a clinic misses its medicine.</p>
           <p class="mk-n"><b>117–138</b> MAF aircraft<a class="cite" href="#s8">8</a> <b>362</b> UNHAS destinations in 2025<a class="cite" href="#s9">9</a></p></article>
-        <article class="mk-b"><h3>Flight schools and charter in the tropics</h3><p>Planes that sit between flights are as exposed as parked ones<a class="cite" href="#s10">10</a>. Fleets in hot places already test monthly.</p>
+        <article class="mk-b"><h3>Charter and diesel-trainer schools in hot places</h3><p>Planes that sit between flights grow microbes too<a class="cite" href="#s10">10</a>. Turboprops, helicopters and diesel trainers burn jet fuel. That's the fuel FANG is tuned for.</p>
           <p class="mk-n"><b>$499</b> flight schools <b>$899</b> repair shops <b>$15</b> per plane a month</p></article>
-        <article class="mk-c"><h3>The industry is already worried</h3><p>In May 2026 JIG, IATA, Airlines for America and the IATA Fuel Quality Pool warned about rising microbial contamination in airport fuel<a class="cite" href="#s11">11</a>.</p></article>
+        <article class="mk-c"><h3>The industry is already worried</h3><p>In May 2026, four big aviation fuel groups sent a joint warning. Microbes in airport fuel are on the rise<a class="cite" href="#s11">11</a>.</p></article>
       </div>
+      <dl class="who">
+        <div><dt>Uses it</dt><dd>The pilot or mechanic at the fuel drain, every flight day.</dd></div>
+        <div><dt>Buys it</dt><dd>The director of maintenance or chief pilot. At a small school, the owner.</dd></div>
+        <div><dt>Pays for it</dt><dd>The operator. For humanitarian fleets, often the donors behind them.</dd></div>
+        <div><dt>Wants it most</dt><dd>Anyone who has paid for a tank cleaning or lost a week to lab results.</dd></div>
+      </dl>
       <div class="reach">
         <h3>How we reach them</h3>
         <ol>
-          <li><b>Show it at the fuel drain.</b> A 60-second demo beats a brochure. We start with flight schools near us in Georgia, then Florida and Texas.</li>
-          <li><b>Go where pilots gather.</b> Fly-ins, flight-school groups and mission-aviation networks, where one operator tells the next.</li>
-          <li><b>Let the data sell the next cup.</b> Every FANG Network map shows a fleet manager what their neighbours' fuel looks like.</li>
+          <li><b>Show it at the fuel drain.</b> A 60-second demo beats a brochure. Then a 3-month trial: FANG next to their usual kits. They see the results match for themselves. We start near us in Georgia, then Florida and Texas.</li>
+          <li><b>Go where pilots gather.</b> Fly-ins, flight-school groups and mission-aviation networks. One operator tells the next.</li>
+          <li><b>Let the data sell the next cup.</b> Each FANG Network map shows a fleet manager what nearby fuel looks like.</li>
         </ol>
-        <p class="reach-n"><b>1,105</b> flight-school businesses in the US<a class="cite" href="#s15">15</a></p>
+        <p class="reach-n"><b>1,105</b> flight-school businesses in the US<a class="cite" href="#s15">15</a>, our later market as diesel trainers spread</p>
       </div>
     </div>
   </section>
@@ -284,12 +366,12 @@
   <section class="business" id="business" aria-labelledby="business-h">
     <div class="wrap"><div class="panel">
       <div class="head"><h2 id="business-h">How FANG pays its own way.</h2>
-        <p class="sub">Sell the cup once. Charge $15 a month per aircraft for logging, alerts and the FANG Network. Costs come from our parts list; the plan comes from a script in the repo you can rerun.</p></div>
+        <p class="sub">FANG makes money three ways. We sell the cup. We charge $15 a month per plane for logs, alerts and the FANG Network. And we sell fleet packs of 5+ cups at 10% off. Part costs come from our parts list. Other costs are estimates, and we say so.</p></div>
 
       <div class="biz-tiles">
-        <div class="tile t-blue"><p class="big">$499</p><p>flight schools, $899 repair shops, plus $15 per aircraft a month.</p></div>
-        <div class="tile t-white"><p class="big">$133</p><p>to build one cup at 1,000 units: $107 of parts plus assembly and shipping. The prototype costs $525.</p></div>
-        <div class="tile t-yellow"><p class="big">73%</p><p>gross margin on a $499 cup, 85% on $899. About 80% after the rev C cost-down to $75 of parts.</p></div>
+        <div class="tile t-blue"><p class="big">$499</p><p>flight schools, $899 repair shops, plus $15 per aircraft a month. Fleet packs of 5+ cups get 10% off.</p></div>
+        <div class="tile t-white"><p class="big">$158</p><p>to build, calibrate and ship one cup at 1,000 a year, duties included. $107 of that is parts. Our first 40 cost twice as much.</p></div>
+        <div class="tile t-yellow"><p class="big">68%</p><p>gross margin on a $499 cup, 82% on $899. About 75% after the rev C cost-down to $75 of parts.</p></div>
       </div>
 
       <h3 class="biz-h">Against what's on the market</h3>
@@ -310,54 +392,108 @@
       <div class="biz-two">
         <div>
           <h3 class="biz-h">Three-year plan</h3>
+          <figure class="chart">
+            <svg class="biz-chart" viewBox="0 0 520 300" role="img" aria-labelledby="chartT chartD">
+              <title id="chartT">Revenue each year, split into costs and the result after costs</title>
+              <desc id="chartD">Year 1: revenue $40k, costs $22k, result $18k. Year 2: revenue $285k, costs $142k, result $142k. Year 3: revenue $1.26M, costs $345k, result $911k.</desc>
+              <g class="grid"><line x1="60" x2="510" y1="169.2" y2="169.2"/><line x1="60" x2="510" y1="88.5" y2="88.5"/><line x1="60" x2="510" y1="250" y2="250" class="base"/></g>
+              <g class="ax"><text x="52" y="173" text-anchor="end">$0.5M</text><text x="52" y="92" text-anchor="end">$1M</text><text x="52" y="254" text-anchor="end">$0</text></g>
+              <g class="key"><rect x="64" y="8" width="14" height="14" rx="3" class="c-cost"/><text x="84" y="20">All costs</text><rect x="160" y="8" width="14" height="14" rx="3" class="c-res"/><text x="180" y="20">Result after costs</text></g>
+              <g class="bars">
+                <rect x="80" y="246.5" width="90" height="3.5" class="c-cost"><title>Year 1 costs: $21,501</title></rect>
+                <rect x="80" y="241.6" width="90" height="3" class="c-res"><title>Year 1 result: $18,300</title></rect>
+                <rect x="215" y="227" width="90" height="23" class="c-cost"><title>Year 2 costs: $142,334</title></rect>
+                <rect x="215" y="202" width="90" height="23" class="c-res"><title>Year 2 result: $142,422</title></rect>
+                <rect x="350" y="194.3" width="90" height="55.7" rx="0" class="c-cost"><title>Year 3 costs: $344,751</title></rect>
+                <rect x="350" y="45.1" width="90" height="147.2" class="c-res"><title>Year 3 result: $911,274</title></rect>
+              </g>
+              <g class="vals"><text x="125" y="233" text-anchor="middle">$40k</text><text x="260" y="193" text-anchor="middle">$285k</text><text x="395" y="36" text-anchor="middle">$1.26M</text></g>
+              <g class="seg"><text x="448" y="122">$911k</text><text x="448" y="226">$345k</text></g>
+              <g class="ax"><text x="125" y="272" text-anchor="middle">Year 1</text><text x="260" y="272" text-anchor="middle">Year 2</text><text x="395" y="272" text-anchor="middle">Year 3</text></g>
+            </svg>
+          </figure>
           <table class="plan">
             <thead><tr><th scope="col"></th><th scope="col">Year 1</th><th scope="col">Year 2</th><th scope="col">Year 3</th></tr></thead>
             <tbody>
               <tr><th scope="row">Cups sold</th><td>40</td><td>250</td><td>1,000</td></tr>
               <tr><th scope="row">Aircraft on the network</th><td>200</td><td>1,450</td><td>6,450</td></tr>
-              <tr><th scope="row">Cost to build a cup</th><td>$251</td><td>$174</td><td>$133</td></tr>
-              <tr><th scope="row">Revenue</th><td>$40k</td><td>$288k</td><td>$1.27M</td></tr>
-              <tr><th scope="row">Gross margin</th><td>71%</td><td>80%</td><td>84%</td></tr>
+              <tr><th scope="row">Build, calibrate and ship a cup</th><td>$317</td><td>$207</td><td>$158</td></tr>
+              <tr><th scope="row">Revenue</th><td>$40k</td><td>$285k</td><td>$1.26M</td></tr>
+              <tr><th scope="row">Gross margin</th><td>61%</td><td>74%</td><td>80%</td></tr>
+              <tr><th scope="row">Fixed costs</th><td>$6k</td><td>$69k</td><td>$88k</td></tr>
+              <tr><th scope="row">Result after all costs</th><td>$18k</td><td>$142k</td><td>$911k</td></tr>
+              <tr class="down"><th scope="row">If we sell half as many</th><td>$2k</td><td>$7k</td><td>$274k</td></tr>
             </tbody>
           </table>
-          <p class="biz-note">A projection, not a promise. Year 1 starts July 2027. We assume five aircraft per cup and a 15% share of $899 sales; build cost falls along a learning curve between our 1-unit and 1,000-unit quotes. <a href="https://github.com/shaunakbuche/fang/blob/main/design/business_plan.py">See the script</a>.</p>
+          <p class="biz-note">This is a plan, not a promise. Year 1 starts July 2027. Costs include building, testing, packing and shipping each cup, plus a 5% repair fund. Year 2 adds $30k for moulds and $25k for safety testing. The bottom row sells half as many cups. <a href="https://github.com/shaunakbuche/fang/blob/main/design/business_plan.py">See the script</a>.</p>
         </div>
         <div>
           <h3 class="biz-h">Funding, step by step</h3>
           <ol class="fund">
-            <li><b>$1,430 to the Summit.</b> $525 prototype, $600 lab supplies for bench tests, $65 provisional patent filing, $240 hosting. Team and school support, plus pitch prizes.</li>
-            <li><b>$10,000 for the first 40 cups.</b> Pilot customers pay $499 up front for a cup that costs $251 to build, so preorders pay for the batch.</li>
-            <li><b>Grants and seed for rev B.</b> Field data from the trial is what we take to aviation-safety and student-innovation grants.</li>
+            <li><b>$1,430 to the Summit.</b> $525 prototype, $600 lab supplies for bench tests, $65 provisional patent filing, $240 hosting. Paid by us, our school and pitch-competition prizes.</li>
+            <li><b>About $12,700 for the first 40 cups.</b> Early customers pay up front, about $545 a cup. Each costs $317 to build. So preorders pay for the batch. Even if early cups cost 4× more, we'd lose only about $3,500.</li>
+            <li><b>$69k for year 2's moulds and safety testing.</b> From year 1's profit, grants, humanitarian partners and preorders. Investors come last.</li>
           </ol>
           <h3 class="biz-h">Why it's hard to copy</h3>
           <ul class="moat">
-            <li><b>The data.</b> Every bench and field test pairs a FANG reading with a lab result. That jet-fuel calibration set only grows with use.</li>
+            <li><b>The data.</b> Every test pairs a FANG reading with a lab result. That fuel data grows with every use.</li>
             <li><b>The network.</b> Each new cup makes everyone's fuel map sharper.</li>
-            <li><b>The method.</b> We published the design openly. US law gives inventors one year after their own disclosure to file, and we plan to file a provisional patent on the two-colour cup before the Summit.</li>
+            <li><b>The method.</b> We shared the design openly. US law still gives us one year to file a patent. We plan to file before the Summit.</li>
           </ul>
         </div>
       </div>
     </div></div>
   </section>
 
+  <!-- ====================================================== HARD QUESTIONS -->
+  <section class="questions" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="head"><h2 id="questions-h">Hard questions, straight answers.</h2>
+        <p class="sub">The questions we'd ask if we were judging FANG, and who could stand in its way.</p></div>
+      <div class="qa">
+        <details><summary>Won't false alarms make pilots ignore it?</summary><p>This decides whether anyone keeps using it. Every cause of a fake red has its own guard (<a href="#false-alarms">see the list</a>). A red never grounds a plane by itself. It means "send a sample to the lab." We'll publish how often FANG is wrong. Our goal: agree with kits at least 80% of the time.</p></details>
+        <details><summary>What if FUELSTAT or a lab company builds this?</summary><p>Kit makers earn money on every kit. A free test would hurt their own sales, so they're slow to copy. Our head start: our fuel data, the FANG Network and a planned patent.</p></details>
+        <details><summary>Most trainers burn avgas. Does FANG work on it?</summary><p>The water check works on any fuel. The microbe check is tuned for jet fuel. Avgas glows differently, so it would need its own tuning. We start with jet-fuel fleets: turboprops, helicopters, diesel trainers and charter. That's the fuel the May 2026 warning was about<a class="cite" href="#s11">11</a>.</p></details>
+        <details><summary>Is it safe to use electronics at the fuel drain?</summary><p>Fuelling areas count as danger zones for sparks<a class="cite" href="#s20">20</a>. FANG uses very little power, has a sealed battery and just one button. Trial cups follow each operator's safety rules. Before we sell any, FANG gets a spark-safety test.</p></details>
+        <details><summary>Isn't $499 a lot for someone with one plane?</summary><p>For one plane, a test costs $1.13 in the first year. A kit costs $137. And one cup can serve a whole ramp. A fuel seller could test every visiting plane with it.</p></details>
+        <details><summary>Why not just add biocide every time?</summary><p>Biocide is a chemical that kills microbes. It treats, but it can't tell you if you need it. Too much is dangerous too. The A321 above got 38 times the right dose<a class="cite" href="#s18">18</a>. FANG tells you when and where to treat.</p></details>
+        <details><summary>Will regulators accept it?</summary><p>FANG doesn't replace any required lab test. It adds a daily check in between. A red result still goes to the lab. That's an easier path than replacing a standard.</p></details>
+        <details><summary>What's your biggest unknown?</summary><p>How brightly a real tank colony glows. If it glows like the protein it carries, FANG catches 86% of problems before they get bad. If it glows like single bacteria, FANG is too late. That's our first lab test. If it goes badly, we'll read longer and time the glow.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- ====================================================== PROOF -->
   <section class="proof" id="proof" aria-labelledby="proof-h">
     <div class="wrap"><div class="panel">
       <div class="head"><h2 id="proof-h">The physics, checked before we build.</h2>
-        <p class="sub">Every chart is simulated from published constants and datasheets. The scripts are in the repo, and the bench-test plan says how each one gets measured on real hardware.</p></div>
+        <p class="sub">Every chart is a computer simulation built from published data. The code is in our repo. Our test plan says how we'll measure each one for real.</p></div>
       <div class="figs">
-        <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow spectra of bacteria and jet fuel with FANG's two colour bands" loading="lazy" decoding="async" width="1319" height="661"><figcaption><b>Why two colours.</b> At 380 nm bacteria keep 40% of their glow; jet fuel keeps 10%.</figcaption></figure>
-        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="Limit of detection histograms" loading="lazy" decoding="async" width="1360" height="691"><figcaption><b>Detection limit.</b> ~1,100 bacteria/mL in clean water, matching a published sensor (1,400)<a class="cite" href="#s12">12</a>. In tank water two colours do 19× better than one.</figcaption></figure>
-        <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="Early warning simulation" loading="lazy" decoding="async" width="1400" height="559"><figcaption><b>The early-warning race.</b> 20,000 simulated contaminations. Counting fungus and biofilm, FANG catches 86% before they turn heavy; monthly kits catch 64%. Counting only free bacteria, FANG is too late. That unknown is our first bench test.</figcaption></figure>
-        <figure class="fig"><img src="./img/impedance_spectra.webp" alt="Water versus fuel impedance" loading="lazy" decoding="async" width="1336" height="666"><figcaption><b>Water vs fuel.</b> 4.9 orders of magnitude apart. Impossible to confuse.</figcaption></figure>
-        <figure class="fig"><img src="./img/network_source_tracing.webp" alt="Finding the contaminated fuel truck" loading="lazy" decoding="async" width="1319" height="637"><figcaption><b>Find the bad truck.</b> Combining every cup's readings names the contaminated fuel source in a median of 5 days.</figcaption></figure>
-        <figure class="fig wide"><img src="./img/circuit_spice.webp" alt="Amplifier and LED driver circuit simulations" loading="lazy" decoding="async" width="1400" height="389"><figcaption><b>Circuits.</b> The 100 MΩ amplifier is flat to 1.7 kHz; the UV light's current settles to 100.2 mA in 12 µs.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow spectra of bacteria and jet fuel with FANG's two colour bands" loading="lazy" decoding="async" width="1319" height="661"><figcaption><b>Why two colours.</b> In the second colour, bacteria keep 40% of their glow. Jet fuel keeps only 10%.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="Limit of detection histograms" loading="lazy" decoding="async" width="1360" height="691"><figcaption><b>Detection limit.</b> About 2,100 bacteria per mL of clean water. A published sensor got 1,400<a class="cite" href="#s12">12</a>. In tank water, two colours work 19× better than one.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="Early warning simulation" loading="lazy" decoding="async" width="1400" height="559"><figcaption><b>The early-warning race.</b> We simulated 20,000 contaminations. If fungus and slime count, FANG catches 86% before they get bad. Monthly kits catch 64%. If only single bacteria count, FANG is too late. That's our first lab test.</figcaption></figure>
+        <figure class="fig"><img src="./img/impedance_spectra.webp" alt="Water versus fuel impedance" loading="lazy" decoding="async" width="1336" height="666"><figcaption><b>Water vs fuel.</b> Water carries electricity about 80,000 times better. Impossible to confuse.</figcaption></figure>
+        <figure class="fig"><img src="./img/network_source_tracing.webp" alt="Finding the contaminated fuel truck" loading="lazy" decoding="async" width="1319" height="637"><figcaption><b>Find the bad truck.</b> When many cups share results, the network finds the bad fuel source in about 5 days.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/circuit_spice.webp" alt="Amplifier and LED driver circuit simulations" loading="lazy" decoding="async" width="1400" height="389"><figcaption><b>Circuits.</b> The sensor amplifier keeps up with the flashing light. The UV light reaches full power in 12 millionths of a second.</figcaption></figure>
       </div>
+      <h3 class="risk-h" id="false-alarms">How FANG avoids false alarms</h3>
+      <p class="fa-sub">A cup that cries wolf gets ignored. So each thing that could fake a result has a guard. If FANG isn't sure, it says so. A purple light means test again, and the app says why.</p>
+      <div class="fa">
+        <div><h4>Jet fuel's own glow</h4><p>FANG reads a second colour to remove it. Each clean test teaches the cup that fuel's glow.</p></div>
+        <div><h4>Sloshing, bubbles, a moving hand</h4><p>It waits until the cup is upright and still, then 30 seconds more. Move it and it starts over.</p></div>
+        <div><h4>Sunlight and hangar lights</h4><p>The UV light flashes 1,000 times a second. The sensors only count light that flashes in step.</p></div>
+        <div><h4>A dirty or fogged window</h4><p>A reference sensor sees less UV and the cup asks you to clean the window.</p></div>
+        <div><h4>A weak UV light</h4><p>The current is measured on every test. Out of range means retest, not a guess.</p></div>
+        <div><h4>Heat and cold</h4><p>A temperature sensor corrects the glow, which drifts with temperature.</p></div>
+        <div><h4>A dry well or broken pin</h4><p>The water pins must see liquid before the UV fires. A fault means retest.</p></div>
+        <div><h4>The last line</h4><p>Red never grounds a plane on its own. It sends a sample to the lab.</p></div>
+      </div>
+
       <h3 class="risk-h" id="risks">What could break FANG, and what we did about it</h3>
       <div class="notes">
-        <div class="pin"><h4>Jet fuel glows too</h4><p>Naphthalene in Jet A glows at 337 nm under UV<a class="cite" href="#s5">5</a>, right where microbes do.</p><p class="fix">Second colour at 380 nm, 19× better. Next: glow lifetime (3 ns vs tens of ns).</p></div>
-        <div class="pin"><h4>How bright is a colony?</h4><p>Real tank biofilm may carry far more protein per colony than free bacteria. Nobody has measured it for fuel.</p><p class="fix">Bench tests with lab-grown fuel microbes next to FUELSTAT kits.</p></div>
-        <div class="pin"><h4>UV next to people</h4><p>280 nm light hurts eyes and skin.</p><p class="fix">It only fires when the cup is upright, still and full. The 9 V supply is off by default in hardware.</p></div>
+        <div class="pin"><h4>Jet fuel glows too</h4><p>Jet fuel glows under UV, right where microbes do<a class="cite" href="#s5">5</a>.</p><p class="fix">A second colour makes FANG 19× better. Next idea: time how long the glow lasts.</p></div>
+        <div class="pin"><h4>How bright is a colony?</h4><p>Tank slime may glow much more than single bacteria. Nobody has measured it in fuel yet.</p><p class="fix">Bench tests with lab-grown fuel microbes next to FUELSTAT kits.</p></div>
+        <div class="pin"><h4>UV next to people</h4><p>Strong UV light hurts eyes and skin.</p><p class="fix">It only turns on inside a full, upright, still cup. Its power is off by default.</p></div>
         <div class="pin"><h4>Certification</h4><p>Anything installed on an aircraft needs approval.</p><p class="fix">FANG never touches the aircraft. A red result still goes to a lab first.</p></div>
       </div>
     </div></div>
@@ -383,7 +519,7 @@
   <section class="team" id="team" aria-labelledby="team-h">
     <div class="wrap"><div class="panel panel-pink two">
       <div class="head"><h2 id="team-h">Two students, one cup.</h2>
-        <p class="sub">We kept coming back to one question. Pilots check their fuel for water before every flight, so why do they check for microbes only once a year? The answer was cost and time. FANG is our fix for both.</p>
+        <p class="sub">We kept asking one question. Pilots check for water before every flight. So why check for microbes only once a year? The answer: cost and time. FANG fixes both.</p>
         <ul class="people">
           <li><span class="av a1">SB</span>Shaunak Buche</li><li><span class="av a2">VS</span>Vishesh Sood</li>
         </ul>
@@ -391,7 +527,7 @@
       </div>
       <dl class="mvv">
         <div class="m1"><dt>Mission</dt><dd>Give every pilot a fuel answer before every flight, cheap enough to use every day.</dd></div>
-        <div class="m2"><dt>Vision</dt><dd>A live map of fuel health, built from thousands of cups, that finds a bad fuel truck in days instead of after a grounding.</dd></div>
+        <div class="m2"><dt>Vision</dt><dd>A live map of fuel health from thousands of cups. It finds a bad fuel truck in days, not after a grounding.</dd></div>
         <div class="m3"><dt>Values</dt><dd><b>Show the math.</b> Every number has a source or a script. <b>Name our weak spots.</b> Our risks are on this page. <b>Build for the person holding the cup.</b> One light, 60 seconds.</dd></div>
       </dl>
     </div></div>
@@ -401,7 +537,7 @@
   <section class="files" id="files" aria-labelledby="files-h">
     <div class="wrap"><div class="panel">
       <div class="head"><h2 id="files-h">Take it. Build it. Make it better.</h2>
-        <p class="sub">Hardware under CERN-OHL-S-2.0, code under MIT, docs under CC BY 4.0. Everything on this page rebuilds from the repository.</p></div>
+        <p class="sub">Everything is open. Hardware: CERN-OHL-S-2.0. Code: MIT. Docs: CC BY 4.0. Every number here can be rebuilt from our files.</p></div>
       <div class="row">
         <a class="btn btn-yellow" href="https://github.com/shaunakbuche/fang">Open the repository</a>
         <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/hardware">Circuit board</a>
@@ -429,6 +565,9 @@
         <li id="s15"><a href="https://www.ibisworld.com/industry-statistics/number-of-businesses/flying-schools-united-states/">IBISWorld: 1,105 flight-school businesses in the US (2025)</a></li>
         <li id="s16"><a href="https://s3.eu-west-1.amazonaws.com/media.echamicrobiology.co.uk/2021/02/EP259-MM2-Quick-Guide-Aircraft-Fuel-Tank-Samples_130121.pdf">ECHA: MicrobMonitor2 quick guide, read after 4 days</a></li>
         <li id="s17"><a href="https://txtav.com/en/parts/featured/fuelstat-plus">Textron Aviation: FUELSTAT Plus gives results in 10 to 15 minutes</a></li>
+        <li id="s18"><a href="https://www.gov.uk/government/news/aaib-formal-report-g-pown-engine-malfunction-after-takeoff-from-london-gatwick-airport">AAIB (2021): G-POWN engine malfunction after takeoff from London Gatwick</a></li>
+        <li id="s19"><a href="https://www.flyingmag.com/carburetors/">FLYING: microbial growth in a carburetor fuel bowl caused a power loss</a></li>
+        <li id="s20"><a href="https://www.energyinst.org/industry/publications/sectors/aviation/ei-research-report-aviation-fuelling-hazardous-area-classification">Energy Institute (2017): hazardous area classification for aviation fuelling</a></li>
       </ol>
     </div></div>
   </section>
@@ -440,7 +579,7 @@
     <div class="tarmac" id="landing"><i></i></div>
   </div>
   <div class="wrap">
-    <p>FANG, Fuel Analysis of Nascent Growth. Built by Shaunak Buche and Vishesh Sood for the Conrad Challenge 2026–27, Aerospace and Aviation.</p>
+    <p>FANG: Fuel Analysis of Nascent Growth. Built by Shaunak Buche and Vishesh Sood. Conrad Challenge 2026–27, Aerospace and Aviation.</p>
     <p>Simulated results are labelled. Kilo is fictional, and she always lands safely.</p>
     <a href="#top">Take off again</a>
   </div>

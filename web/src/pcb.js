@@ -2,15 +2,15 @@
 const loadPlacement = () => fetch(import.meta.env.BASE_URL + 'models/placement.json').then(r => r.json());
 
 const CHIPS = [
-  ['D3', 'UV light', 'The 280 nm UV LED. It flashes 1,000 times a second at exactly 100 mA.'],
-  ['D4', '350 nm sensor', 'A large UV photodiode behind the 350 nm filter. It reads the glow.'],
-  ['D7', '380 nm sensor', 'The second colour. Jet fuel barely glows here; microbes still do.'],
-  ['D5', 'LED watcher', 'Looks straight at the UV LED so ageing and heat cancel out of every reading.'],
-  ['U10', 'ESP32-S3', 'The brain, with Bluetooth and Wi-Fi. Its antenna hangs over a copper-free edge.'],
-  ['U8', '24-bit converter', 'Turns the tiny sensor voltages into numbers.'],
-  ['U9', 'Water sensor chip', 'An AD5933 sends a gentle sine wave through the two water pins.'],
-  ['U7', 'Amplifiers', '100 MΩ amplifiers make a few femtoamps of light readable.'],
-  ['L1', '9 V boost', 'The UV LED needs about 6.5 V, more than the battery gives. Off unless a test runs.'],
+  ['D3', 'UV light', 'The UV light. It flashes 1,000 times a second.'],
+  ['D4', '350 nm sensor', 'A light sensor behind the first colour filter. It reads the glow.'],
+  ['D7', '380 nm sensor', 'The second colour. Jet fuel barely glows here. Microbes still do.'],
+  ['D5', 'LED watcher', 'Watches the UV light, so an old or hot light can’t fool the reading.'],
+  ['U10', 'ESP32-S3', 'The brain, with Bluetooth and Wi-Fi.'],
+  ['U8', '24-bit converter', 'Turns tiny sensor signals into numbers.'],
+  ['U9', 'Water sensor chip', 'Sends a tiny current through the two water pins to find water.'],
+  ['U7', 'Amplifiers', 'Make a very faint glow strong enough to measure.'],
+  ['L1', '9 V boost', 'Gives the UV light more voltage than the battery has. Off unless a test runs.'],
   ['J1', 'USB-C', 'Charging and firmware updates.'],
 ];
 const R = 49.77; // circle radius as a percentage of the render's width
@@ -25,7 +25,7 @@ export async function initPcb(root) {
     const p = pl[ref]; if (!p) return;
     const b = document.createElement('button');
     b.className = 'chip'; b.textContent = i + 1; b.setAttribute('aria-label', `${i + 1}: ${title}`);
-    b.style.left = `${50 + (p.x / 35) * R}%`; b.style.top = `${50 + (p.y / 35) * R}%`;
+    b.dataset.fx = (50 + (p.x / 35) * R) / 100; b.dataset.fy = (50 + (p.y / 35) * R) / 100;
     b.addEventListener('click', () => {
       if (active === b) return close();
       active?.classList.remove('is-active'); active = b; b.classList.add('is-active');
@@ -34,4 +34,19 @@ export async function initPcb(root) {
     });
     chips.appendChild(b);
   });
+  // place chips from the real layout, then nudge apart any that would overlap on a small screen
+  const layout = () => {
+    const w = chips.clientWidth || root.clientWidth, hgt = chips.clientHeight || w;
+    const bs = [...chips.children], MIN = w < 420 ? 30 : 37;
+    const P = bs.map(b => ({ x: +b.dataset.fx * w, y: +b.dataset.fy * hgt }));
+    for (let it = 0; it < 30; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const dx = P[j].x - P[i].x, dy = P[j].y - P[i].y, d = Math.hypot(dx, dy) || 0.01;
+      if (d >= MIN) continue;
+      const k = (MIN - d) / 2 / d;
+      P[i].x -= dx * k; P[i].y -= dy * k; P[j].x += dx * k; P[j].y += dy * k;
+    }
+    bs.forEach((b, i) => { b.style.left = P[i].x.toFixed(1) + 'px'; b.style.top = P[i].y.toFixed(1) + 'px'; });
+  };
+  layout();
+  new ResizeObserver(layout).observe(root);
 }

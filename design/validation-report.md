@@ -21,7 +21,7 @@ Every number here comes from `simulation/fang_sim.py`, `simulation/spice/*.cir`,
 |---|---|
 | 350 nm signal from 10⁴ cells/mL | 60 fA (32–105) |
 | Noise (20 s lock-in) | 2.3 fA rms |
-| **LOD, clean water** | **1.1×10³ cells/mL (650–2,100)** |
+| **LOD, clean water** | **2.1×10³ cells/mL (1,200–3,900), 6 s lock-in reads as in firmware** |
 | LOD with Jet A naphthalenes (0.1–2 mg/L), single colour | 1.3×10⁸ (3.0×10⁷–5.2×10⁸) |
 | **LOD with Jet A, two-colour unmixing** | **6.7×10⁶ (1.6×10⁶–2.8×10⁷)**, 19× better |
 
@@ -69,7 +69,7 @@ These macro-models leave out op-amp voltage noise, output-swing limits under loa
 
 ## 6. Power, network, economics
 
-- **Energy:** 23.5 J per test (ESP32 awake for 60 s dominates), so 241 tests per 500 mAh charge and 260 days of standby (~70 µA sleep current).
+- **Energy:** 22.4 J per test (ESP32 awake for 60 s dominates), so 252 tests per 500 mAh charge and 260 days of standby (~70 µA sleep current).
 - **Network:** 6 fuel sources and 25 flights/day at a 40-aircraft base, with readings positive with probability 0.25 after fuel from the bad source and 0.04 otherwise. A Bayesian posterior names the bad source with 99% confidence in a median 5 days (84% within a week).
 - **Economics:** 20 aircraft × 3 tanks × 200 flight days = 12,000 tests/yr. Kits: $1.64M. FANG: $4,099, so $0.34/test (≈400×). One aircraft in year one: $1.13/test. One avoided $100k cleaning pays for 24 years of FANG.
 

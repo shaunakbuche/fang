@@ -110,7 +110,7 @@ export class Kilo {
       let bx = this.x - 30, by = this.y - 48 * this.scale - bh;
       if (this.mode === 'lane') bx = innerWidth - bw - 8;
       if (this.mode === 'hangar') by = this.y + 34;
-      if (this.mode === 'stage') { const fr = R.fr; bx = clamp(bx, fr.left + 10, fr.right - bw - 10); by = Math.max(by, fr.top + 10); }
+      if (this.mode === 'stage') { const fr = R.fr; bx = clamp(bx, fr.left + 10, fr.right - bw - 10); by = Math.max(by, fr.top + 10, R.nav.bottom + 20); }
       this.bubble.style.opacity = Math.min(1, this.say.t * 4).toFixed(2);
       this.bubble.style.transform = `translate3d(${bx.toFixed(0)}px, ${by.toFixed(0)}px, 0)`;
     } else if (this.bubble.style.opacity !== '0') this.bubble.style.opacity = '0';

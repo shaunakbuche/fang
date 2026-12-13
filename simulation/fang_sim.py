@@ -69,7 +69,7 @@ P = dict(
     area_350_mm2=5.7, area_380_mm2=1.2, dist_mm=7.0,
     filt_T=0.50, filt_fwhm=10.0,    # hard-coated bandpass peak transmission, nm
     stray=(1e-4, 1e-3), od=4.0,     # excitation reaching each filter; filter blocking (OD4)
-    Rf=100e6, T_int_s=20.0, T_K=300.0,
+    Rf=100e6, T_int_s=6.0, T_K=300.0,
     naph_mgL=(0.1, 2.0),      # naphthalenes dissolved in tank water bottoms from Jet A (water-soluble fraction)
     eps_naph=5600.0, qy_naph=0.23,
 )
@@ -296,7 +296,7 @@ fig.tight_layout(); save(fig, "growth_early_warning.png")
 # ============================================================================
 V = 3.7
 loads = {  # (current A at rail, rail V, efficiency to battery, seconds per test)
-    "UV LED (100 mA, 9 V boost, 50% duty)": (0.100 * 0.5, 9.0, 0.85, 20),
+    "UV LED (100 mA, 9 V boost, 50% duty)": (0.100 * 0.5, 9.0, 0.85, 18),  # 3 reads x 6 s (firmware)
     "ESP32-S3 active, radio off": (0.040, 3.3, 0.85, 60),
     "BLE result sync": (0.090, 3.3, 0.85, 4),
     "analog front end + ADC + AD5933": (0.020, 3.3, 0.85, 25),

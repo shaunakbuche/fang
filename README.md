@@ -18,7 +18,7 @@ Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche and Vishesh 
 | [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
 | [`firmware/`](firmware) | Portable C measurement core + ESP-IDF application for the ESP32-S3 | Core **21/21 host unit tests pass**; ESP32 build not yet run |
-| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model, Conrad evidence map, Lean Canvas | |
+| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model and three-year plan, Conrad evidence map, Innovation Brief draft, judge feedback applied | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
 | [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and pitch work | Reference |
@@ -30,12 +30,12 @@ Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche and Vishesh 
 | Time to result | 60 s (30 s settle + 20 s read + checks) | firmware |
 | Cost per test (20-aircraft school, 12,000 tests/yr) | $0.34 vs $136.54 kit → ≈400× | `simulation/fang_sim.py` §6 |
 | Blind spot | 365 days → 1 day (99.7% smaller) | IATA: test at least every 12 months |
-| Bacteria detectable, clean water | ~1,100 cells/mL (5–95%: 650–2,100) | simulation, matches a published 1,400 CFU/mL low-cost sensor |
+| Bacteria detectable, clean water | ~2,100 cells/mL (5–95%: 1,200–3,900), 6 s reads as in firmware | simulation, same order as a published 1,400 CFU/mL low-cost sensor |
 | Jet-fuel interference | single colour 1.3×10⁸ → two colours 6.7×10⁶ cells/mL (19× better, conservative) | simulation |
 | Free water vs Jet A | 4.9 decades apart in impedance; trips at 1.1 mL | simulation |
 | 100 MΩ amplifier | 100 MV/A, 1.68 kHz, 13.5 fA/√Hz | ngspice |
 | UV LED current sink | 100.2 mA, 4.4 µs rise, 0.06% overshoot | ngspice |
-| Battery | 23.5 J/test, 241 tests/charge, 260 days standby | calculation |
+| Battery | 22.4 J/test, 252 tests/charge (about 4 busy days at a 20-plane school, 36 days at 6 tests a day), 260 days standby | calculation |
 | FANG Network | contaminated fuel source found in a median 5 days (40-aircraft base) | simulation |
 | Prototype BOM | $525 (two catalogue optical filters are $325 of it) | `hardware/outputs/cost_summary.json` |
 | Volume parts / COGS | $107 / $133 at 1k units → 73% margin at $499; cost-down target $75 parts | cost model |

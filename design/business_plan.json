@@ -1,51 +1,151 @@
 {
   "assumptions": {
-    "blended_price": 559.0,
+    "avg_cup_price": 545.02,
     "aircraft_per_cup": 5,
     "learning_exponent": 0.2298,
-    "sub_cost_share": 0.1
+    "assembly_qa": {
+      "1": 65.0,
+      "2": 32.0,
+      "3": 24.0
+    },
+    "calibration": 8.0,
+    "packaging": 4.0,
+    "shipping_duties": 15.0,
+    "warranty_reserve": 0.05,
+    "sub_cost_share": 0.1,
+    "fleet_pack": {
+      "discount": 0.1,
+      "share": 0.25
+    },
+    "fixed_costs": {
+      "1": {
+        "prototype, bench tests, provisional patent, hosting": 1430,
+        "field trial travel and kits for side-by-side tests": 3000,
+        "product liability insurance": 1500
+      },
+      "2": {
+        "injection-mould tooling (5 aluminium moulds)": 30000,
+        "spark-safety (IECEx/UL 913) and UV-safety assessment": 25000,
+        "insurance and hosting": 4000,
+        "fly-ins, demos and travel": 10000
+      },
+      "3": {
+        "part-time support and fulfilment": 40000,
+        "marketing and conferences": 30000,
+        "insurance and hosting": 8000,
+        "rev B engineering": 10000
+      }
+    }
   },
   "years": [
     {
       "year": 1,
       "cups": 40,
       "aircraft_end": 200,
-      "unit_cost": 251.01,
-      "hardware": 22360,
+      "unit_cost": 317,
+      "volume_multiple": 2.0,
+      "hardware": 21801,
       "subscription": 18000,
-      "revenue": 40360,
-      "gross_profit": 28520,
-      "gross_margin": 0.707
+      "revenue": 39801,
+      "cogs": 15571,
+      "gross_profit": 24230,
+      "gross_margin": 0.609,
+      "fixed_costs": 5930,
+      "operating_result": 18300,
+      "cumulative_result": 18300
     },
     {
       "year": 2,
       "cups": 250,
       "aircraft_end": 1450,
-      "unit_cost": 173.69,
-      "hardware": 139750,
+      "unit_cost": 207,
+      "volume_multiple": 1.3,
+      "hardware": 136256,
       "subscription": 148500,
-      "revenue": 288250,
-      "gross_profit": 229979,
-      "gross_margin": 0.798
+      "revenue": 284756,
+      "cogs": 73334,
+      "gross_profit": 211422,
+      "gross_margin": 0.742,
+      "fixed_costs": 69000,
+      "operating_result": 142422,
+      "cumulative_result": 160722
     },
     {
       "year": 3,
       "cups": 1000,
       "aircraft_end": 6450,
-      "unit_cost": 133.4,
-      "hardware": 559000,
+      "unit_cost": 158,
+      "volume_multiple": 1.0,
+      "hardware": 545025,
       "subscription": 711000,
-      "revenue": 1270000,
-      "gross_profit": 1065500,
-      "gross_margin": 0.839
+      "revenue": 1256025,
+      "cogs": 256751,
+      "gross_profit": 999274,
+      "gross_margin": 0.796,
+      "fixed_costs": 88000,
+      "operating_result": 911274,
+      "cumulative_result": 1071996
     }
   ],
+  "downside": {
+    "case": {
+      "cups_factor": 0.5,
+      "aircraft_per_cup": 3
+    },
+    "years": [
+      {
+        "year": 1,
+        "cups": 20,
+        "aircraft_end": 60,
+        "unit_cost": 356,
+        "volume_multiple": 2.25,
+        "hardware": 10900,
+        "subscription": 5400,
+        "revenue": 16300,
+        "cogs": 8202,
+        "gross_profit": 8098,
+        "gross_margin": 0.497,
+        "fixed_costs": 5930,
+        "operating_result": 2168
+      },
+      {
+        "year": 2,
+        "cups": 125,
+        "aircraft_end": 435,
+        "unit_cost": 232,
+        "volume_multiple": 1.47,
+        "hardware": 68128,
+        "subscription": 44550,
+        "revenue": 112678,
+        "cogs": 36884,
+        "gross_profit": 75794,
+        "gross_margin": 0.673,
+        "fixed_costs": 69000,
+        "operating_result": 6794
+      },
+      {
+        "year": 3,
+        "cups": 500,
+        "aircraft_end": 1935,
+        "unit_cost": 177,
+        "volume_multiple": 1.12,
+        "hardware": 272512,
+        "subscription": 213300,
+        "revenue": 485812,
+        "cogs": 123427,
+        "gross_profit": 362386,
+        "gross_margin": 0.746,
+        "fixed_costs": 88000,
+        "operating_result": 274386
+      }
+    ]
+  },
   "budget_to_summit": {
     "prototype": 525.18,
-    "validation": 600,
+    "bench_test_supplies": 600,
     "provisional_patent": 65,
     "hosting": 240
   },
   "budget_to_summit_total": 1430.18,
-  "first_batch_cash": 10040
+  "first_batch_cash": 12680
 }

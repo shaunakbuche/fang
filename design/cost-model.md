@@ -44,18 +44,29 @@ The prototype cost is dominated by two catalogue bandpass filters ($175 for 350 
 
 ## Three-year plan (projection)
 
-From `design/business_plan.py` (writes `business_plan.json`). Assumptions: Year 1 starts July 2027; 5 aircraft per cup; 15% of cups sold at $899; subscription $15/aircraft/month with new aircraft joining evenly through the year; 10% of subscription revenue for hosting and support; build cost follows a power-law learning curve between the qty-1 ($525.18) and qty-1,000 ($107.40) parts quotes, plus $26 assembly and shipping.
+From `design/business_plan.py` (writes `business_plan.json`). Revised after judges warned that early runs cost 2–4× the volume price, that QA, calibration and international shipping are easy to under-count, and that tooling is often missing.
+
+Per-cup cost = parts on a power-law learning curve between the qty-1 ($525.18) and qty-1,000 ($107.40) quotes, plus assembly and QA ($65 / $32 / $24 by year, estimate), calibration ($8), packaging ($4) and shipping with duties ($15, blended). A 5% warranty reserve comes off hardware revenue. Average cup price $545 (15% of cups at $899; a quarter sold in fleet packs at 10% off). 5 aircraft per cup; subscription $15/aircraft/month, 10% of it for hosting and support.
 
 | | Year 1 | Year 2 | Year 3 |
 |---|---:|---:|---:|
 | Cups sold | 40 | 250 | 1,000 |
 | Aircraft on the network (end of year) | 200 | 1,450 | 6,450 |
-| Build cost per cup | $251 | $174 | $133 |
-| Revenue | $40,360 | $288,250 | $1,270,000 |
-| Gross margin | 71% | 80% | 84% |
+| Build, calibrate and ship one cup | $317 | $207 | $158 |
+| Revenue | $39,801 | $284,756 | $1,256,025 |
+| Gross margin | 61% | 74% | 80% |
+| Fixed costs (estimates) | $5,930 | $69,000 | $88,000 |
+| Result after all costs | $18,300 | $142,422 | $911,274 |
+| Downside: half the cups, 3 aircraft per cup | $2,168 | $6,794 | $274,386 |
+
+Fixed costs: Year 1 prototype, bench tests, provisional patent, hosting ($1,430), field-trial travel and kits ($3,000), insurance ($1,500). Year 2 mould tooling ($30,000), spark-safety and UV-safety assessment ($25,000), insurance and hosting ($4,000), demos and travel ($10,000). Year 3 part-time support ($40,000), marketing ($30,000), insurance and hosting ($8,000), rev B ($10,000).
+
+Stress test: if Year-1 cups cost 4× the volume cost ($632), hardware loses about $3,500 in Year 1.
+
+All-in gross margin at volume: 68% on a $499 cup, 82% on $899, about 75% after the rev C cost-down.
 
 ## Funding
 
 1. **To the Summit, $1,430:** $525 prototype, $600 bench-test supplies, $65 provisional patent (micro entity), $240 hosting.
-2. **First 40 cups, ~$10,000 of build cost:** covered by pilot-customer preorders ($499 each vs $251 build cost).
-3. **Rev B:** grants and seed, using field-trial data.
+2. **First 40 cups, about $12,700 of build cost:** covered by pilot-customer preorders (about $545 each vs $317 build cost).
+3. **Year 2, $69,000:** Year 1 result, grants, humanitarian partners and preorders; angel or impact investment last.
