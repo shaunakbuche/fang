@@ -17,8 +17,14 @@ export class Kilo {
   }
 
   // auto lines are skipped while parked in the header (narrow screens), where a bubble would sit on the page text
+  setHidden(v) {
+    if (v === this.hidden) return;
+    this.hidden = v;
+    this.el.classList.toggle('kilo-off', v); this.shadow.classList.toggle('kilo-off', v);
+    if (v) { this.say.t = 0; this.bubble.style.opacity = '0'; }
+  }
   speak(text, ms = 2400, user = false) {
-    if (this.mode === 'hangar' && !user) return;
+    if (this.hidden || (this.mode === 'hangar' && !user)) return;
     this.bubble.textContent = text; this.say = { t: ms / 1000, text }; this.measureBubble();
   }
   measureBubble() {

@@ -45,15 +45,12 @@ let anchors = [];
 function computeAnchors() {
   const read = narrow() ? 0.72 : 0.5;
   const center = el => el.getBoundingClientRect().top + window.scrollY + el.offsetHeight / 2 - innerHeight * read;
-  anchors = [[0, 0], [center($('#kilo')), 0.7], ...steps.map((s, i) => [center(s), 1.45 + i])];
+  const top = el => el.getBoundingClientRect().top + window.scrollY;
+  anchors = [[top($('#story')) - innerHeight * 0.6, 0], [center($('#meet')), 0.7], ...steps.map((s, i) => [center(s), 1.45 + i])];
   const last = anchors[anchors.length - 1];
   anchors.push([last[0] + innerHeight * 0.45, last[1] + 0.5]);
-  // on phones the pinned cup slides away while the problem and fix are read, so the text gets the whole screen
-  const top = el => el.getBoundingClientRect().top + window.scrollY;
-  away = narrow() ? [top($('#problem')) - innerHeight * 0.5, top($('#kilo')) - innerHeight * 0.85] : null;
+  planeW = gPlane.offsetWidth; planeH = planeW * 120 / 320;
 }
-let away = null, isAway = false;
-const storyStage = $('.story-stage');
 function storyT(y) {
   if (y <= anchors[0][0]) return 0;
   for (let i = 1; i < anchors.length; i++) {
@@ -69,7 +66,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 let story = null, explorer = null;
 const stageFrame = $('#stageFrame');
 const startStory = () => import('./story.js').then(({ Story }) => {
-  story = new Story({ canvas: $('#stage'), frame: stageFrame, sfx: $('#sfx'), onReady: () => { $('#stageLoading')?.remove(); gsap.from('#stage', { opacity: 0, scale: 0.9, duration: 0.8, ease: 'back.out(1.6)' }); } });
+  story = new Story({ canvas: $('#stage'), frame: stageFrame, sfx: $('#sfx'), onReady: () => { $('#stageLoading')?.remove(); gsap.from('#stage', { opacity: 0, scale: 0.94, duration: 0.8, ease: 'power2.out' }); } });
 });
 const startExplorer = () => import('./explorer.js').then(({ Explorer }) => { explorer = new Explorer($('#explorer')); explorer.onScrollTo = el => lenis.scrollTo(el, { offset: -(innerHeight - el.offsetHeight) / 2, duration: 1 }); });
 requestAnimationFrame(() => setTimeout(startStory, 0));
@@ -82,23 +79,68 @@ const kilo = new Kilo({ el: $('#kiloPlane'), shadow: $('#kiloShadow'), bubble: $
 const hangarEl = $('#hangar'), landingEl = $('#landing');
 const readLane = () => { kilo.lane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lane')) || 0; };
 readLane(); ScrollTrigger.addEventListener('refresh', readLane);
-setTimeout(() => kilo.speak("Hi, I'm Kilo! Scroll and I'll show you."), 1400);
 const said = new Set();
 const sayAt = (sel, text, loop = true) => new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && !said.has(sel)) { said.add(sel); kilo.speak(text); if (loop) kilo.doLoop(); }
 }), { threshold: 0.4 }).observe($(sel));
+sayAt('#kilo', "Hi, I'm Kilo! That's me up there.");
 sayAt('[data-step="3"]', 'Ooh, UV! Microbes glow.', false);
 sayAt('[data-step="4"]', 'Green means go!', false);
 sayAt('#explore', 'Tap the numbers!');
 sayAt('#roadmap', 'Next stop: the bench tests.');
 sayAt('.ground', 'Touchdown!', false);
 
-// ------------------------------------------------------------ hero intro (the one orchestrated moment)
-if (!reduced) {
-  gsap.from('.hero h1 .line', { y: 70, rotate: -6, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(2.2)', delay: 0.1 });
-  gsap.from('.hero .lede, .hero .cta, .hero .stickers', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08, delay: 0.45, ease: 'power2.out' });
-  gsap.from('.stickers li', { scale: 0, rotate: -20, duration: 0.5, stagger: 0.08, delay: 0.75, ease: 'back.out(3)' });
+// ------------------------------------------------------------ opening: the Gatwick incident, driven by scroll
+const gSec = $('#top'), gPlane = $('#gPlane'), gBeats = $$('.g-beats li'), gClock = $('#gClock'), gAlt = $('#gAlt'), gScroll = $('.g-scroll');
+const night = $('#night');
+let planeW = gPlane.offsetWidth, planeH = planeW * 120 / 320, gBeat = 0, nightOp = -1, gWasLive = true;
+const lerpK = (keys, p, i) => {           // keys: [p, ...values]; piecewise-linear on column i
+  if (p <= keys[0][0]) return keys[0][i];
+  for (let k = 1; k < keys.length; k++) if (p <= keys[k][0]) { const [a, b] = [keys[k - 1], keys[k]]; return a[i] + (b[i] - a[i]) * (p - a[0]) / (b[0] - a[0]); }
+  return keys[keys.length - 1][i];
+};
+// p, x (share of width), y (share of height, 0.95 = on the runway), rotation, facing (1 right, -1 left)
+// the plane stays in the band below the words: it climbs to about two thirds of the way down the screen
+const PATH = [[0, .12, .95, 0, 1], [.08, .3, .9, -6, 1], [.22, .5, .76, -10, 1], [.38, .64, .68, -8, 1], [.5, .74, .66, -3, 1],
+  [.54, .72, .665, -2, -1], [.62, .56, .72, -5, -1], [.76, .34, .95, 0, -1], [1, .2, .95, 0, -1]];
+const ALT = [[0, 0], [.06, 0], [.38, 500], [.5, 500], [.76, 0]];
+const BEAT_AT = [0, .2, .45, .72, .88];
+function gatwick(r, time) {
+  // night sky over the incident, dawn as you scroll out of it
+  const n = Math.min(1, Math.max(0, (r.bottom - innerHeight * 0.5) / (innerHeight * 0.5)));
+  if (Math.abs(n - nightOp) > 0.004) { nightOp = n; night.style.opacity = n.toFixed(3); }
+  const live = r.bottom > 0;
+  if (!live && !gWasLive) return;
+  gWasLive = live;
+  const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+  const W = innerWidth, H = innerHeight;
+  let x = lerpK(PATH, p, 1) * W, y = lerpK(PATH, p, 2) * H, rot = lerpK(PATH, p, 3);
+  const face = lerpK(PATH, p, 4);
+  if (y > H * 0.94) y = H * 0.955 - planeH * 0.5;              // wheels on the runway
+  const surge = p > .26 && p < .62, mayday = p > .4 && p < .7;
+  if (surge && !reduced) { x += Math.sin(time * 41) * 3; y += Math.cos(time * 33) * 2.5; rot += Math.sin(time * 27) * 1.6; }
+  gPlane.style.transform = `translate3d(${(x - planeW / 2).toFixed(1)}px, ${(y - planeH / 2).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scaleX(${face.toFixed(3)})`;
+  gPlane.classList.toggle('surge', surge); gPlane.classList.toggle('mayday', mayday);
+  gPlane.style.setProperty('--face', face < 0 ? -1 : 1);
+  gAlt.textContent = Math.round(lerpK(ALT, p, 1) / 10) * 10 + ' ft';
+  gClock.textContent = '00:' + String(Math.round(9 + 11 * Math.min(1, p / .76))).padStart(2, '0');
+  let b = 0; for (let i = 0; i < BEAT_AT.length; i++) if (p >= BEAT_AT[i]) b = i;
+  if (b !== gBeat) { gBeats[gBeat].classList.remove('is-on'); gBeats[b].classList.add('is-on'); gBeat = b; }
+  gScroll.style.opacity = p > .03 ? '0' : '1';
+  kilo.setHidden(r.bottom > innerHeight * 0.4);
 }
+
+if (!reduced) gsap.from('.g-copy > *', { y: 18, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power2.out', delay: 0.15 });
+
+// one test a year vs every flight day: 365 squares each
+$$('.days').forEach(d => {
+  const lit = +d.dataset.lit, f = document.createDocumentFragment();
+  for (let i = 0; i < 365; i++) {
+    const on = lit === 1 ? i === 182 : Math.floor((i + 1) * lit / 365) > Math.floor(i * lit / 365);
+    const e = document.createElement('i'); if (on) e.className = 'on'; f.appendChild(e);
+  }
+  d.appendChild(f);
+});
 
 // ------------------------------------------------------------ one loop for everything
 let activeStep = -1;
@@ -116,12 +158,11 @@ gsap.ticker.add((time, deltaMs) => {
   const dt = Math.min(deltaMs / 1000, 0.05);
   const y = lenis.animatedScroll;
   // read all layout first, then write (no forced reflows inside the frame)
-  const R = { nav: hangarEl.getBoundingClientRect(), fr: stageFrame.getBoundingClientRect(), land: landingEl.getBoundingClientRect() };
+  const R = { nav: hangarEl.getBoundingClientRect(), fr: stageFrame.getBoundingClientRect(), land: landingEl.getBoundingClientRect(), g: gSec.getBoundingClientRect() };
+  gatwick(R.g, time);
   sky(y);
   bar.style.transform = `scaleX(${lenis.limit > 0 ? (y / lenis.limit).toFixed(4) : 0})`;
   const T = anchors.length ? storyT(y) : 0;
-  const nowAway = !!away && y > away[0] && y < away[1];
-  if (nowAway !== isAway) { isAway = nowAway; storyStage.classList.toggle('stage-away', nowAway); }
   if (story) { story.setT(T); story.update(dt); }
   if (explorer) explorer.update(dt);
   kilo.update(dt, y, story ? story.Ts : T, R);
