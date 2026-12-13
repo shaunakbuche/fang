@@ -1,0 +1,34 @@
+* FANG UV-C LED current sink: OPA2333 + AO3400A + 4.99R sense, R14/C11 compensation, 1 kHz chopped setpoint
+.subckt opamp inp inn out
+Rin inp inn 1e13
+G1 0 n1 inp inn 1m
+R1 n1 0 1e9
+C1 n1 0 455p
+B1 out 0 v = min(max(v(n1), 0.02), 3.28)
+.ends
+* AO3400A (level-1 approximation: Vth 1.05 V, Ciss ~630 pF, Crss ~75 pF)
+.model nfet nmos level=1 vto=1.05 kp=0.8 lambda=0.02
+Vled vled 0 dc 9.0
+* LED: ~6.0 V knee + 5 ohm dynamic resistance (SU CULCN1.VC ~6.5 V at 100 mA)
+Dled vled a dmod
+.model dmod d is=1e-15 n=6.6 rs=5
+M1 a gate isense isense nfet w=1 l=1
+Cgs gate isense 630p
+Cgd gate a 75p
+R12 isense 0 4.99
+R13 drv gate 100
+R14 isense fb 1k
+C11 drv fb 1n
+Vset iset0 0 pulse(0 0.5 0.2m 1u 1u 0.5m 1m)
+Rsw iset0 iset 5
+C13 iset 0 1n
+XU iset fb drv opamp
+.control
+set wr_singlescale
+set wr_vecnames
+tran 0.2u 2.4m
+let iled = v(isense)/4.99*1000
+wrdata led_tran.txt iled v(iset) v(drv)
+quit
+.endc
+.end

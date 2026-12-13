@@ -1,0 +1,15 @@
+{
+ "board_parts_qty1_usd": 132.18,
+ "board_parts_qty1k_usd": 63.69,
+ "offboard_qty1_usd": 393.0,
+ "offboard_qty1k_usd": 43.71,
+ "prototype_bom_usd": 525.18,
+ "volume_parts_usd": 107.4,
+ "volume_assembly_qa_usd": 20.0,
+ "volume_shipping_usd": 6.0,
+ "volume_cogs_usd": 133.4,
+ "gross_margin_at_499": 0.733,
+ "gross_margin_at_899": 0.852,
+ "unique_board_parts": 50,
+ "placed_board_parts": 101
+}

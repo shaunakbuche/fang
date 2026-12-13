@@ -1,0 +1,2417 @@
+{
+ "board": "FANG main board rev A",
+ "components": {
+  "J1": {
+   "value": "USB-C",
+   "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "symbol": "Connector:USB_C_Receptacle_USB2.0_14P",
+   "mpn": "TYPE-C-31-M-12",
+   "manufacturer": "Korean Hroparts",
+   "block": "power",
+   "price_qty1": 0.5,
+   "price_qty1k": 0.2,
+   "why": "USB-C is what every phone charger has; a pilot can top it up anywhere. Also carries native USB for firmware updates and data download.",
+   "pins": {
+    "A1": "GND",
+    "A12": "GND",
+    "B1": "GND",
+    "B12": "GND",
+    "A4": "VBUS_C",
+    "A9": "VBUS_C",
+    "B4": "VBUS_C",
+    "B9": "VBUS_C",
+    "A5": "CC1",
+    "B5": "CC2",
+    "A6": "USB_DP",
+    "B6": "USB_DP",
+    "A7": "USB_DN",
+    "B7": "USB_DN",
+    "S1": "GND"
+   }
+  },
+  "R1": {
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "5.1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "USB-C sink identification: 5.1k on CC1/CC2 lets a C-to-C charger supply 5 V.",
+   "pins": {
+    "1": "CC1",
+    "2": "GND"
+   }
+  },
+  "R2": {
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "5.1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Second CC pull-down (cable can be inserted either way).",
+   "pins": {
+    "1": "CC2",
+    "2": "GND"
+   }
+  },
+  "F1": {
+   "value": "0.5A",
+   "footprint": "Fuse:Fuse_1206_3216Metric",
+   "symbol": "Device:Polyfuse",
+   "mpn": "0ZCJ0050AF2E",
+   "manufacturer": "Bel Fuse",
+   "block": "power",
+   "price_qty1": 0.2,
+   "price_qty1k": 0.05,
+   "why": "Resettable fuse: a shorted cable or damaged board can't overheat a device that lives next to fuel.",
+   "pins": {
+    "1": "VBUS_C",
+    "2": "VBUS"
+   }
+  },
+  "U1": {
+   "value": "USBLC6-2SC6",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "symbol": "Power_Protection:USBLC6-2SC6",
+   "mpn": "USBLC6-2SC6",
+   "manufacturer": "STMicroelectronics",
+   "block": "power",
+   "price_qty1": 0.45,
+   "price_qty1k": 0.12,
+   "why": "ESD clamp on USB data and VBUS. Flight lines are dry and static-heavy; this protects the ESP32's USB pins.",
+   "pins": {
+    "1": "USB_DP",
+    "6": "USB_DP",
+    "3": "USB_DN",
+    "4": "USB_DN",
+    "5": "VBUS",
+    "2": "GND"
+   }
+  },
+  "U2": {
+   "value": "MCP73831",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "symbol": "Battery_Management:MCP73831-2-OT",
+   "mpn": "MCP73831T-2ACI/OT",
+   "manufacturer": "Microchip",
+   "block": "power",
+   "price_qty1": 0.75,
+   "price_qty1k": 0.45,
+   "why": "Single-cell Li-ion/LiPo linear charger: tiny, no inductor, 4.2 V termination. Linear is fine at 250 mA.",
+   "pins": {
+    "1": "CHG_STAT",
+    "2": "GND",
+    "3": "VBAT",
+    "4": "VBUS",
+    "5": "CHG_PROG"
+   }
+  },
+  "R3": {
+   "value": "4.02k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "4.02k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Sets charge current: I = 1000 V / 4.02 kOhm = 249 mA (0.5C for the 500 mAh cell, gentle for cycle life).",
+   "pins": {
+    "1": "CHG_PROG",
+    "2": "GND"
+   }
+  },
+  "R4": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Pull-up so the MCU can read charge status (low = charging).",
+   "pins": {
+    "1": "CHG_STAT",
+    "2": "+3V3"
+   }
+  },
+  "C1": {
+   "value": "4.7uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "4.7uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Charger input decoupling (MCP73831 datasheet: 4.7 uF).",
+   "pins": {
+    "1": "VBUS",
+    "2": "GND"
+   }
+  },
+  "C2": {
+   "value": "4.7uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "4.7uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Charger output / battery decoupling (datasheet: 4.7 uF).",
+   "pins": {
+    "1": "VBAT",
+    "2": "GND"
+   }
+  },
+  "J2": {
+   "value": "LiPo 1S 500mAh",
+   "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+   "symbol": "Connector_Generic:Conn_01x02",
+   "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+   "manufacturer": "JST",
+   "block": "power",
+   "price_qty1": 0.4,
+   "price_qty1k": 0.15,
+   "why": "Standard JST-PH battery connector; the cell sits in a sealed pocket of the enclosure, away from the fuel path.",
+   "pins": {
+    "1": "VBAT",
+    "2": "GND"
+   }
+  },
+  "D1": {
+   "value": "SS14",
+   "footprint": "Diode_SMD:D_SMA",
+   "symbol": "Device:D_Schottky",
+   "mpn": "SS14",
+   "manufacturer": "onsemi",
+   "block": "power",
+   "price_qty1": 0.15,
+   "price_qty1k": 0.03,
+   "why": "Load sharing: when USB is plugged in the system runs from USB through this diode, so the charger sees a clean battery.",
+   "pins": {
+    "1": "VSYS",
+    "2": "VBUS"
+   }
+  },
+  "Q1": {
+   "value": "AO3401A",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "symbol": "Device:Q_PMOS_GSD",
+   "mpn": "AO3401A",
+   "manufacturer": "Alpha & Omega",
+   "block": "power",
+   "price_qty1": 0.15,
+   "price_qty1k": 0.03,
+   "why": "Load-sharing switch: ON (battery powers the system) when USB is absent, OFF when USB is present. Classic, proven circuit.",
+   "pins": {
+    "1": "VBUS",
+    "2": "VSYS",
+    "3": "VBAT"
+   }
+  },
+  "R5": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Pulls Q1's gate low when USB is unplugged so the battery takes over instantly.",
+   "pins": {
+    "1": "VBUS",
+    "2": "GND"
+   }
+  },
+  "C3": {
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "10uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Bulk capacitance on the system rail for ESP32 radio bursts.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   }
+  },
+  "U3": {
+   "value": "AP2112K-3.3",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "symbol": "Regulator_Linear:AP2112K-3.3",
+   "mpn": "AP2112K-3.3TRG1",
+   "manufacturer": "Diodes Inc",
+   "block": "power",
+   "price_qty1": 0.45,
+   "price_qty1k": 0.12,
+   "why": "Digital 3.3 V rail, 600 mA: covers the ESP32-S3's 350 mA Wi-Fi peaks with margin, 250 mV dropout so the battery is usable down to ~3.6 V.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND",
+    "3": "VSYS",
+    "4": null,
+    "5": "+3V3"
+   }
+  },
+  "C4": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "LDO input cap (datasheet).",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   }
+  },
+  "C5": {
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "10uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "LDO output cap, sized for ESP32 transmit bursts.",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "U4": {
+   "value": "LP5907-3.3",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "symbol": "Regulator_Linear:LP5907MFX-3.3",
+   "mpn": "LP5907MFX-3.3/NOPB",
+   "manufacturer": "Texas Instruments",
+   "block": "power",
+   "price_qty1": 0.6,
+   "price_qty1k": 0.25,
+   "why": "Separate ultra-low-noise (6.5 uVrms) analog rail for the photodiode amplifiers, ADC and impedance chip; switched off between tests to save battery.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND",
+    "3": "AFE_EN",
+    "4": null,
+    "5": "+3V3A"
+   }
+  },
+  "R6": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Keeps the analog rail (and therefore the UV LED driver) OFF unless firmware actively enables it.",
+   "pins": {
+    "1": "AFE_EN",
+    "2": "GND"
+   }
+  },
+  "C6": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "LP5907 input cap.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   }
+  },
+  "C7": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "LP5907 output cap (datasheet: 1 uF ceramic).",
+   "pins": {
+    "1": "+3V3A",
+    "2": "GND"
+   }
+  },
+  "R7": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1M 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Battery-voltage divider, top. 1 MOhm + 1 MOhm draws only 2 uA.",
+   "pins": {
+    "1": "VBAT",
+    "2": "VBAT_SENSE"
+   }
+  },
+  "R8": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1M 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "power",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Battery-voltage divider, bottom: 4.2 V becomes 2.1 V, inside the ESP32 ADC's range.",
+   "pins": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   }
+  },
+  "C8": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "power",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Gives the high-impedance divider a low source impedance for the ADC sample.",
+   "pins": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   }
+  },
+  "U5": {
+   "value": "MT3608",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "symbol": "Regulator_Switching:MT3608",
+   "mpn": "MT3608",
+   "manufacturer": "Aerosemi",
+   "block": "led",
+   "price_qty1": 0.3,
+   "price_qty1k": 0.08,
+   "why": "Boosts the 3.6-4.2 V battery to 9 V. A 280 nm UV-C LED needs ~6-7 V forward voltage, more than a single cell can give.",
+   "pins": {
+    "1": "SW_BOOST",
+    "2": "GND",
+    "3": "FB_BOOST",
+    "4": "LED_PWR_EN",
+    "5": "VSYS",
+    "6": null
+   }
+  },
+  "L1": {
+   "value": "22uH",
+   "footprint": "Inductor_SMD:L_Taiyo-Yuden_NR-40xx",
+   "symbol": "Device:L",
+   "mpn": "NR4018T220M",
+   "manufacturer": "Taiyo Yuden",
+   "block": "led",
+   "price_qty1": 0.35,
+   "price_qty1k": 0.1,
+   "why": "Boost inductor; 22 uH is the MT3608 reference value for this input/output range.",
+   "pins": {
+    "1": "VSYS",
+    "2": "SW_BOOST"
+   }
+  },
+  "D2": {
+   "value": "SS34",
+   "footprint": "Diode_SMD:D_SMA",
+   "symbol": "Device:D_Schottky",
+   "mpn": "SS34",
+   "manufacturer": "onsemi",
+   "block": "led",
+   "price_qty1": 0.2,
+   "price_qty1k": 0.04,
+   "why": "Boost rectifier; Schottky for low loss at 1.2 MHz switching.",
+   "pins": {
+    "1": "VLED",
+    "2": "SW_BOOST"
+   }
+  },
+  "R9": {
+   "value": "140k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "140k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Boost feedback, top: Vout = 0.6 V x (1 + 140k/10k) = 9.0 V.",
+   "pins": {
+    "1": "VLED",
+    "2": "FB_BOOST"
+   }
+  },
+  "R10": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Boost feedback, bottom.",
+   "pins": {
+    "1": "FB_BOOST",
+    "2": "GND"
+   }
+  },
+  "R11": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Boost defaults OFF: no 9 V exists on the board unless firmware asks for it (UV safety).",
+   "pins": {
+    "1": "LED_PWR_EN",
+    "2": "GND"
+   }
+  },
+  "C9": {
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "10uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Boost input cap.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   }
+  },
+  "C10": {
+   "value": "22uF",
+   "footprint": "Capacitor_SMD:C_1206_3216Metric",
+   "symbol": "Device:C",
+   "mpn": "22uF 25V X5R 1206 MLCC",
+   "manufacturer": "",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Boost output cap; 25 V rating keeps capacitance up at 9 V bias.",
+   "pins": {
+    "1": "VLED",
+    "2": "GND"
+   }
+  },
+  "D3": {
+   "value": "UV-C 280nm",
+   "footprint": "FANG:LED_UVC_3535",
+   "symbol": "Device:LED",
+   "mpn": "SU CULCN1.VC",
+   "manufacturer": "ams OSRAM",
+   "block": "optics",
+   "price_qty1": 11.5,
+   "price_qty1k": 6.5,
+   "why": "280 nm UV-C LED (13.5 mW typ.). 280 nm sits on tryptophan's absorption peak: every bacterium and fungus contains it, Jet A does not emit at 350 nm. This is the core of the sensor.",
+   "pins": {
+    "1": "LED_K",
+    "2": "VLED"
+   }
+  },
+  "U6": {
+   "value": "OPA2333",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "symbol": "Amplifier_Operational:OPA2333xxD",
+   "mpn": "OPA2333AIDR",
+   "manufacturer": "Texas Instruments",
+   "block": "led",
+   "price_qty1": 3.4,
+   "price_qty1k": 1.8,
+   "why": "Zero-drift op-amp (10 uV max offset). Half A makes the LED current exact (offset adds <0.002% error at 0.5 V); half B buffers the impedance excitation.",
+   "pins": {
+    "3": "ISET",
+    "2": "ISNS_FB",
+    "1": "GATE_DRV",
+    "5": "EXC_AC",
+    "6": "EXC_BUF",
+    "7": "EXC_BUF",
+    "4": "GND",
+    "8": "+3V3A"
+   }
+  },
+  "Q2": {
+   "value": "AO3400A",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "symbol": "Device:Q_NMOS_GSD",
+   "mpn": "AO3400A",
+   "manufacturer": "Alpha & Omega",
+   "block": "led",
+   "price_qty1": 0.15,
+   "price_qty1k": 0.03,
+   "why": "Pass transistor for the current sink; logic-level, low gate charge so the 1 kHz pulses have clean edges.",
+   "pins": {
+    "1": "LED_GATE",
+    "2": "ISENSE",
+    "3": "LED_K"
+   }
+  },
+  "R12": {
+   "value": "4.99",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "symbol": "Device:R",
+   "mpn": "ERJ-6ENF4R99V (1%, 0805)",
+   "manufacturer": "",
+   "block": "led",
+   "price_qty1": 0.1,
+   "price_qty1k": 0.02,
+   "why": "Sense resistor: 0.5 V / 4.99 Ohm = 100 mA LED current. 1% part means every FANG drives its LED the same way.",
+   "pins": {
+    "1": "ISENSE",
+    "2": "GND"
+   }
+  },
+  "R13": {
+   "value": "100",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Gate resistor: isolates the op-amp from MOSFET gate capacitance (stability).",
+   "pins": {
+    "1": "GATE_DRV",
+    "2": "LED_GATE"
+   }
+  },
+  "R14": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Feedback resistor of the current loop's compensation network.",
+   "pins": {
+    "1": "ISENSE",
+    "2": "ISNS_FB"
+   }
+  },
+  "C11": {
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1nF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Integrator cap: with R14 it rolls off the loop so the sink does not ring on each pulse edge.",
+   "pins": {
+    "1": "GATE_DRV",
+    "2": "ISNS_FB"
+   }
+  },
+  "R15": {
+   "value": "56k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "56k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Setpoint divider top: 3.3 V x 10k/66k = 0.50 V -> 100 mA.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "VSET_HI"
+   }
+  },
+  "R16": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Setpoint divider bottom.",
+   "pins": {
+    "1": "VSET_HI",
+    "2": "GND"
+   }
+  },
+  "C12": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Filters setpoint noise so LED current noise stays far below shot noise.",
+   "pins": {
+    "1": "VSET_HI",
+    "2": "GND"
+   }
+  },
+  "U12": {
+   "value": "TS5A3159",
+   "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+   "symbol": "Analog_Switch:TS5A3159DCK",
+   "mpn": "TS5A3159DCKR",
+   "manufacturer": "Texas Instruments",
+   "block": "led",
+   "price_qty1": 0.8,
+   "price_qty1k": 0.35,
+   "why": "Chops the setpoint between 0.5 V and 0 V under firmware control, so the LED is square-wave modulated for lock-in detection (rejects sunlight and 50/60 Hz).",
+   "pins": {
+    "1": "VSET_HI",
+    "3": "GND",
+    "4": "ISET",
+    "6": "LED_PULSE",
+    "2": "GND",
+    "5": "+3V3A"
+   }
+  },
+  "C13": {
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1nF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Softens setpoint edges (switch charge injection).",
+   "pins": {
+    "1": "ISET",
+    "2": "GND"
+   }
+  },
+  "D4": {
+   "value": "S1336-5BQ",
+   "footprint": "Package_TO_SOT_THT:TO-39-2_Window",
+   "symbol": "Device:D_Photo",
+   "mpn": "S1336-5BQ",
+   "manufacturer": "Hamamatsu",
+   "block": "optics",
+   "price_qty1": 38.0,
+   "price_qty1k": 24.0,
+   "why": "Signal photodiode behind the 350 nm filter. UV-enhanced silicon with a quartz window (190-1100 nm) and a large 5.7 mm2 area to catch as much tryptophan fluorescence as possible. VERIFY pinout.",
+   "pins": {
+    "1": "TIA_SIG_IN",
+    "2": "VBIAS"
+   }
+  },
+  "D5": {
+   "value": "GUVA-S12SD",
+   "footprint": "FANG:GUVA-S12SD",
+   "symbol": "Device:D_Photo",
+   "mpn": "GUVA-S12SD",
+   "manufacturer": "Genicom",
+   "block": "optics",
+   "price_qty1": 4.5,
+   "price_qty1k": 1.6,
+   "why": "Reference photodiode watching the LED directly. Every reading is the ratio signal/reference, so LED ageing and temperature drift cancel. GaN is visible-blind (240-370 nm), so it only sees UV. VERIFY pinout.",
+   "pins": {
+    "1": "TIA_REF_IN",
+    "2": "VBIAS"
+   }
+  },
+  "U7": {
+   "value": "OPA2376",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "symbol": "Amplifier_Operational:OPA2376xxD",
+   "mpn": "OPA2376AIDR",
+   "manufacturer": "Texas Instruments",
+   "block": "optics",
+   "price_qty1": 3.1,
+   "price_qty1k": 1.6,
+   "why": "Dual transimpedance amplifier: 0.2 pA input bias (negligible next to the picoamp signal), 7.5 nV/rtHz noise, rail-to-rail on 3.3 V.",
+   "pins": {
+    "3": "VBIAS",
+    "2": "TIA_SIG_IN",
+    "1": "PD_SIG",
+    "5": "VBIAS",
+    "6": "TIA_REF_IN",
+    "7": "PD_REF",
+    "4": "GND",
+    "8": "+3V3A"
+   }
+  },
+  "R17": {
+   "value": "100M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "symbol": "Device:R",
+   "mpn": "HVC1206T1007FET (100M 1%)",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 1.1,
+   "price_qty1k": 0.35,
+   "why": "Signal TIA gain: 100 MOhm turns 1 pA of fluorescence photocurrent into 100 uV. Its thermal noise sets the floor, see simulation/optics.",
+   "pins": {
+    "1": "TIA_SIG_IN",
+    "2": "PD_SIG"
+   }
+  },
+  "C14": {
+   "value": "1pF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1pF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "TIA feedback cap: keeps the 100 MOhm stage stable with the photodiode's 65 pF and sets a 1.6 kHz bandwidth, just above the 1 kHz lock-in tone.",
+   "pins": {
+    "1": "TIA_SIG_IN",
+    "2": "PD_SIG"
+   }
+  },
+  "R18": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1M 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Reference TIA gain: the reference diode sees the LED directly (much brighter), so 1 MOhm is enough.",
+   "pins": {
+    "1": "TIA_REF_IN",
+    "2": "PD_REF"
+   }
+  },
+  "C15": {
+   "value": "10pF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "10pF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Reference TIA feedback cap (16 kHz bandwidth).",
+   "pins": {
+    "1": "TIA_REF_IN",
+    "2": "PD_REF"
+   }
+  },
+  "R19": {
+   "value": "150k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "150k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Bias divider top: 3.3 V x 10k/160k = 0.21 V keeps all three TIA outputs off the ground rail.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "VBIAS_DIV"
+   }
+  },
+  "R20": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Bias divider bottom. Photodiodes see 0 V bias (photovoltaic mode): lowest dark current and noise.",
+   "pins": {
+    "1": "VBIAS_DIV",
+    "2": "GND"
+   }
+  },
+  "C16": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Filters the bias divider before the buffer.",
+   "pins": {
+    "1": "VBIAS_DIV",
+    "2": "GND"
+   }
+  },
+  "R21": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Anti-alias filter, signal channel (with C17: 16 kHz corner).",
+   "pins": {
+    "1": "PD_SIG",
+    "2": "ADC_SIG"
+   }
+  },
+  "C17": {
+   "value": "10nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "10nF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Anti-alias / ADC kickback cap, signal channel.",
+   "pins": {
+    "1": "ADC_SIG",
+    "2": "GND"
+   }
+  },
+  "R22": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Anti-alias filter, reference channel.",
+   "pins": {
+    "1": "PD_REF",
+    "2": "ADC_REF"
+   }
+  },
+  "C18": {
+   "value": "10nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "10nF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Anti-alias / ADC kickback cap, reference channel.",
+   "pins": {
+    "1": "ADC_REF",
+    "2": "GND"
+   }
+  },
+  "U8": {
+   "value": "ADS1220",
+   "footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+   "symbol": "Analog_ADC:ADS1220xPW",
+   "mpn": "ADS1220IPWR",
+   "manufacturer": "Texas Instruments",
+   "block": "optics",
+   "price_qty1": 4.8,
+   "price_qty1k": 2.9,
+   "why": "24-bit delta-sigma ADC with a programmable gain amplifier (up to 128x) and internal reference. Reads both fluorescence colours (350 nm, 380 nm) and the LED reference, all against the same bias.",
+   "pins": {
+    "1": "SPI_SCK",
+    "2": "ADC_CS",
+    "3": "GND",
+    "4": "GND",
+    "5": "GND",
+    "6": "ADC_380",
+    "7": "ADC_REF",
+    "8": "GND",
+    "9": "GND",
+    "10": "VBIAS",
+    "11": "ADC_SIG",
+    "12": "+3V3A",
+    "13": "+3V3",
+    "14": "ADC_DRDY",
+    "15": "SPI_MISO",
+    "16": "SPI_MOSI"
+   }
+  },
+  "C19": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "ADS1220 AVDD decoupling.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "GND"
+   }
+  },
+  "C20": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "ADS1220 AVDD bulk decoupling.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "GND"
+   }
+  },
+  "C21": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "ADS1220 DVDD decoupling.",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "D7": {
+   "value": "S1336-18BQ",
+   "footprint": "Package_TO_SOT_THT:TO-18-2_Window",
+   "symbol": "Device:D_Photo",
+   "mpn": "S1336-18BQ",
+   "manufacturer": "Hamamatsu",
+   "block": "optics",
+   "price_qty1": 26.0,
+   "price_qty1k": 4.0,
+   "why": "Second-colour photodiode behind a 380 nm filter. Jet A's naphthalenes fluoresce at 320-340 nm, on top of tryptophan; at 380 nm bacteria still glow but naphthalene almost doesn't. Two colours let the firmware subtract the fuel (spectral unmixing). Volume price assumes an SMD UV-Si die. VERIFY pinout.",
+   "pins": {
+    "1": "TIA_380_IN",
+    "2": "VBIAS"
+   }
+  },
+  "U14": {
+   "value": "OPA2376",
+   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+   "symbol": "Amplifier_Operational:OPA2376xxD",
+   "mpn": "OPA2376AIDR",
+   "manufacturer": "Texas Instruments",
+   "block": "optics",
+   "price_qty1": 3.1,
+   "price_qty1k": 1.6,
+   "why": "Half A: transimpedance amp for the 380 nm channel (identical to the 350 nm one, so the two colours match). Half B: buffers the 0.21 V bias so all three photodiode channels and the ADC share one stiff reference.",
+   "pins": {
+    "3": "VBIAS",
+    "2": "TIA_380_IN",
+    "1": "PD_380",
+    "5": "VBIAS_DIV",
+    "6": "VBIAS",
+    "7": "VBIAS",
+    "4": "GND",
+    "8": "+3V3A"
+   }
+  },
+  "R35": {
+   "value": "100M",
+   "footprint": "Resistor_SMD:R_1206_3216Metric",
+   "symbol": "Device:R",
+   "mpn": "HVC1206T1007FET (100M 1%)",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 1.1,
+   "price_qty1k": 0.35,
+   "why": "380 nm TIA gain, same as the 350 nm channel so the colour ratio needs no gain correction.",
+   "pins": {
+    "1": "TIA_380_IN",
+    "2": "PD_380"
+   }
+  },
+  "C32": {
+   "value": "1pF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1pF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "380 nm TIA feedback cap (stability, 1.6 kHz bandwidth).",
+   "pins": {
+    "1": "TIA_380_IN",
+    "2": "PD_380"
+   }
+  },
+  "R36": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "1k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "optics",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Anti-alias filter, 380 nm channel.",
+   "pins": {
+    "1": "PD_380",
+    "2": "ADC_380"
+   }
+  },
+  "C33": {
+   "value": "10nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "10nF C0G 0603 MLCC",
+   "manufacturer": "",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Anti-alias / ADC kickback cap, 380 nm channel.",
+   "pins": {
+    "1": "ADC_380",
+    "2": "GND"
+   }
+  },
+  "C34": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "optics",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Local decoupling of the buffered bias at the TIA inputs.",
+   "pins": {
+    "1": "VBIAS",
+    "2": "GND"
+   }
+  },
+  "R37": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "led",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Lets the ESP32's own ADC watch the LED current every pulse: a dim or dead LED is caught before it can report a false 'clean'.",
+   "pins": {
+    "1": "ISENSE",
+    "2": "ISENSE_MON"
+   }
+  },
+  "C35": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "led",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Averages the pulsed sense voltage for the ESP32 ADC.",
+   "pins": {
+    "1": "ISENSE_MON",
+    "2": "GND"
+   }
+  },
+  "U9": {
+   "value": "AD5933",
+   "footprint": "Package_SO:SSOP-16_5.3x6.2mm_P0.65mm",
+   "symbol": "FANG:AD5933",
+   "mpn": "AD5933YRSZ",
+   "manufacturer": "Analog Devices",
+   "block": "impedance",
+   "price_qty1": 18.5,
+   "price_qty1k": 10.9,
+   "why": "Impedance network analyser on a chip (sine generator + 12-bit DFT). Measures the free-water layer between two electrodes: water is ~40x more conductive and 40x higher permittivity than Jet A. That is FANG's second, independent signal.",
+   "pins": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": "AD_RFB",
+    "5": "AD_VIN",
+    "6": "AD_VOUT",
+    "7": null,
+    "8": "AD_MCLK",
+    "9": "+3V3A",
+    "10": "+3V3A",
+    "11": "+3V3A",
+    "12": "GND",
+    "13": "GND",
+    "14": "GND",
+    "15": "AD_SDA",
+    "16": "AD_SCL"
+   }
+  },
+  "C22": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "impedance",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "AD5933 AVDD decoupling.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "GND"
+   }
+  },
+  "C23": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "impedance",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "AD5933 DVDD decoupling.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "GND"
+   }
+  },
+  "C24": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "impedance",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "AC-couples the excitation so the electrodes see zero DC: no electrolysis, no electrode corrosion.",
+   "pins": {
+    "1": "AD_VOUT",
+    "2": "EXC_AC"
+   }
+  },
+  "R23": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Re-biases the AC-coupled excitation to mid-supply, matching the AD5933 receive stage (ADI CN-0217 method).",
+   "pins": {
+    "1": "EXC_AC",
+    "2": "VMID"
+   }
+  },
+  "R24": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Mid-supply divider top.",
+   "pins": {
+    "1": "+3V3A",
+    "2": "VMID"
+   }
+  },
+  "R25": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Mid-supply divider bottom.",
+   "pins": {
+    "1": "VMID",
+    "2": "GND"
+   }
+  },
+  "C25": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "impedance",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Mid-supply reference filter.",
+   "pins": {
+    "1": "VMID",
+    "2": "GND"
+   }
+  },
+  "R26": {
+   "value": "100",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "Series protection between the buffer and the electrode (limits current if the electrode is shorted).",
+   "pins": {
+    "1": "EXC_BUF",
+    "2": "ELEC_A"
+   }
+  },
+  "R27": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "100k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "AD5933 gain resistor, sized for the kOhm-range impedance of a free-water film across the electrodes.",
+   "pins": {
+    "1": "AD_VIN",
+    "2": "AD_RFB"
+   }
+  },
+  "R28": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "4.7k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "I2C pull-up for the AD5933 bus (on the switchable rail, so nothing back-powers the chip when it is off).",
+   "pins": {
+    "1": "AD_SDA",
+    "2": "+3V3A"
+   }
+  },
+  "R29": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "4.7k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "impedance",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "I2C pull-up.",
+   "pins": {
+    "1": "AD_SCL",
+    "2": "+3V3A"
+   }
+  },
+  "J3": {
+   "value": "Electrodes",
+   "footprint": "FANG:Pogo_Pads_2P_P6mm",
+   "symbol": "Connector_Generic:Conn_01x02",
+   "mpn": "Gold pads; mates with 316L electrode pins",
+   "manufacturer": "-",
+   "block": "impedance",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Spring contacts to two 316L stainless electrode pins moulded through the cup floor. The board never touches fuel.",
+   "pins": {
+    "1": "ELEC_A",
+    "2": "AD_VIN"
+   }
+  },
+  "U10": {
+   "value": "ESP32-S3-WROOM-1-N8R2",
+   "footprint": "FANG:ESP32-S3-WROOM-1_EdgeAntenna",
+   "symbol": "RF_Module:ESP32-S3-WROOM-1",
+   "mpn": "ESP32-S3-WROOM-1-N8R2",
+   "manufacturer": "Espressif",
+   "block": "mcu",
+   "price_qty1": 4.5,
+   "price_qty1k": 3.2,
+   "why": "Pre-certified (FCC/CE) Wi-Fi + Bluetooth LE module with native USB. Pre-certification avoids a $10k+ radio approval. BLE sends results to the pilot's phone; Wi-Fi syncs the FANG Network when back at base.",
+   "pins": {
+    "1": "GND",
+    "2": "+3V3",
+    "3": "EN",
+    "4": "LED_PULSE",
+    "5": "LED_PWR_EN",
+    "6": "RGB_DIN",
+    "7": "BTN",
+    "8": "ACC_INT",
+    "9": "TMP_ALERT",
+    "10": "AFE_EN",
+    "11": "AD_MCLK",
+    "12": "I2C_SDA",
+    "13": "USB_DN",
+    "14": "USB_DP",
+    "15": "ISENSE_MON",
+    "16": null,
+    "17": "I2C_SCL",
+    "18": "ADC_CS",
+    "19": "SPI_MOSI",
+    "20": "SPI_SCK",
+    "21": "SPI_MISO",
+    "22": "ADC_DRDY",
+    "23": "AD_SDA",
+    "24": "AD_SCL",
+    "25": null,
+    "26": null,
+    "27": "BOOT",
+    "28": null,
+    "29": null,
+    "30": null,
+    "31": null,
+    "32": null,
+    "33": null,
+    "34": null,
+    "35": null,
+    "36": "U0RXD",
+    "37": "U0TXD",
+    "38": "CHG_STAT",
+    "39": "VBAT_SENSE",
+    "40": "GND",
+    "41": "GND"
+   }
+  },
+  "R30": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "mcu",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "ESP32 enable pull-up.",
+   "pins": {
+    "1": "EN",
+    "2": "+3V3"
+   }
+  },
+  "C26": {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "1uF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "mcu",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "Power-on reset delay for the ESP32 (Espressif reference design).",
+   "pins": {
+    "1": "EN",
+    "2": "GND"
+   }
+  },
+  "C27": {
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "symbol": "Device:C",
+   "mpn": "10uF X7R/X5R 0805 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "mcu",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "ESP32 bulk decoupling (Espressif: 10 uF + 0.1 uF at the 3V3 pin).",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C28": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "mcu",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "ESP32 high-frequency decoupling.",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "SW1": {
+   "value": "BOOT",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS810",
+   "symbol": "Switch:SW_Push",
+   "mpn": "PTS810SJM250SMTRLFS",
+   "manufacturer": "C&K",
+   "block": "mcu",
+   "price_qty1": 0.3,
+   "price_qty1k": 0.1,
+   "why": "Holds IO0 low at reset to enter the USB bootloader (field-recoverable firmware).",
+   "pins": {
+    "1": "BOOT",
+    "2": "GND"
+   }
+  },
+  "R31": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "mcu",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "IO0 strap pull-up: normal boot by default.",
+   "pins": {
+    "1": "BOOT",
+    "2": "+3V3"
+   }
+  },
+  "SW2": {
+   "value": "TEST",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS810",
+   "symbol": "Switch:SW_Push",
+   "mpn": "PTS810SJM250SMTRLFS",
+   "manufacturer": "C&K",
+   "block": "ui",
+   "price_qty1": 0.3,
+   "price_qty1k": 0.1,
+   "why": "The one button a pilot presses: start test. One button, one light, no menus: usable with gloves in the rain.",
+   "pins": {
+    "1": "BTN",
+    "2": "GND"
+   }
+  },
+  "D6": {
+   "value": "SK6812MINI-E",
+   "footprint": "LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm",
+   "symbol": "LED:SK6812MINI",
+   "mpn": "SK6812MINI-E",
+   "manufacturer": "Opsco",
+   "block": "ui",
+   "price_qty1": 0.2,
+   "price_qty1k": 0.06,
+   "why": "The answer: green = fuel clean, red = contamination, amber = re-test. Visible through a light pipe in the cup rim.",
+   "pins": {
+    "1": null,
+    "2": "GND",
+    "3": "RGB_DIN",
+    "4": "VSYS"
+   }
+  },
+  "C29": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "ui",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "SK6812 decoupling.",
+   "pins": {
+    "1": "VSYS",
+    "2": "GND"
+   }
+  },
+  "U11": {
+   "value": "TMP117",
+   "footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+   "symbol": "Sensor_Temperature:TMP117xxDRV",
+   "mpn": "TMP117AIDRVR",
+   "manufacturer": "Texas Instruments",
+   "block": "sensors",
+   "price_qty1": 2.9,
+   "price_qty1k": 1.6,
+   "why": "+/-0.1 C temperature sensor under the sample floor. Fluorescence quantum yield and conductivity both shift with temperature; FANG corrects for it.",
+   "pins": {
+    "1": "I2C_SCL",
+    "2": "GND",
+    "3": "TMP_ALERT",
+    "4": "GND",
+    "5": "+3V3",
+    "6": "I2C_SDA"
+   }
+  },
+  "C30": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "sensors",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "TMP117 decoupling.",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "R32": {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "10k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "sensors",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "TMP117 ALERT is open-drain: pull-up.",
+   "pins": {
+    "1": "TMP_ALERT",
+    "2": "+3V3"
+   }
+  },
+  "U13": {
+   "value": "LIS3DH",
+   "footprint": "Package_LGA:LGA-16_3x3mm_P0.5mm",
+   "symbol": "Sensor_Motion:LIS3DH",
+   "mpn": "LIS3DHTR",
+   "manufacturer": "STMicroelectronics",
+   "block": "sensors",
+   "price_qty1": 1.6,
+   "price_qty1k": 0.8,
+   "why": "Accelerometer: (1) UV interlock, the LED only fires when the cup is upright and still; (2) times the 60 s settling; (3) logs drops so a damaged unit flags itself.",
+   "pins": {
+    "1": "+3V3",
+    "2": null,
+    "3": null,
+    "4": "I2C_SCL",
+    "5": "GND",
+    "6": "I2C_SDA",
+    "7": "GND",
+    "8": "+3V3",
+    "9": null,
+    "10": "GND",
+    "11": "ACC_INT",
+    "12": "GND",
+    "13": null,
+    "14": "+3V3",
+    "15": null,
+    "16": null
+   }
+  },
+  "C31": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "symbol": "Device:C",
+   "mpn": "100nF X7R/X5R 0603 MLCC",
+   "manufacturer": "Samsung/Murata",
+   "block": "sensors",
+   "price_qty1": 0.03,
+   "price_qty1k": 0.004,
+   "why": "LIS3DH decoupling.",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "R33": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "4.7k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "sensors",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "I2C pull-up, sensor bus.",
+   "pins": {
+    "1": "I2C_SDA",
+    "2": "+3V3"
+   }
+  },
+  "R34": {
+   "value": "4.7k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "symbol": "Device:R",
+   "mpn": "4.7k 1% 0603 thick film",
+   "manufacturer": "Yageo",
+   "block": "sensors",
+   "price_qty1": 0.02,
+   "price_qty1k": 0.002,
+   "why": "I2C pull-up, sensor bus.",
+   "pins": {
+    "1": "I2C_SCL",
+    "2": "+3V3"
+   }
+  },
+  "TP1": {
+   "value": "VBAT",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: battery. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "VBAT"
+   }
+  },
+  "TP2": {
+   "value": "+3V3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: digital rail. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "+3V3"
+   }
+  },
+  "TP3": {
+   "value": "+3V3A",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: analog rail. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "+3V3A"
+   }
+  },
+  "TP4": {
+   "value": "VLED",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: LED boost output. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "VLED"
+   }
+  },
+  "TP5": {
+   "value": "ISENSE",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: LED current (V/4.99 Ohm). Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "ISENSE"
+   }
+  },
+  "TP6": {
+   "value": "PD_SIG",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: 350 nm TIA output. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "PD_SIG"
+   }
+  },
+  "TP7": {
+   "value": "PD_REF",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: reference TIA output. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "PD_REF"
+   }
+  },
+  "TP8": {
+   "value": "PD_380",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: 380 nm TIA output. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "PD_380"
+   }
+  },
+  "TP9": {
+   "value": "GND",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: ground. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "GND"
+   }
+  },
+  "TP10": {
+   "value": "U0TXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: debug UART TX. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "U0TXD"
+   }
+  },
+  "TP11": {
+   "value": "U0RXD",
+   "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+   "symbol": "Connector:TestPoint",
+   "mpn": "test pad",
+   "manufacturer": "-",
+   "block": "test",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Probe point: debug UART RX. Used in the bench test plan (design/bench-test-plan.md).",
+   "pins": {
+    "1": "U0RXD"
+   }
+  },
+  "H1": {
+   "value": "M2.5",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "symbol": "Mechanical:MountingHole",
+   "mpn": "M2.5 mounting hole",
+   "manufacturer": "-",
+   "block": "mech",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Screws the board to the sensor floor so the optics stay aligned with the quartz window.",
+   "pins": {}
+  },
+  "H2": {
+   "value": "M2.5",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "symbol": "Mechanical:MountingHole",
+   "mpn": "M2.5 mounting hole",
+   "manufacturer": "-",
+   "block": "mech",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Screws the board to the sensor floor so the optics stay aligned with the quartz window.",
+   "pins": {}
+  },
+  "H3": {
+   "value": "M2.5",
+   "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+   "symbol": "Mechanical:MountingHole",
+   "mpn": "M2.5 mounting hole",
+   "manufacturer": "-",
+   "block": "mech",
+   "price_qty1": 0.0,
+   "price_qty1k": 0.0,
+   "why": "Screws the board to the sensor floor so the optics stay aligned with the quartz window.",
+   "pins": {}
+  }
+ },
+ "nets": {
+  "GND": [
+   "J1.A1",
+   "J1.A12",
+   "J1.B1",
+   "J1.B12",
+   "J1.S1",
+   "R1.2",
+   "R2.2",
+   "U1.2",
+   "U2.2",
+   "R3.2",
+   "C1.2",
+   "C2.2",
+   "J2.2",
+   "R5.2",
+   "C3.2",
+   "U3.2",
+   "C4.2",
+   "C5.2",
+   "U4.2",
+   "R6.2",
+   "C6.2",
+   "C7.2",
+   "R8.2",
+   "C8.2",
+   "U5.2",
+   "R10.2",
+   "R11.2",
+   "C9.2",
+   "C10.2",
+   "U6.4",
+   "R12.2",
+   "R16.2",
+   "C12.2",
+   "U12.3",
+   "U12.2",
+   "C13.2",
+   "U7.4",
+   "R20.2",
+   "C16.2",
+   "C17.2",
+   "C18.2",
+   "U8.3",
+   "U8.4",
+   "U8.5",
+   "U8.8",
+   "U8.9",
+   "C19.2",
+   "C20.2",
+   "C21.2",
+   "U14.4",
+   "C33.2",
+   "C34.2",
+   "C35.2",
+   "U9.12",
+   "U9.13",
+   "U9.14",
+   "C22.2",
+   "C23.2",
+   "R25.2",
+   "C25.2",
+   "U10.1",
+   "U10.40",
+   "U10.41",
+   "C26.2",
+   "C27.2",
+   "C28.2",
+   "SW1.2",
+   "SW2.2",
+   "D6.2",
+   "C29.2",
+   "U11.2",
+   "U11.4",
+   "C30.2",
+   "U13.5",
+   "U13.7",
+   "U13.10",
+   "U13.12",
+   "C31.2",
+   "TP9.1"
+  ],
+  "VBUS_C": [
+   "J1.A4",
+   "J1.A9",
+   "J1.B4",
+   "J1.B9",
+   "F1.1"
+  ],
+  "CC1": [
+   "J1.A5",
+   "R1.1"
+  ],
+  "CC2": [
+   "J1.B5",
+   "R2.1"
+  ],
+  "USB_DP": [
+   "J1.A6",
+   "J1.B6",
+   "U1.1",
+   "U1.6",
+   "U10.14"
+  ],
+  "USB_DN": [
+   "J1.A7",
+   "J1.B7",
+   "U1.3",
+   "U1.4",
+   "U10.13"
+  ],
+  "VBUS": [
+   "F1.2",
+   "U1.5",
+   "U2.4",
+   "C1.1",
+   "D1.2",
+   "Q1.1",
+   "R5.1"
+  ],
+  "CHG_STAT": [
+   "U2.1",
+   "R4.1",
+   "U10.38"
+  ],
+  "VBAT": [
+   "U2.3",
+   "C2.1",
+   "J2.1",
+   "Q1.3",
+   "R7.1",
+   "TP1.1"
+  ],
+  "CHG_PROG": [
+   "U2.5",
+   "R3.1"
+  ],
+  "+3V3": [
+   "R4.2",
+   "U3.5",
+   "C5.1",
+   "U8.13",
+   "C21.1",
+   "U10.2",
+   "R30.2",
+   "C27.1",
+   "C28.1",
+   "R31.2",
+   "U11.5",
+   "C30.1",
+   "R32.2",
+   "U13.1",
+   "U13.8",
+   "U13.14",
+   "C31.1",
+   "R33.2",
+   "R34.2",
+   "TP2.1"
+  ],
+  "VSYS": [
+   "D1.1",
+   "Q1.2",
+   "C3.1",
+   "U3.1",
+   "U3.3",
+   "C4.1",
+   "U4.1",
+   "C6.1",
+   "U5.5",
+   "L1.1",
+   "C9.1",
+   "D6.4",
+   "C29.1"
+  ],
+  "AFE_EN": [
+   "U4.3",
+   "R6.1",
+   "U10.10"
+  ],
+  "+3V3A": [
+   "U4.5",
+   "C7.1",
+   "U6.8",
+   "R15.1",
+   "U12.5",
+   "U7.8",
+   "R19.1",
+   "U8.12",
+   "C19.1",
+   "C20.1",
+   "U14.8",
+   "U9.9",
+   "U9.10",
+   "U9.11",
+   "C22.1",
+   "C23.1",
+   "R24.1",
+   "R28.2",
+   "R29.2",
+   "TP3.1"
+  ],
+  "VBAT_SENSE": [
+   "R7.2",
+   "R8.1",
+   "C8.1",
+   "U10.39"
+  ],
+  "SW_BOOST": [
+   "U5.1",
+   "L1.2",
+   "D2.2"
+  ],
+  "FB_BOOST": [
+   "U5.3",
+   "R9.2",
+   "R10.1"
+  ],
+  "LED_PWR_EN": [
+   "U5.4",
+   "R11.1",
+   "U10.5"
+  ],
+  "VLED": [
+   "D2.1",
+   "R9.1",
+   "C10.1",
+   "D3.2",
+   "TP4.1"
+  ],
+  "LED_K": [
+   "D3.1",
+   "Q2.3"
+  ],
+  "ISET": [
+   "U6.3",
+   "U12.4",
+   "C13.1"
+  ],
+  "ISNS_FB": [
+   "U6.2",
+   "R14.2",
+   "C11.2"
+  ],
+  "GATE_DRV": [
+   "U6.1",
+   "R13.1",
+   "C11.1"
+  ],
+  "EXC_AC": [
+   "U6.5",
+   "C24.2",
+   "R23.1"
+  ],
+  "EXC_BUF": [
+   "U6.6",
+   "U6.7",
+   "R26.1"
+  ],
+  "LED_GATE": [
+   "Q2.1",
+   "R13.2"
+  ],
+  "ISENSE": [
+   "Q2.2",
+   "R12.1",
+   "R14.1",
+   "R37.1",
+   "TP5.1"
+  ],
+  "VSET_HI": [
+   "R15.2",
+   "R16.1",
+   "C12.1",
+   "U12.1"
+  ],
+  "LED_PULSE": [
+   "U12.6",
+   "U10.4"
+  ],
+  "TIA_SIG_IN": [
+   "D4.1",
+   "U7.2",
+   "R17.1",
+   "C14.1"
+  ],
+  "VBIAS": [
+   "D4.2",
+   "D5.2",
+   "U7.3",
+   "U7.5",
+   "U8.10",
+   "D7.2",
+   "U14.3",
+   "U14.6",
+   "U14.7",
+   "C34.1"
+  ],
+  "TIA_REF_IN": [
+   "D5.1",
+   "U7.6",
+   "R18.1",
+   "C15.1"
+  ],
+  "PD_SIG": [
+   "U7.1",
+   "R17.2",
+   "C14.2",
+   "R21.1",
+   "TP6.1"
+  ],
+  "PD_REF": [
+   "U7.7",
+   "R18.2",
+   "C15.2",
+   "R22.1",
+   "TP7.1"
+  ],
+  "VBIAS_DIV": [
+   "R19.2",
+   "R20.1",
+   "C16.1",
+   "U14.5"
+  ],
+  "ADC_SIG": [
+   "R21.2",
+   "C17.1",
+   "U8.11"
+  ],
+  "ADC_REF": [
+   "R22.2",
+   "C18.1",
+   "U8.7"
+  ],
+  "SPI_SCK": [
+   "U8.1",
+   "U10.20"
+  ],
+  "ADC_CS": [
+   "U8.2",
+   "U10.18"
+  ],
+  "ADC_380": [
+   "U8.6",
+   "R36.2",
+   "C33.1"
+  ],
+  "ADC_DRDY": [
+   "U8.14",
+   "U10.22"
+  ],
+  "SPI_MISO": [
+   "U8.15",
+   "U10.21"
+  ],
+  "SPI_MOSI": [
+   "U8.16",
+   "U10.19"
+  ],
+  "TIA_380_IN": [
+   "D7.1",
+   "U14.2",
+   "R35.1",
+   "C32.1"
+  ],
+  "PD_380": [
+   "U14.1",
+   "R35.2",
+   "C32.2",
+   "R36.1",
+   "TP8.1"
+  ],
+  "ISENSE_MON": [
+   "R37.2",
+   "C35.1",
+   "U10.15"
+  ],
+  "AD_RFB": [
+   "U9.4",
+   "R27.2"
+  ],
+  "AD_VIN": [
+   "U9.5",
+   "R27.1",
+   "J3.2"
+  ],
+  "AD_VOUT": [
+   "U9.6",
+   "C24.1"
+  ],
+  "AD_MCLK": [
+   "U9.8",
+   "U10.11"
+  ],
+  "AD_SDA": [
+   "U9.15",
+   "R28.1",
+   "U10.23"
+  ],
+  "AD_SCL": [
+   "U9.16",
+   "R29.1",
+   "U10.24"
+  ],
+  "VMID": [
+   "R23.2",
+   "R24.2",
+   "R25.1",
+   "C25.1"
+  ],
+  "ELEC_A": [
+   "R26.2",
+   "J3.1"
+  ],
+  "EN": [
+   "U10.3",
+   "R30.1",
+   "C26.1"
+  ],
+  "RGB_DIN": [
+   "U10.6",
+   "D6.3"
+  ],
+  "BTN": [
+   "U10.7",
+   "SW2.1"
+  ],
+  "ACC_INT": [
+   "U10.8",
+   "U13.11"
+  ],
+  "TMP_ALERT": [
+   "U10.9",
+   "U11.3",
+   "R32.1"
+  ],
+  "I2C_SDA": [
+   "U10.12",
+   "U11.6",
+   "U13.6",
+   "R33.1"
+  ],
+  "I2C_SCL": [
+   "U10.17",
+   "U11.1",
+   "U13.4",
+   "R34.1"
+  ],
+  "BOOT": [
+   "U10.27",
+   "SW1.1",
+   "R31.1"
+  ],
+  "U0RXD": [
+   "U10.36",
+   "TP11.1"
+  ],
+  "U0TXD": [
+   "U10.37",
+   "TP10.1"
+  ]
+ },
+ "offboard": [
+  {
+   "item": "350 nm bandpass filter, 12.5 mm, OD4 blocking",
+   "spec": "Edmund Optics 350 nm CWL 10 nm FWHM (hard coated)",
+   "qty": 1,
+   "price_qty1": 175.0,
+   "price_qty1k": 18.0,
+   "why": "Passes tryptophan emission (~350 nm), blocks the 280 nm excitation by 10,000x. At volume, a custom-coated 6 mm filter replaces the catalogue part."
+  },
+  {
+   "item": "380 nm bandpass filter, 8 mm, OD4 blocking",
+   "spec": "380 nm CWL 10 nm FWHM hard-coated, 8 mm (cut from stock / custom)",
+   "qty": 1,
+   "price_qty1": 150.0,
+   "price_qty1k": 15.0,
+   "why": "Second fluorescence colour. Lets FANG separate bacterial tryptophan from the naphthalene glow of Jet A."
+  },
+  {
+   "item": "Fused-silica window, 20 mm x 1.5 mm",
+   "spec": "UV-grade fused silica (JGS1)",
+   "qty": 1,
+   "price_qty1": 28.0,
+   "price_qty1k": 4.0,
+   "why": "UV-transparent floor of the sample sump: ordinary glass and plastics absorb 280 nm."
+  },
+  {
+   "item": "Cup body + sensor floor (prototype MJF PA12; production injection-moulded POM)",
+   "spec": "see mechanical/",
+   "qty": 1,
+   "price_qty1": 18.0,
+   "price_qty1k": 2.5,
+   "why": "Fuel-resistant body. POM (acetal) and PA12 are both used in fuel-system parts."
+  },
+  {
+   "item": "Li-ion pouch cell 500 mAh, 1S, PCM protected",
+   "spec": "503035 LiPo w/ PCM, JST-PH",
+   "qty": 1,
+   "price_qty1": 6.0,
+   "price_qty1k": 1.8,
+   "why": "Weeks of daily tests per charge (see simulation/power)."
+  },
+  {
+   "item": "316L stainless electrode pins, 2 pcs",
+   "spec": "316L pin 1.5 mm x 12 mm",
+   "qty": 2,
+   "price_qty1": 2.0,
+   "price_qty1k": 0.15,
+   "why": "Fuel- and water-proof electrodes for the impedance measurement."
+  },
+  {
+   "item": "Spring (pogo) contacts, 2 pcs",
+   "spec": "Mill-Max 0906 series",
+   "qty": 2,
+   "price_qty1": 1.2,
+   "price_qty1k": 0.25,
+   "why": "Connect the board to the electrodes without soldering to anything wet."
+  },
+  {
+   "item": "FKM (Viton) O-rings",
+   "spec": "AS568 -014 and -020 FKM",
+   "qty": 2,
+   "price_qty1": 1.5,
+   "price_qty1k": 0.08,
+   "why": "Fuel-rated seals: FKM is the standard elastomer for Jet A and avgas."
+  },
+  {
+   "item": "Light pipe 3 mm",
+   "spec": "Bivar PLP3",
+   "qty": 1,
+   "price_qty1": 0.6,
+   "price_qty1k": 0.15,
+   "why": "Carries the status LED to the rim."
+  },
+  {
+   "item": "Main PCB, 2-layer, 70 mm round, ENIG",
+   "spec": "JLCPCB/PCBWay",
+   "qty": 1,
+   "price_qty1": 4.0,
+   "price_qty1k": 0.9,
+   "why": "ENIG finish on the pogo pads resists corrosion."
+  },
+  {
+   "item": "Screws, drain pin, misc.",
+   "spec": "M2.5 SS screws, brass drain probe",
+   "qty": 1,
+   "price_qty1": 2.0,
+   "price_qty1k": 0.4,
+   "why": ""
+  }
+ ]
+}

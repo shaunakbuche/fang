@@ -1,0 +1,9 @@
+{
+ "kicad_nets": 64,
+ "design_nets": 64,
+ "components": 116,
+ "pins_checked": 331,
+ "errors": [],
+ "warnings": [],
+ "pass": true
+}

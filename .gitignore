@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*-backups/
+*.kicad_prl
+fp-info-cache
+hardware/kicad/fang_placed.kicad_pcb
+hardware/outputs/sch_preview-*.png
+hardware/outputs/fang-cpl-raw.csv
+*.log
+!hardware/outputs/freerouting.log
+firmware/esp32/build/
+firmware/esp32/managed_components/
+firmware/esp32/sdkconfig*
+.DS_Store

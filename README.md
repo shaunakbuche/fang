@@ -1,0 +1,59 @@
+# FANG: Fuel Analysis of Nascent Growth
+
+**A smart fuel-tester cup that checks aircraft fuel for microbial contamination in 60 seconds, every flight day, with no consumables.**
+
+Website: **https://shaunakbuche.github.io/fang/**
+
+Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, amber or red.
+
+Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche, Vedant Kalipatnapu, Vishwa Rajan, Vedant Mehta.
+
+---
+
+## What's in this repository
+
+| Folder | Contents | Status |
+|---|---|---|
+| [`hardware/`](hardware) | KiCad 7 schematic + PCB for the rev A main board, generated from one Python design file. Gerbers, drill, BOM, pick-and-place, STEP, renders, DRC report | **Schematic verified (331/331 pins), PCB routed, DRC 0 violations, 0 unconnected** |
+| [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
+| [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
+| [`firmware/`](firmware) | Portable C measurement core + ESP-IDF application for the ESP32-S3 | Core **21/21 host unit tests pass**; ESP32 build not yet run |
+| [`design/`](design) | Design decisions, validation report, bench-test plan, cost model, Conrad evidence map, Lean Canvas | |
+| [`docs/`](docs) | The website (GitHub Pages): scroll-driven 3D story using the real CAD and the real board | Live |
+| [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and pitch work | Reference |
+
+## Headline numbers
+
+| | Value | Source |
+|---|---|---|
+| Time to result | 60 s (30 s settle + 20 s read + checks) | firmware |
+| Cost per test (20-aircraft school, 12,000 tests/yr) | $0.34 vs $136.54 kit → ≈400× | `simulation/fang_sim.py` §6 |
+| Blind spot | 365 days → 1 day (99.7% smaller) | IATA: test at least every 12 months |
+| Bacteria detectable, clean water | ~1,100 cells/mL (5–95%: 650–2,100) | simulation, matches a published 1,400 CFU/mL low-cost sensor |
+| Jet-fuel interference | single colour 1.3×10⁸ → two colours 6.7×10⁶ cells/mL (19× better, conservative) | simulation |
+| Free water vs Jet A | 4.9 decades apart in impedance; trips at 1.1 mL | simulation |
+| 100 MΩ amplifier | 100 MV/A, 1.68 kHz, 13.5 fA/√Hz | ngspice |
+| UV LED current sink | 100.2 mA, 4.4 µs rise, 0.06% overshoot | ngspice |
+| Battery | 23.5 J/test, 241 tests/charge, 260 days standby | calculation |
+| FANG Network | contaminated fuel source found in a median 5 days (40-aircraft base) | simulation |
+| Prototype BOM | $525 (two catalogue optical filters are $325 of it) | `hardware/outputs/cost_summary.json` |
+| Volume parts / COGS | $107 / $133 at 1k units → 73% margin at $499; cost-down target $75 parts | cost model |
+
+The biggest open question is how much tryptophan-like fluorescence a real tank biofilm carries per colony. Conservative (free bacteria only), FANG sees growth late; with fungal and biofilm biomass at 10–100× more protein per colony, it catches 86% of contaminations before "heavy". The first bench tests measure exactly this. See [`design/validation-report.md`](design/validation-report.md).
+
+## Rebuild everything
+
+```bash
+./build.sh            # schematic -> netlist check -> PCB place/route/DRC -> fab files -> CAD -> simulations -> firmware tests
+```
+
+Needs KiCad 7 (`kicad-cli`, `pcbnew` Python), Java 25 + Freerouting 2.6 (Maven Central `app.freerouting:freerouting`), Python with `kiutils`, `cadquery`, `trimesh`, `numpy`, `matplotlib`, and `ngspice`. Each stage can also be run on its own; see the README in each folder.
+
+## Licences
+
+- Hardware (`hardware/`, `mechanical/`): **CERN-OHL-S-2.0**
+- Firmware, scripts, website code: **MIT**
+- Documentation and figures: **CC BY 4.0**
+- `skills/`: each skill keeps its upstream licence (MIT or Apache-2.0)
+
+See [`LICENSE.md`](LICENSE.md).

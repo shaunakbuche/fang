@@ -1,0 +1,33 @@
+* FANG 350 nm channel: S1336-5BQ photodiode into OPA2376 transimpedance amp (100M || 1p)
+* Op-amp: single-pole macro-model, A0 = 120 dB, GBW = 5.5 MHz (OPA2376 datasheet)
+.subckt opamp inp inn out
+Rin inp inn 1e13
+G1 0 n1 inp inn 1m
+R1 n1 0 1e9
+C1 n1 0 28.9p
+E1 out 0 n1 0 1
+.ends
+Ipd vb in dc 0 ac 1 pulse(0 100p 1m 1u 1u 0.5m 1m)
+Cpd in vb 65p
+Rsh in vb 1G
+Vb vb 0 dc 0.21
+XU vb in out opamp
+Rf in out 100Meg
+Cf in out 1p
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 40 1 1e6
+let zt = mag(v(out))
+wrdata tia_ac.txt zt
+noise v(out) Ipd dec 40 1 1e5
+setplot noise1
+wrdata tia_noise.txt onoise_spectrum
+setplot ac1
+tran 2u 3m
+setplot tran1
+let vo = v(out) - 0.21
+wrdata tia_tran.txt vo
+quit
+.endc
+.end
