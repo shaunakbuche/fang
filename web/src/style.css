@@ -1111,3 +1111,17 @@ main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1
   .cost-grid li { border-left: 0; padding: 14px 0 0; border-top: 2px solid rgba(14, 26, 64, .2); }
   .cost-grid li:first-child { border-top: 0; padding-top: 0; }
 }
+
+/* partners: names on one paper sheet, divided by rules; each cell takes the partner's logo file above its name */
+.partner-row { list-style: none; margin: 0; padding: clamp(22px, 2.6vw, 34px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper); border: var(--line); border-radius: var(--sheet-r); box-shadow: var(--sheet-sh); }
+.partner-row li { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 120px; padding: 6px clamp(16px, 2vw, 28px); border-left: 3px solid var(--ink); }
+.partner-row li:first-child { border-left: 0; padding-left: 0; }
+.partner-row img { display: block; height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin-bottom: 8px; }
+.partner-row b { font: 400 clamp(26px, 2.6vw, 38px)/1.02 var(--display); }
+.partner-row span { font-size: 15.5px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .partner-row { grid-template-columns: minmax(0, 1fr); }
+  .partner-row li { min-height: 0; padding: 16px 0; border-left: 0; border-top: 2px solid rgba(14, 26, 64, .2); }
+  .partner-row li:first-child { border-top: 0; padding-top: 0; }
+  .partner-row li:last-child { padding-bottom: 0; }
+}
