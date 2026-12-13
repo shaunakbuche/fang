@@ -13,6 +13,7 @@ export const PATH = [
   [.64, -3150, 166, -800], [.7, -2700, 168, 1950], [.75, -1300, 170, 3400], [.79, -160, 168, 3350],
   [.84, 0, 92, 1720], [.89, 0, 8, 160], [.915, 0, 4.5, -520], [1, 0, 4.5, -1350]];
 export const TOUCHDOWN = .9;
+export const track = () => { const T = []; for (let p = 0; p <= 1.0001; p += .004) T.push([spline(p, 1), spline(p, 3)]); return T; };
 
 function spline(p, i) {
   const K = PATH; let k = 0;
@@ -59,14 +60,26 @@ export class Cockpit {
       do { cx = (r() - .5) * 46000; cz = (r() - .5) * 46000; } while (Math.abs(cx) < 1600 && cz > -4500 && cz < 1500);
       towns.push([cx, cz, 300 + r() * 1300, 40 + Math.floor(r() * 150)]);
     }
+    this.towns = towns;
     for (const [cx, cz, rad, n] of towns) {
       for (let k = 0; k < n; k++) { const a = r() * 6.283, d = Math.sqrt(r()) * rad; add(cx + Math.cos(a) * d, 2 + r() * 6, cz + Math.sin(a) * d, r() < .62 ? SODIUM : r() < .8 ? WARM : COOL, .6 + r() * .8); }
     }
+    this.roads = [];
     for (let k = 0; k < 18; k++) {
       const x0 = (r() - .5) * 30000, z0 = (r() - .5) * 30000, a = r() * 3.14, len = 6000 + r() * 12000;
+      this.roads.push([x0, z0, Math.cos(a), Math.sin(a), len]);
       for (let s = 0; s < len; s += 55) { const x = x0 + Math.cos(a) * s, z = z0 + Math.sin(a) * s; if (Math.abs(x) < 1500 && z > -4300 && z < 1300) continue; add(x, 6, z, SODIUM, .6); }
     }
     this.pts = new Float32Array(P);
+    // runway paint, seen only in the landing lights: threshold bars, centreline dashes, aiming points, touchdown zone
+    const M = [];
+    for (const [z0, dir] of [[0, -1], [-3300, 1]]) {
+      for (let i = 0; i < 8; i++) for (const sg of [-1, 1]) { const xa = sg * (3 + i * 2.4); M.push([Math.min(xa, xa + sg * 1.8), Math.max(xa, xa + sg * 1.8), z0 + dir * 6, z0 + dir * 36]); }
+      for (const sg of [-1, 1]) M.push([Math.min(sg * 8.5, sg * 14.5), Math.max(sg * 8.5, sg * 14.5), z0 + dir * 400, z0 + dir * 455]);
+      for (const zz of [150, 300, 550, 700, 850]) for (const sg of [-1, 1]) for (const k of [0, 1, 2]) { const xa = sg * (6 + k * 2.6); M.push([Math.min(xa, xa + sg * 1.6), Math.max(xa, xa + sg * 1.6), z0 + dir * zz, z0 + dir * (zz + 22)]); }
+    }
+    for (let z = -60; z > -3240; z -= 50) M.push([-.45, .45, z, z - 30]);
+    this.marks = M.map(([x1, x2, za, zb]) => [x1, x2, Math.max(za, zb), Math.min(za, zb)]);
     // stars: directions on the upper sky
     const S = []; for (let k = 0; k < 260; k++) { const az = r() * 6.283, el = Math.asin(.03 + r() * .97); S.push(Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az), .3 + r() * .7); }
     this.stars = new Float32Array(S);
@@ -83,7 +96,8 @@ export class Cockpit {
     this.W = w; this.H = h; this.dpr = dpr;
     this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
     this.F = Math.min((h * .5) / Math.tan(26 * D2R), (w * .5) / Math.tan(40 * D2R));
-    this.cx = w / 2; this.cy = h * .4; this.lastKey = '';
+    // the captain's seat: on wide screens the view looks out of the left windscreen, beside the centre post
+    this.cx = w * .31; this.cy = h * .4; this.lastKey = '';
   }
   // camera state at p: position, heading, pitch, roll (radians)
   state(p, dt) {
@@ -102,7 +116,8 @@ export class Cockpit {
     const prev = this.bank;
     this.bank += (want - this.bank) * Math.min(1, (dt || 1) * 6);
     this.bankDelta = this.bank - prev;
-    return { C, hd, pitch, roll: this.bank, alt: C[1] - 4.5 };
+    const seat = [C[0] - .6 * Math.cos(hd), C[1], C[2] - .6 * Math.sin(hd)];   // captain sits 0.6 m left of the centreline
+    return { C: seat, hd, pitch, roll: this.bank, alt: C[1] - 4.5 };
   }
   render(p, t, s, shake = 0) {
     const { ctx, W, H, F, dpr } = this; if (!W) return;
@@ -151,6 +166,39 @@ export class Cockpit {
       ctx.beginPath(); poly.forEach(([x, y, z], i) => { const X = cx + F * x / z, Y = cy - F * y / z; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
       ctx.closePath(); ctx.fillStyle = '#12172E'; ctx.fill();
     }
+    // landing lights: on the runway heading, low down, they light the surface and its paint ahead
+    const camSpace = (x, y, z) => { const dx = x - cxp, dy = y - cyp, dz = z - czp; return [dx * rx + dy * ry + dz * rz, dx * ux + dy * uy + dz * uz, dx * fx + dy * fy + dz * fz]; };
+    const quad = (pts, style) => {
+      const cam = pts.map(([x, z]) => camSpace(x, 0, z)), out = [];
+      for (let i = 0; i < cam.length; i++) { const A = cam[i], Bq = cam[(i + 1) % cam.length]; if (A[2] >= NEAR) out.push(A); if ((A[2] >= NEAR) !== (Bq[2] >= NEAR)) { const k = (NEAR - A[2]) / (Bq[2] - A[2]); out.push([A[0] + (Bq[0] - A[0]) * k, A[1] + (Bq[1] - A[1]) * k, NEAR]); } }
+      if (out.length < 3) return; ctx.beginPath(); out.forEach(([x, y, z], i) => { const X = cx + F * x / z, Y = cy - F * y / z; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.fillStyle = style; ctx.fill();
+    };
+    const L = Math.cos(s.hd) > .7 ? clamp(1 - (cyp - 4.5) / 70, 0, 1) : 0;
+    if (L > 0) {
+      const zn = Math.min(0, czp - 3), zf = Math.max(-3300, czp - 760);
+      if (zn > zf) {
+        // the beam: dim right under the nose, brightest 40 to 80 m ahead, fading out by 700 m
+        const ys = d => { const q = camSpace(0, 0, czp - d); return cy - F * q[1] / Math.max(NEAR, q[2]); };
+        const y0 = Math.min(H * 2, ys(3)), y1 = ys(760), span = (y1 - y0) || 1, stop = d => clamp((ys(d) - y0) / span, 0, 1);
+        const lg = ctx.createLinearGradient(0, y0, 0, y1);
+        [[3, .04], [20, .24], [55, .42], [120, .32], [260, .14], [480, .05], [760, 0]].forEach(([d, a]) => lg.addColorStop(stop(d), `rgba(168,166,172,${(a * L).toFixed(3)})`));
+        quad([[-22.5, zn], [22.5, zn], [22.5, zf], [-22.5, zf]], lg);
+      }
+      for (const [x1, x2, za, zb] of this.marks) {
+        const d = czp - (za + zb) / 2; if (d < 8 || d > 780) continue;
+        const a = L * clamp((d - 8) / 25, 0, 1) * clamp(1 - (d - 140) / 640, 0, 1) * .85; if (a < .02) continue;
+        quad([[x1, za], [x2, za], [x2, zb], [x1, zb]], `rgba(236,233,224,${a.toFixed(3)})`);
+      }
+    }
+    // light pollution over towns: flattened soft glows, added on top of the dark ground
+    ctx.globalCompositeOperation = 'lighter';
+    for (const [tx, tz, rad] of this.towns) {
+      const [x, y, z] = camSpace(tx, 0, tz); if (z < 400) continue;
+      const X = cx + F * x / z, Y = cy - F * y / z, rr = F * rad * 1.7 / z; if (X < -rr || X > W + rr || rr < 2) continue;
+      const sq = clamp((cyp + 60) / z * 9, .16, .7);
+      ctx.globalAlpha = clamp(rad / 1600, .35, 1) * .9; ctx.drawImage(this.halo[SODIUM], X - rr, Y - rr * sq, rr * 2, rr * 2 * sq);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     // lights, sorted into colour and brightness buckets, one fill per bucket
     const B = this.buckets; for (const col of B) for (const b of col) b.n = 0;
     const P = this.pts, halos = [];
@@ -165,6 +213,16 @@ export class Cockpit {
       if (size > 3.6 && halos.length < 400) halos.push(X, Y, size, col);
     };
     for (let i = 0; i < P.length; i += 5) put(P[i], P[i + 1], P[i + 2], P[i + 3], P[i + 4]);
+    // road traffic: headlights one way, tail lights the other
+    for (let k = 0; k < this.roads.length; k++) {
+      const [x0, z0, ca, sa, len] = this.roads[k];
+      for (let j = 0; j < 10; j++) {
+        const dir = j % 2 ? 1 : -1, s0 = ((j * .137 + k * .31 + dir * t * 24 / len) % 1 + 1) % 1 * len;
+        const x = x0 + ca * s0 + (dir > 0 ? 3 : -3) * sa, z = z0 + sa * s0 - (dir > 0 ? 3 : -3) * ca;
+        if (Math.abs(x) < 1500 && z > -4300 && z < 1300) continue;
+        put(x, 1, z, dir > 0 ? WHITE : RED, .5);
+      }
+    }
     // PAPI: white above its angle, red below (on a 3 degree path: two white, two red)
     const TH = [3.5, 3.17, 2.83, 2.5];
     this.papi.forEach(([x, y, z], i) => {
@@ -188,5 +246,10 @@ export class Cockpit {
     ctx.globalCompositeOperation = 'lighter';
     for (let j = 0; j < halos.length; j += 4) { const rr = halos[j + 2] * 2.6; ctx.drawImage(this.halo[halos[j + 3]], halos[j] - rr, halos[j + 1] - rr, rr * 2, rr * 2); }
     ctx.globalCompositeOperation = 'source-over';
+    // haze along the horizon: distant lights sink into it
+    ctx.save(); ctx.translate(x1, y1); ctx.rotate(ang);
+    const hz = ctx.createLinearGradient(0, -H * .07, 0, H * .05);
+    hz.addColorStop(0, 'rgba(70,64,104,0)'); hz.addColorStop(.55, 'rgba(78,70,110,.32)'); hz.addColorStop(1, 'rgba(40,40,70,0)');
+    ctx.fillStyle = hz; ctx.fillRect(-W * 3, -H * .07, W * 8, H * .12); ctx.restore();
   }
 }

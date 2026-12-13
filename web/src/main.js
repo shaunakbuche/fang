@@ -6,7 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initSky } from './sky.js';
 import { Kilo } from './kilo.js';
 import { initPcb } from './pcb.js';
-import { Cockpit, TOUCHDOWN } from './cockpit.js';
+import { Cockpit, TOUCHDOWN, track } from './cockpit.js';
+import { Displays } from './displays.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, el = document) => el.querySelector(s);
@@ -94,23 +95,19 @@ sayAt('.ground', 'Touchdown!', false);
 // ------------------------------------------------------------ opening: the Gatwick incident from the cockpit, driven by scroll
 // You sit in the A321's cockpit: take off from 26L, trouble at 500 ft, MAYDAY, a left circuit, land.
 const gSec = $('#top'), gStage = $('#gStage'), gBeats = $$('.g-beats li'), gTicks = $$('.g-ticks li');
-const gClock = $('#gClock'), gAlt = $('#gAlt'), fpHdg = $('#fpHdg'), fpHz = $('#fpHz'), fpShake = $('#fpShake'), gScroll = $('.g-scroll');
-const fpEng = $$('.fp-eng p'), fpNdl = $$('.fp-eng .ndl'), fpArc = $$('.fp-eng .arc');
+const gClock = $('#gClock'), fpShake = $('#fpShake'), gScroll = $('.g-scroll'), fpDus = $('#fpDus');
+const displays = new Displays(fpDus, track());
 const skyEl = $('#sky'), night = $('#night');
 const cockpit = new Cockpit($('#fpView'));
 const BEAT_AT = [0, .23, .4, .55, .8], ANSWER_AT = .94;   // takeoff, surge, MAYDAY, the cause, landing
 const hudTxt = ['', '', ''];
 let gBeat = 0, nightOp = -1, gWasLive = true, gAns = false, gFly = false, gWarn = false, lastP = -1, lastT = 0, lastBank = 0;
-function buildHero() { cockpit.resize(gStage.clientWidth || innerWidth, gStage.clientHeight || innerHeight); lastP = -1; }
-const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function n1(p, eng, time) {                 // engine fan speed shown on the gauges, 0..1 (illustrative)
-  const spool = smooth(0, .05, p) * .72 + .2;
-  if (p < .25) return Math.min(spool, p < .15 ? .92 : .86);
-  const shudder = Math.sin(time * (eng ? 23 : 31)) * .14 + Math.sin(time * 7.3) * .06;
-  if (p < .45) return eng === 0 ? .62 + shudder : (p < .31 ? .84 + shudder * .4 : .34 + shudder * .5);
-  if (p < TOUCHDOWN) return eng === 0 ? .55 : .3;
-  return .2;
+function buildHero() {
+  cockpit.resize(gStage.clientWidth || innerWidth, gStage.clientHeight || innerHeight);
+  const w = fpDus.clientWidth, h = fpDus.clientHeight, n = w < 560 ? 2 : w < 900 ? 3 : 5;
+  displays.resize(w, h, n); lastP = -1;
 }
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function gatwick(r, time) {
   // night sky over the incident, dawn as you scroll out of it
   const n = Math.min(1, Math.max(0, (r.bottom - innerHeight * 0.5) / (innerHeight * 0.5)));
@@ -127,24 +124,14 @@ function gatwick(r, time) {
   if (shake) fpShake.style.transform = `translate3d(${(Math.sin(time * 53) * 3 * shake).toFixed(1)}px, ${(Math.cos(time * 41) * 2.5 * shake).toFixed(1)}px, 0)`;
   else if (fpShake.style.transform) fpShake.style.transform = '';
   const strobes = p > .7 && p < .9, banking = Math.abs(cockpit.bankDelta || 0) > .0003;
-  if (p === lastP && !strobes && !banking && !(p > .25 && p < .45)) return;
+  if (p === lastP && !strobes && !banking && !(p > .25 && p < .6)) return;
   lastP = p;
   const s = cockpit.state(p, dt);
   cockpit.render(p, time, s);
-  // instruments
-  fpHz.style.transform = `rotate(${(-s.roll / D2R).toFixed(2)}deg) translateY(${(s.pitch / D2R * 1.6).toFixed(1)}%)`;
-  const ft = Math.max(0, Math.round(s.alt * 3.281 / 10) * 10) + ' ft';
+  // instruments: the clock on the glareshield; PFD, ND and engine display on the panel
+  displays.render(p, time, s);
   const clk = '00:' + String(Math.round(9 + 11 * Math.min(1, p / TOUCHDOWN))).padStart(2, '0');
-  const hdg = String(Math.round(((257 + s.hd / D2R) % 360 + 360) % 360)).padStart(3, '0') + '°';
-  if (ft !== hudTxt[0]) { hudTxt[0] = ft; gAlt.textContent = ft; }
   if (clk !== hudTxt[1]) { hudTxt[1] = clk; gClock.textContent = clk; }
-  if (hdg !== hudTxt[2]) { hudTxt[2] = hdg; fpHdg.textContent = hdg; }
-  [0, 1].forEach(e => {
-    const v = Math.min(1, Math.max(0, n1(p, e, time)));
-    fpNdl[e].style.transform = `rotate(${(-90 + v * 180).toFixed(1)}deg)`;
-    fpArc[e].style.strokeDasharray = `${(v * 100).toFixed(1)} 100`;
-    const bad = p > (e ? .31 : .25); if (fpEng[e].classList.contains('bad') !== bad) fpEng[e].classList.toggle('bad', bad);
-  });
   const warn = !reduced && p > .25 && p < .6;
   if (warn !== gWarn) { gWarn = warn; gStage.classList.toggle('warn', warn); }
   // words: the title, five beats, then the answer

@@ -87,26 +87,31 @@
         <canvas class="fp-view" id="fpView" aria-hidden="true"></canvas>
         <div class="fp-flash" aria-hidden="true"></div>
         <svg class="fp-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="fr-side" d="M0 0h9L5.5 72H0zM100 0H91l3.5 72H100z"/>
-          <path class="fr-post" d="M7.2 0h3.4L7 72H3.5zM92.8 0h-3.4L93 72h3.5z"/>
-          <path class="fr-mid" d="M49.35 0h1.3l-.2 71h-.9z"/>
-          <path class="fr-top" d="M0 0h100v7.5Q50 10.5 0 7.5z"/>
-          <path class="fr-glare" d="M0 73Q50 66.5 100 73V100H0z"/>
-          <path class="fr-lip" d="M0 73Q50 66.5 100 73v1.2Q50 67.9 0 74.2z"/>
+          <defs>
+            <linearGradient id="frG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E37"/><stop offset=".6" stop-color="#1A1D24"/><stop offset="1" stop-color="#121419"/></linearGradient>
+            <linearGradient id="glG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22252C"/><stop offset=".25" stop-color="#14161B"/><stop offset="1" stop-color="#0C0D11"/></linearGradient>
+            <linearGradient id="pnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3E47"/><stop offset="1" stop-color="#2A2D34"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".75" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#9FB4FF" stop-opacity=".05"/></linearGradient>
+          </defs>
+          <path class="fr-body" fill="url(#frG)" fill-rule="evenodd" d="M0 0H100V100H0Z
+            M14.2 9.6Q14.4 7.6 16.6 7.5L47.6 7.1Q49.2 7.1 49.2 8.8L49.3 68.2Q49.3 70 47.5 70.1L18.6 71.4Q16.4 71.5 16.2 69.4Z
+            M85.8 9.6Q85.6 7.6 83.4 7.5L52.4 7.1Q50.8 7.1 50.8 8.8L50.7 68.2Q50.7 70 52.5 70.1L81.4 71.4Q83.6 71.5 83.8 69.4Z
+            M2.6 15Q2.6 12.6 4.6 12.2L10.2 10.6Q11.7 10.3 11.8 11.9L13.4 69Q13.5 70.8 11.8 71.2L4.6 73.2Q2.7 73.7 2.7 71.6Z
+            M97.4 15Q97.4 12.6 95.4 12.2L89.8 10.6Q88.3 10.3 88.2 11.9L86.6 69Q86.5 70.8 88.2 71.2L95.4 73.2Q97.3 73.7 97.3 71.6Z"/>
+          <path class="fr-tint" d="M2.6 15Q2.6 12.6 4.6 12.2L10.2 10.6Q11.7 10.3 11.8 11.9L13.4 69Q13.5 70.8 11.8 71.2L4.6 73.2Q2.7 73.7 2.7 71.6ZM97.4 15Q97.4 12.6 95.4 12.2L89.8 10.6Q88.3 10.3 88.2 11.9L86.6 69Q86.5 70.8 88.2 71.2L95.4 73.2Q97.3 73.7 97.3 71.6Z"/>
+          <path fill="url(#glass)" d="M14.2 9.6Q14.4 7.6 16.6 7.5L47.6 7.1Q49.2 7.1 49.2 8.8L49.3 68.2Q49.3 70 47.5 70.1L18.6 71.4Q16.4 71.5 16.2 69.4ZM85.8 9.6Q85.6 7.6 83.4 7.5L52.4 7.1Q50.8 7.1 50.8 8.8L50.7 68.2Q50.7 70 52.5 70.1L81.4 71.4Q83.6 71.5 83.8 69.4Z"/>
+          <path class="fr-wiper" d="M19 69.6L37 66.8M81 69.6L63 66.8"/>
+          <path fill="url(#glG)" d="M0 71.5Q50 65.6 100 71.5V100H0Z"/>
+          <path class="fr-lip" d="M0 71.5Q50 65.6 100 71.5V72.4Q50 66.6 0 72.4Z"/>
+          <path fill="url(#pnG)" d="M0 79.2Q50 76.8 100 79.2V100H0Z"/>
+          <path class="fr-edge" d="M0 79.2Q50 76.8 100 79.2"/>
         </svg>
-        <div class="fp-panel" aria-hidden="true">
-          <div class="fp-adi"><div class="fp-hz" id="fpHz"><i></i></div><svg viewBox="0 0 100 100"><path d="M14 50h22l6 7 6-7M86 50H64l-6 7-6-7" fill="none" stroke="#FFD23F" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="50" cy="50" r="2.6" fill="#FFD23F"/></svg></div>
-          <div class="fp-reads">
-            <p><span>Time</span><b id="gClock">00:09</b></p>
-            <p><span>Height</span><b id="gAlt">0 ft</b></p>
-            <p class="fp-hdg"><span>Heading</span><b id="fpHdg">257°</b></p>
-          </div>
-          <div class="fp-eng">
-            <p><svg viewBox="0 0 60 40"><path d="M8 34a22 22 0 0 1 44 0" fill="none" stroke="#2A3566" stroke-width="5" stroke-linecap="round"/><path class="arc" d="M8 34a22 22 0 0 1 44 0" fill="none" stroke-width="5" stroke-linecap="round" pathLength="100"/><line class="ndl" x1="30" y1="34" x2="30" y2="14" stroke-width="3" stroke-linecap="round"/></svg><span>Eng 1</span></p>
-            <p><svg viewBox="0 0 60 40"><path d="M8 34a22 22 0 0 1 44 0" fill="none" stroke="#2A3566" stroke-width="5" stroke-linecap="round"/><path class="arc" d="M8 34a22 22 0 0 1 44 0" fill="none" stroke-width="5" stroke-linecap="round" pathLength="100"/><line class="ndl" x1="30" y1="34" x2="30" y2="14" stroke-width="3" stroke-linecap="round"/></svg><span>Eng 2</span></p>
-          </div>
-          <p class="fp-warn" id="fpWarn">Master<br>warning</p>
+        <div class="fp-glare" aria-hidden="true">
+          <div class="fp-mw l"><b class="w">Master<br>warn</b><b class="c">Master<br>caut</b></div>
+          <div class="fp-fcu"><span>SPD<i>---</i></span><span>HDG<i>---</i></span><span>ALT<i>6000</i></span><span>V/S<i>-----</i></span><span class="clk">UTC<i id="gClock">00:09</i></span></div>
+          <div class="fp-mw r"><b class="w">Master<br>warn</b><b class="c">Master<br>caut</b></div>
         </div>
+        <div class="fp-panel" aria-hidden="true"><canvas class="fp-dus" id="fpDus"></canvas></div>
       </div>
       <div class="fp-dim" aria-hidden="true"></div>
       <div class="g-copy">
