@@ -90,14 +90,7 @@ const sayAt = (sel, text, loop = true) => new IntersectionObserver(es => es.forE
 sayAt('[data-step="3"]', 'Ooh, UV! Microbes glow.', false);
 sayAt('[data-step="4"]', 'Green means go!', false);
 sayAt('#explore', 'Tap the numbers!');
-sayAt('#summary', 'Boarding now!');
-sayAt('#numbers', '400× cheaper. Wow.');
-sayAt('#business', 'Show me the money!');
-sayAt('#ramp', 'Built tough!');
-sayAt('#questions', 'Ask me anything!');
-sayAt('#proof', 'Science time.');
-sayAt('#roadmap', 'Cleared for takeoff!');
-sayAt('#team', 'My crew!');
+sayAt('#roadmap', 'Next stop: the bench tests.');
 sayAt('.ground', 'Touchdown!', false);
 
 // ------------------------------------------------------------ hero intro (the one orchestrated moment)

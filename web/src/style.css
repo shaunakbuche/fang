@@ -596,3 +596,76 @@ main > section { border-top: 0; background: none; }
 .tags li { font-size: 13.5px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; background: var(--yellow); }
 .p2 .tags li { background: var(--sky); }
 .team .two { align-items: start; }
+
+/* ===================================================== LESS TEMPLATE, MORE DOCUMENT
+   Fewer boxes and shadows, plain tables, one calm easing curve, a less common body face. */
+:root { --white: #FFFEF9; --body: "Atkinson Hyperlegible Next", system-ui, sans-serif; --ease-pop: cubic-bezier(.22, .8, .3, 1); }
+.sub { color: var(--ink); }
+.blind li, .pairs .now, .chart, .plan, .table-scroll, .roi, .real-n, .person { box-shadow: none; }
+.person.p2, .mvv .m2 { transform: none; }
+.fig { border-radius: 12px; }
+.table-scroll, .plan { border-radius: 12px; }
+.blind li { border-radius: 10px; }
+.person { border-radius: 16px; }
+.chip:hover, .lights button:hover { transform: none; background: var(--white); }
+
+.board-facts { font-size: 17px; margin: 22px 0 24px; max-width: 46ch; }
+
+/* spec sheet */
+.spec-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 4vw, 60px); align-items: start; }
+.spec, .unit { width: 100%; border-collapse: collapse; font-size: 16.5px; }
+.spec { margin-top: 20px; }
+.spec th, .unit th { text-align: left; font-weight: 700; padding: 11px 18px 11px 0; width: 34%; vertical-align: top; border-top: 2px solid rgba(14, 26, 64, .14); }
+.spec td, .unit td { padding: 11px 0; border-top: 2px solid rgba(14, 26, 64, .14); }
+.spec tr:first-child > *, .unit tr:first-child > * { border-top: 3px solid var(--ink); }
+.spec-panel .cert { margin-top: 0; background: none; border: 0; box-shadow: none; padding: 0; }
+.spec-panel .cert h3 { margin: 8px 0 14px; }
+.unit { margin: 0 0 8px; }
+
+/* cost */
+.cost { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: center; margin-bottom: 8px; }
+.cost-pair { position: relative; padding-right: 120px; }
+.cost-pair p { margin: 0; }
+.cost-pair .lbl { display: block; font: 700 15px/1.2 var(--body); color: var(--ink); margin-bottom: 2px; }
+.cost-pair .from s { font: 400 clamp(40px, 4vw, 60px)/1 var(--display); text-decoration-thickness: 6px; text-decoration-color: var(--red); color: var(--ink-2); }
+.cost-pair .to { margin-top: 14px; font: 400 clamp(84px, 10vw, 140px)/.95 var(--display); text-shadow: 5px 5px 0 var(--white); }
+.cost-pair .to .lbl { text-shadow: none; }
+.cost-pair .burst { right: 0; top: 0; }
+.cost-text p { font-size: 18px; }
+
+/* calculator results as rows, not cards */
+.roi-out { gap: 0 22px; }
+.roi-out p, .roi-out p:first-child { border: 0; border-top: 3px solid var(--ink); border-radius: 0; background: none; padding: 12px 0 0; }
+.roi-out p:first-child b { background: var(--green); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 8px; display: inline-block; }
+
+/* who buys, channels, values: unboxed */
+.who { gap: 0 24px; margin-top: 48px; }
+.who > div { background: none; border: 0; border-top: 3px solid var(--ink); border-radius: 0; box-shadow: none; padding: 12px 0 0; }
+.reach { display: block; background: none; border: 0; box-shadow: none; padding: 0; margin-top: 40px; max-width: 760px; }
+.reach-n { text-align: left; max-width: none; margin-top: 16px; font-size: 16.5px; }
+.mvv > div { background: none !important; border: 0; border-top: 3px solid var(--ink); border-radius: 0; box-shadow: none; padding: 14px 0 0; }
+
+/* questions as an open list */
+.qa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 60px); margin: 0; }
+.qa > div { padding: 18px 0 20px; border-top: 3px solid var(--ink); }
+.qa dt { font: 400 23px/1.15 var(--display); margin-bottom: 8px; }
+.qa dd { margin: 0; font-size: 16.5px; }
+
+/* false alarms as a table */
+table.fa { display: table; width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; margin: 4px 0 12px; background: var(--white); border: var(--line); border-radius: 12px; overflow: hidden; }
+table.fa th, table.fa td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 2px solid rgba(14, 26, 64, .12); }
+table.fa thead th { background: var(--sky); border-top: 0; }
+table.fa tbody th { width: 32%; font-weight: 700; }
+.fa-last { font-weight: 700; margin: 12px 0 36px; }
+
+@media (max-width: 900px) {
+  .spec-cols, .cost, .qa { grid-template-columns: 1fr; }
+  .cost-pair { padding-right: 110px; }
+  .spec th, .unit th { width: 40%; }
+}
+@media (max-width: 560px) {
+  .who { grid-template-columns: 1fr; gap: 14px; }
+  table.fa tbody th { width: 40%; }
+}
+.roi-s { display: block; }
+@media (max-width: 900px) { .spec-cols, .cost, .qa { grid-template-columns: minmax(0, 1fr); } .cost-text p { overflow-wrap: anywhere; } }

@@ -12,7 +12,7 @@ export class Kilo {
     this.x = -120; this.y = innerHeight * 0.35; this.vx = 0; this.vy = 0;
     this.h = 0; this.hv = 0; this.bank = 0; this.scale = 1; this.t = 0; this.orbit = 0;
     this.mode = 'stage'; this.loop = 0; this.say = { t: 0 }; this.lastScroll = 0; this.scrollV = 0;
-    this.quips = ["Hi, I'm Kilo!", 'No water, no bugs.', 'Every flight day!', 'Is that my fuel?', 'Ooh, UV!', 'Clear skies ahead.'];
+    this.quips = ["Hi, I'm Kilo!", 'Is my fuel clean?', 'Green means go.', 'Purple means test again.'];
     el.addEventListener('click', () => this.speak(this.quips[Math.floor(Math.random() * this.quips.length)], 2400, true));
   }
 
