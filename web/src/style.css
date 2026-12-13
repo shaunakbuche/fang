@@ -981,3 +981,27 @@ details.src .sources { margin-top: 18px; }
 .person ul.xp.fang-list li { padding-right: 0; margin-right: 0; padding-left: 24px; }
 .person ul.xp.fang-list li::after { display: none; }
 .person ul.xp.fang-list li::before { width: 14px; height: 14px; top: .25em; }
+
+/* ===================================================== TEAM v2: founders side by side, values in a row */
+.team .panel { display: block; }
+.team-head { max-width: 760px; margin-bottom: clamp(26px, 3vw, 40px); }
+.team .crew { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin: 0; }
+.team .person { display: grid; grid-template-columns: clamp(120px, 13vw, 176px) minmax(0, 1fr); gap: clamp(16px, 2vw, 24px); align-items: start; padding: clamp(16px, 2vw, 22px); border-radius: 18px; transform: none; }
+.team .face { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 3px solid var(--ink); background: #8C8580; }
+.team .person h3 { font-size: clamp(26px, 2.4vw, 34px); }
+.team .person .title { margin: 6px 0 10px; }
+.team .person ul.xp.fang-list { margin: 0 0 12px; }
+.team .person p:last-child { margin-bottom: 0; }
+.team .mvv { margin-top: clamp(28px, 3.4vw, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+.team .team-help { margin-top: 26px; }
+@media (max-width: 1000px) { .team .crew, .team .mvv { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .team .person { grid-template-columns: 96px minmax(0, 1fr); } .team .person p:not(.title) { grid-column: 1 / -1; } }
+@media (max-width: 560px) {
+  .team .person { grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; row-gap: 0; }
+  .team .person-body { display: contents; }
+  .team .face { grid-row: 1 / span 2; }
+  .team .person h3 { align-self: end; font-size: 26px; }
+  .team .person .title { align-self: start; margin-bottom: 0; }
+  .team .person ul.xp.fang-list, .team .person-body > p:last-child { grid-column: 1 / -1; }
+  .team .person ul.xp.fang-list { margin: 14px 0 10px; }
+}
