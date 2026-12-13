@@ -752,7 +752,7 @@ ul.cost-text li { font-size: 17.5px; }
 
 /* ===================================================== OPENING: the Gatwick incident, seen from the cockpit, pinned while you scroll */
 .night { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 85% at 50% 0%, #13214F 0%, var(--night) 58%, #040817 100%); will-change: opacity; }
-main > section.gatwick { position: relative; height: 640vh; padding: 0; }
+main > section.gatwick { position: relative; height: 380vh; padding: 0; }
 .g-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--white); background: #03050C; }
 .fp-shake { position: absolute; inset: -8px; will-change: transform; }
 .fp-view { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); display: block; }
@@ -1014,3 +1014,76 @@ details.src .sources { margin-top: 18px; }
 @keyframes propspin { from { transform: scaleY(1); } 50% { transform: scaleY(.88); } to { transform: scaleY(1); } }
 .kilo svg { filter: drop-shadow(0 1px 1px rgba(14, 26, 64, .25)); }
 .sun { width: 220px; height: 220px; } .sun svg { animation: none; }
+
+/* ===================================================== ONE SYSTEM
+   The page is one flight: night over Gatwick, dawn over the summary, then day until the landing.
+   Every section works the same way: its title sits on the sky, its content sits on a sheet.
+   Three sheets only: paper (the default), yellow (FANG's own answer) and night (FANG against today's tests).
+   Small cards inside a section share one radius and one shadow; nothing is tilted. */
+:root { --sheet-r: 26px; --card-r: 16px; --sheet-sh: 8px 8px 0 var(--ink); --card-sh: 4px 4px 0 var(--ink); }
+
+/* section titles */
+.wrap > .head { max-width: 780px; margin: 0 0 clamp(24px, 3vw, 40px); text-align: left; }
+.wrap > .head h2, .story-intro h2 { font-size: clamp(40px, 5.2vw, 72px); color: var(--ink); text-shadow: none; }
+.wrap > .head .sub { color: var(--ink); margin-left: 0; margin-right: 0; }
+.fix-q { font: 400 clamp(22px, 2.4vw, 32px)/1.1 var(--display); margin: 0 0 10px; }
+
+/* sheets */
+.panel, .pass, .explorer { border: var(--line); border-radius: var(--sheet-r); box-shadow: var(--sheet-sh); }
+.panel-night { background: var(--night); color: var(--white); }
+.fix-sheet { overflow: hidden; }
+.fix-sheet .fix-wm { right: -4%; width: min(44vw, 560px); color: rgba(14, 26, 64, .07); }
+.fix-sheet .how3 { position: relative; max-width: none; margin: 0; }
+.fix-sheet .cta { position: relative; margin-top: 34px; }
+
+/* cards */
+.chain li, .step, .mk article, .who > div, .reach, .tile, .trial, .roi, .year { border-radius: var(--card-r); }
+.chain li, .step, .mk article, .who > div, .reach, .tile { box-shadow: var(--card-sh); }
+.chain li, .chain li:nth-child(2), .chain li:nth-child(3) { background: var(--white); }
+.mk-a, .mk-b, .mk-c { background: var(--white); transform: none; }
+.step.is-active { transform: none; }
+
+/* why FANG wins: the head-to-head on a night sheet inside the day */
+main > section.versus { background: none; color: var(--ink); padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(80px, 10vw, 140px); }
+
+/* team: people on one paper sheet, mission/vision/values as a ruled row */
+.team .person { background: none; border: 0; box-shadow: none; padding: 0; }
+.team .mvv { margin-top: clamp(28px, 3.4vw, 44px); }
+.team .mvv > div { background: none; border: 0; border-top: 3px solid var(--ink); border-radius: 0; box-shadow: none; padding: 14px 0 0; transform: none; }
+
+/* summary: dawn after the night landing */
+main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1A2458 15%, #3B3D84 29%, #85699F 43%, #D98F96 56%, #FFC49D 68%, rgba(255, 212, 168, .55) 82%, rgba(255, 212, 168, 0) 100%); }
+.summary .wrap > .head h2 { color: var(--paper); }
+.pass-stub::before, .pass-stub::after { display: none; }
+
+/* find any answer: one link per question of the brief, in its order */
+.jump { margin-top: clamp(30px, 3.6vw, 46px); }
+.jump h3 { font-size: clamp(22px, 2vw, 28px); margin-bottom: 14px; }
+.jump ol { list-style: none; counter-reset: q; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.jump li { counter-increment: q; }
+.jump a { display: flex; align-items: center; gap: 10px; height: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); text-decoration: none; font-weight: 700; font-size: 15.5px; line-height: 1.2; }
+.jump a::before { content: counter(q); display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper); font: 400 15px/1 var(--display); }
+.jump a:hover, .jump a:focus-visible { background: var(--yellow); }
+@media (max-width: 900px) { .jump ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* what we've built */
+.built-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+.tile { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: var(--line); padding: 12px 12px 18px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.tile:hover, .tile:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.tile img, .tile .pic-num { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: var(--white); border: 2px solid rgba(14, 26, 64, .12); margin-bottom: 14px; }
+.tile img[src*="board-top"], .tile img[src*="cup-"] { object-fit: contain; }
+.tile img[src*="cup-"] { background: var(--paper); }
+.tile img.pic-sch { object-position: 22% 30%; }
+.tile img.pic-doc { object-position: 50% 0; background: var(--white); }
+.tile .pic-num { display: grid; place-items: center; font: 900 clamp(48px, 5vw, 76px)/1 var(--display); background: var(--ink); color: var(--green); border-color: var(--ink); }
+.tile b { font: 400 clamp(22px, 2vw, 28px)/1.05 var(--display); padding: 0 4px; }
+.tile > span:not(.pic-num) { font-size: 15.5px; color: var(--ink-2); margin-top: 4px; padding: 0 4px; }
+.built-cta { margin-top: clamp(22px, 2.6vw, 32px); }
+@media (max-width: 900px) { .built-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .built-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the first screen says what FANG is */
+.g-scroll { display: grid; gap: 4px; text-align: center; width: max-content; max-width: min(90vw, 480px); padding: 12px 18px; border-radius: 16px; font: 500 14px/1.35 var(--body); }
+.g-scroll b { font: 400 clamp(18px, 1.6vw, 22px)/1.15 var(--display); color: var(--white); }
+.g-scroll span { color: rgba(255, 254, 249, .82); }
+@media (max-width: 700px) { .g-scroll { top: 47%; } }

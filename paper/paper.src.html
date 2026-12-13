@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FANG: a 60-second microbe and water screen built into the aviation fuel-sampling cup</title>
+<style>
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("atkinson-hyperlegible-next-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "FANG Display"; src: url("fang-display.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "FANG Display"; src: url("fang-display-black.woff2") format("woff2"); font-weight: 900; }
+@page { size: Letter; margin: 0.8in 1.05in 0.85in; }
+:root { --ink: #0E1A40; --ink2: #3B4668; --yel: #FFD23F; --paper: #FFFCF2; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font: 400 10.3pt/1.5 "Atkinson Hyperlegible Next", "DejaVu Sans", sans-serif; }
+.brand { display: flex; align-items: center; gap: 7pt; margin-bottom: 18pt; }
+.brand .mk { width: 22pt; height: 22pt; }
+.brand .wm { height: 12pt; width: auto; }
+.brand span { margin-left: auto; font-size: 8.6pt; color: var(--ink2); }
+h1 { font: 400 25pt/1.04 "FANG Display", sans-serif; margin: 0 0 10pt; letter-spacing: -.005em; }
+.authors { font-size: 11pt; font-weight: 700; margin: 0; }
+.meta { font-size: 9pt; color: var(--ink2); margin: 2pt 0 14pt; }
+.status { border-left: 4pt solid var(--yel); background: #FFF7D6; padding: 8pt 11pt; margin: 0 0 14pt; font-size: 9.6pt; }
+.abstract { margin: 0 0 6pt; }
+.abstract h2 { margin-top: 0; }
+.kw { font-size: 9pt; color: var(--ink2); margin: 6pt 0 0; }
+h2 { font: 400 14.5pt/1.15 "FANG Display", sans-serif; margin: 20pt 0 6pt; break-after: avoid; }
+h3 { font-size: 10.6pt; font-weight: 700; margin: 12pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin-bottom: 3pt; }
+.eq { margin: 8pt 0 9pt; padding-left: 22pt; font-size: 10.6pt; }
+.eq i { font-family: "DejaVu Serif", serif; font-style: italic; }
+.var { font-family: "DejaVu Serif", serif; font-style: italic; }
+figure { margin: 12pt 0; break-inside: avoid; }
+figure img, figure svg { display: block; width: 100%; height: auto; }
+figure.chart { width: 84%; margin-left: auto; margin-right: auto; }
+figure.chart.wide { width: 100%; }
+figure.chart.sm { width: 70%; }
+.tbl.brk, .tbl.brk table { break-inside: auto; }
+figure.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+figure.pair figcaption { grid-column: 1 / -1; }
+figure.pair img { border: 0.8pt solid #D7DBE6; border-radius: 6pt; }
+figcaption { font-size: 8.9pt; line-height: 1.4; color: var(--ink2); margin-top: 6pt; }
+figcaption b { color: var(--ink); }
+.sim { display: inline-block; font-size: 7.6pt; font-weight: 700; letter-spacing: .02em; padding: 0 4pt; border: 0.8pt solid var(--ink); border-radius: 3pt; color: var(--ink); background: var(--yel); margin-right: 4pt; vertical-align: 1pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.35; margin: 4pt 0 4pt; break-inside: avoid; }
+caption { caption-side: top; text-align: left; font-size: 8.9pt; color: var(--ink2); padding-bottom: 5pt; }
+caption b { color: var(--ink); }
+th, td { text-align: left; vertical-align: top; padding: 3.6pt 6pt 3.6pt 0; border-bottom: 0.5pt solid #C9CEDB; }
+thead th { border-bottom: 1.1pt solid var(--ink); font-weight: 700; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.us td { font-weight: 700; }
+.tbl { margin: 12pt 0; break-inside: avoid; }
+.refs { font-size: 8.6pt; line-height: 1.38; padding-left: 20pt; }
+.refs li { margin-bottom: 3pt; word-break: break-word; }
+.refs a, a { color: var(--ink); }
+.small { font-size: 9pt; color: var(--ink2); }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <svg class="mk" viewBox="0 0 48 48" aria-hidden="true">{{MARK}}</svg>
+  <svg class="wm" viewBox="0 -14 3822 714" role="img" aria-label="FANG">{{WORD}}</svg>
+  <span>Research paper, rev A design report</span>
+</header>
+
+<h1>FANG: a 60-second microbe and water screen built into the aviation fuel-sampling cup</h1>
+<p class="authors">Shaunak Buche and Vishesh Sood</p>
+<p class="meta">FANG (Fuel Analysis of Nascent Growth). Contact: shaunak.buche@gmail.com. December 2026.</p>
+
+<p class="status"><b>Status: design stage.</b> No part of FANG has been measured yet. Every performance number in this paper comes from a model or a simulation and is marked <span class="sim">SIMULATED</span>. Section 7 lists the bench test that will measure each one.</p>
+
+<section class="abstract">
+<h2>Abstract</h2>
+<p>Bacteria and fungi grow in the water that collects at the bottom of aircraft fuel tanks. Their biomass blocks filters, corrodes tanks and can cost an engine its power. Today's tests take 10 minutes to 10 days and cost up to about $137 each, so most operators test once a year. We present FANG, a fuel-sampling cup that screens the settled water for microbes and for free water in about 60 seconds, during the drain check pilots already do before flight, with nothing used up. A 280 nm LED excites the natural fluorescence of tryptophan, which every microbe contains. Two photodiodes read the emission at 350 and 380 nm, so the fluorescence of jet fuel's dissolved naphthalenes can be subtracted. Two stainless-steel pins detect free water by impedance. We completed the rev A design: a 70 mm circuit board with 116 parts and zero design-rule violations, a 17-part cup model and firmware that passes 21 of 21 unit tests. In a 200,000-draw Monte Carlo model, the detection limit is about 2.1×10<sup>3</sup> cells/mL in clean water and 6.7×10<sup>6</sup> cells/mL in fuel-contacted water with two-colour correction, 19 times better than one colour. In 20,000 simulated contamination events, daily screening caught 86% before they became heavy when a tank colony gives 10 to 100 times the fluorescence of a free bacterium per colony-forming unit; monthly kits caught 64% and annual kits 6%. With no such enhancement, FANG caught none. This "biomass factor" is the decisive unknown and the first measurement in our test plan.</p>
+<p class="kw"><b>Keywords:</b> microbial contamination, aviation fuel, tryptophan-like fluorescence, impedance, point-of-use sensing, Monte Carlo</p>
+</section>
+
+<h2>1. Introduction</h2>
+<p>Jet fuel holds a little dissolved water. As a tank breathes and cools, that water condenses, and because it is denser than fuel it collects at the tank's low points. Bacteria and fungi live at the boundary between this water and the fuel and feed on the hydrocarbons. Their biomass and acids block filters and pumps, corrode tank structure and foul fuel quantity probes [1]. Growth is fastest in hot, humid climates and in aircraft that sit between flights [10]. In May 2026, JIG, IATA, Airlines for America and the IATA Fuel Quality Pool issued a joint notice to industry about rising microbial contamination of aviation fuel [11].</p>
+<p>Finding contamination late is expensive. Cleaning a badly contaminated aircraft can cost more than $100,000 and keep it on the ground for days [4], and an aircraft on the ground costs an airline $10,000 to $150,000 an hour [7]. Late remedies can also go wrong. On 26 February 2020, an Airbus A321 (G-POWN) suffered engine malfunctions shortly after takeoff from London Gatwick. Days earlier its tanks had been treated with a biocide at about 38 times the intended dose, and the biocide had fouled the fuel control units of both engines; the crew declared a MAYDAY and landed safely [18]. Small aircraft are affected too: microbial growth in a carburettor fuel bowl has caused a power loss [19].</p>
+<p>The tests that exist are slow, costly or both. Laboratory culture takes 4 to 10 days [3]. A gel culture such as MicrobMonitor2 is read after about 4 days [16]. An immunoassay kit such as FUELSTAT answers in 10 to 15 minutes [17] but costs $135.95 per test [6]. As a result, guidance is to test for microbes at least every 12 months [2]. Meanwhile, pilots already drain a fuel sample into a clear cup before every flight. That check finds water and dirt by eye, but microbes are too small to see. The daily check cannot see microbes, and the microbe tests are too slow or costly to run daily.</p>
+<p>FANG closes that gap by putting a microbe and water screen inside the cup used for the daily drain check. This paper makes four contributions:</p>
+<ol>
+<li>A form factor that adds no step for the pilot and no change to the aircraft.</li>
+<li>A two-colour fluorescence method that corrects for jet fuel's own fluorescence, the problem that has kept simple UV sensing out of fuel.</li>
+<li>An impedance water gate that settles most tests on its own: with no free water, microbes cannot grow.</li>
+<li>A complete rev A design and a simulation study, with an explicit list of what must be measured next.</li>
+</ol>
+
+<h2>2. Background</h2>
+<h3>2.1 Tryptophan-like fluorescence</h3>
+<p>Proteins contain the amino acid tryptophan, which absorbs near 280 nm and emits near 350 nm in water. Every bacterium and fungus contains protein, so this tryptophan-like fluorescence (TLF) is a reagent-free marker of biomass. TLF sensors are used to flag microbial contamination of drinking water in real time. A low-cost 280/350 nm sensor reported a detection limit of 1.4×10<sup>3</sup> CFU/mL [12], and sensors built on 275 nm LEDs have since been studied for water monitoring [13].</p>
+<h3>2.2 Why jet fuel is hard</h3>
+<p>Jet A contains naphthalenes that also fluoresce near 320 to 340 nm under 280 nm light [5]. Dissolved in tank-bottom water at milligram-per-litre levels, they outshine the tryptophan inside microbes by orders of magnitude. A single-colour TLF sensor therefore reads the fuel, not the microbes. Section 3.4 shows how a second colour removes this background.</p>
+<h3>2.3 Free water</h3>
+<p>Free water conducts electricity far better than jet fuel. Fresh tank water is near 100 µS/cm and salty or biofilm water near 2,000 µS/cm, while jet fuel with antistatic additive is near 300 pS/m. That gap of about five orders of magnitude makes electrical water detection simple and robust.</p>
+
+<h2>3. System design</h2>
+<h3>3.1 How it is used</h3>
+<p>The pilot drains fuel into FANG exactly as into a clear cup today. Water sinks, and a cone-shaped floor slides it, with any microbes, into a small sump over a fused-silica window. After 30 seconds of settling, two steel pins check for water. If water is present, a 280 nm LED shines up through the window and two photodiodes read the glow in two colours. One light gives the answer (Table 1). The whole test takes about 60 seconds.</p>
+<div class="tbl"><table>
+<caption><b>Table 1.</b> FANG's four results.</caption>
+<thead><tr><th>Light</th><th>Meaning</th><th>What the pilot does</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>No free water, so nothing can grow</td><td>Fly as normal</td></tr>
+<tr><td>Yellow</td><td>Free water, no growth signal</td><td>Drain again until the cup is dry</td></tr>
+<tr><td>Red</td><td>Free water with a biological signal above threshold</td><td>Send a sample to the lab before flying; a red never grounds the aircraft by itself</td></tr>
+<tr><td>Purple</td><td>Uncertain reading (tilt, motion, dirty window, dim LED, electrode fault)</td><td>Test again; the app shows the reason</td></tr>
+</tbody></table></div>
+
+<figure class="pair">
+<img src="img/cup-exploded.png" alt="Exploded view of the FANG cup">
+<img src="img/board.png" alt="Top of the FANG circuit board">
+<figcaption><b>Figure 1.</b> Left: the rev A cup, pulled apart. From the top: the clear chamber with the drain probe, the cone floor and window ring, the electronics housing and the base. Right: the 70 mm two-layer circuit board that sits under the window, with the optics at its centre.</figcaption>
+</figure>
+
+<h3>3.2 Cup</h3>
+<p>The cup measures 100 × 80 × 112 mm, weighs about 219 g and holds 271 mL. The CAD model has 17 parts. Every wetted material is already used in fuel systems: polycarbonate, acetal (POM), fluoroelastomer (FKM) seals, 316L stainless steel and fused silica. Nitrile and many plastics swell in aromatics, and ordinary glass absorbs 280 nm light, so both were ruled out. From the sump geometry, 0.11 mL of free water covers the optical window and 1.1 mL wets the water pins.</p>
+
+<h3>3.3 Optical channel</h3>
+<p>The source is a 280 nm UV-C LED (ams OSRAM SU CULCN1.VC, 13.5 mW). An op-amp current sink (OPA2333 with an AO3400A MOSFET and a 4.99 Ω sense resistor) drives it at 100 mA from a 9 V boost rail and chops it at 1 kHz. Two UV-enhanced silicon photodiodes sit 7 mm from the sample behind 10 nm bandpass filters at 350 and 380 nm (optical density 4 outside the band). Each feeds a 100 MΩ transimpedance amplifier (OPA2376) in photovoltaic mode for the lowest dark current. A reference UV sensor watches the LED, so the ratio of signal to reference cancels LED ageing and temperature drift. The firmware demodulates each channel against the 1 kHz chop (a lock-in), which rejects sunlight, mains hum and amplifier drift. Figure 2 shows the full chain.</p>
+
+<figure>
+{{CHAIN}}
+<figcaption><b>Figure 2.</b> FANG's signal chain. The LED and the two coloured photodiodes look at the same settled water; the pins check that water is there. The yellow step, two-colour unmixing, is what lets a fluorescence test work in jet fuel.</figcaption>
+</figure>
+
+<h3>3.4 Two-colour unmixing</h3>
+<p>Let <span class="var">S</span><sub>1</sub> and <span class="var">S</span><sub>2</sub> be the lock-in amplitudes at 350 and 380 nm after the reference correction. Each is the sum of a biological part <span class="var">B</span> and a fuel part <span class="var">F</span>:</p>
+<p class="eq"><i>S</i><sub>1</sub> = <i>B</i> + <i>F</i>, &nbsp;&nbsp;&nbsp; <i>S</i><sub>2</sub> = <i>β B</i> + <i>φ F</i></p>
+<p>Here <span class="var">β</span> is tryptophan's 380/350 band ratio and <span class="var">φ</span> is the fuel's. With our filters, the model gives <span class="var">β</span> = 0.40 and <span class="var">φ</span> ≈ 0.10. Solving for the biological part:</p>
+<p class="eq"><i>B</i> = (<i>S</i><sub>2</sub> − <i>φ S</i><sub>1</sub>) / (<i>β</i> − <i>φ</i>)</p>
+<p>Because each fuel load glows a little differently, FANG learns <span class="var">φ</span> from readings of the fuel alone. An error δ<span class="var">φ</span> in that ratio leaves a residual of δ<span class="var">φ</span>·<span class="var">F</span>/(<span class="var">β</span> − <span class="var">φ</span>) in <span class="var">B</span>. When fuel glow dominates, this residual, not electronic noise, sets the detection limit. That is why the separation between the two ratios, and how well <span class="var">φ</span> is learned, matter most.</p>
+
+<h3>3.5 Water channel</h3>
+<p>Two 316L pins, 1.5 mm in diameter and 6 mm apart, reach into the sump. An AD5933 impedance converter measures between them at 1 kHz. The cell constant of the pair is 328 m<sup>−1</sup>. A reading below 3 MΩ counts as free water. The water reading also gates the UV light (Section 3.6).</p>
+
+<h3>3.6 Electronics, firmware and safety logic</h3>
+<p>An ESP32-S3-WROOM-1 module runs the firmware and syncs results to a phone over Bluetooth. We chose a pre-certified module to avoid a separate radio certification. A low-noise LP5907 regulator powers the femtoamp front end; switching it off also disables the LED loop, a second safety layer. A LIS3DH accelerometer detects tilt and motion. The board is a 70 mm round two-layer design with ground pours on both sides. The schematic, board and parts list are generated from one Python source file, so they cannot drift apart.</p>
+<p>Because 280 nm light can harm eyes and skin, the LED may only turn on when the cup is upright, still and wet. Of the eight combinations of those three conditions, exactly one permits emission. Each known cause of a false result has its own guard:</p>
+<ul>
+<li><b>Fuel glow:</b> the second colour removes it, and every dry drain updates the learned fuel ratio.</li>
+<li><b>Sloshing and bubbles:</b> FANG reads only when the cup is still; motion restarts the test.</li>
+<li><b>Sunlight and hangar lights:</b> the lock-in only counts light that flashes in step with the LED.</li>
+<li><b>Dirty window or weak LED:</b> the reference sensor and an LED-current check catch both.</li>
+<li><b>Temperature:</b> a sensor corrects the fluorescence yield.</li>
+<li><b>Anything else uncertain:</b> a purple "test again" result instead of a guess.</li>
+</ul>
+
+<h3>3.7 Fleet data</h3>
+<p>Each result goes, through the pilot's phone, to the FANG Network. Because aircraft at one base refuel from a handful of trucks and tanks, a few positive readings can point to the source. Section 5.6 tests that idea in simulation.</p>
+
+<h2>4. Methods</h2>
+<p>All models are in one Python script (<code>simulation/fang_sim.py</code>) that writes every number to <code>results.json</code>. Circuit models run in ngspice. Uncertain inputs are drawn from ranges rather than fixed, and we report medians with 5th to 95th percentile ranges.</p>
+<h3>4.1 Optical Monte Carlo</h3>
+<p>For each of 200,000 draws we computed the photons entering the sample, the light absorbed by tryptophan in a 3 mm water layer (with an inner-filter correction for background absorbance), the fluorescence emitted, the fraction collected by each photodiode's solid angle and filter band, and the resulting photocurrent. Tryptophan and naphthalene spectra are modelled as Gaussians. Noise includes the 100 MΩ resistor's Johnson noise and the shot noise of stray excitation leaking through the filters, averaged over a 6-second lock-in read (the firmware's read time) with a 1.11 penalty for square-wave demodulation. The detection limit is three times the noise. Table 2 lists the inputs.</p>
+<div class="tbl brk"><table>
+<caption><b>Table 2.</b> Optical model inputs. Ranges are sampled uniformly or log-uniformly.</caption>
+<thead><tr><th>Input</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LED output</td><td>13.5 mW at 280 nm, 30 to 60% coupled into the sample</td></tr>
+<tr><td>Tryptophan per cell</td><td>1.2×10<sup>7</sup> residues (protein mass × 1.3%)</td></tr>
+<tr><td>Tryptophan absorption and quantum yield</td><td>ε<sub>280</sub> = 5,600 M<sup>−1</sup>cm<sup>−1</sup>; yield 0.08 to 0.20</td></tr>
+<tr><td>Water layer and background absorbance</td><td>3 mm; absorbance 0.05 to 0.6 at 280 nm</td></tr>
+<tr><td>Photodiodes</td><td>5.7 mm² (350 nm) and 1.2 mm² (380 nm) at 7 mm; 0.17 and 0.20 A/W</td></tr>
+<tr><td>Filters</td><td>10 nm wide, 50% transmission, optical density 4 out of band</td></tr>
+<tr><td>Stray excitation</td><td>10<sup>−4</sup> to 10<sup>−3</sup> of the LED light, before the filters</td></tr>
+<tr><td>Fuel background</td><td>Naphthalenes 0.1 to 2 mg/L in the water; quantum yield 0.23</td></tr>
+<tr><td>Single-colour baseline</td><td>Fuel glow varies 20% from drain to drain</td></tr>
+<tr><td>Two-colour ratio learning</td><td>Fuel ratio known to ±3% (an assumption)</td></tr>
+</tbody></table></div>
+
+<h3>4.2 Early-warning model</h3>
+<p>We simulated 20,000 contamination events. Each starts at 10 cells/mL and grows logistically with a doubling time drawn from 1 to 5 days. "Heavy" is a working threshold of 10<sup>6</sup> cells/mL. A kit detects 10<sup>3</sup> cells/mL but only on the day it is run, and we modelled its answer as arriving 4 days later, as for a gel culture. FANG tests every flight day (five days a week) at the detection limit from Section 4.1. We ran FANG twice. The conservative case counts only the tryptophan of free bacteria. The realistic case multiplies the signal by a biomass factor of 10 to 100 per colony-forming unit, because fungal hyphae and biofilm carry far more protein than a single bacterium. This factor is an assumption that we have not measured.</p>
+<h3>4.3 Water, circuits, power and network</h3>
+<p><b>Water.</b> The impedance between two parallel cylinders was computed from their cell constant and the medium's conductivity and permittivity, with a constant-phase element for the electrode double layer in water. <b>Circuits.</b> We simulated the transimpedance amplifier (OPA2376 macro-model, 65 pF photodiode) and the LED current sink (OPA2333 macro-model, AO3400A level-1 MOSFET) in ngspice. <b>Power.</b> We summed the energy of each load over one test and divided a 500 mAh cell (85% usable) by it. <b>Network.</b> At a base with 6 fuel sources and 25 flights a day, each aircraft refuels from a random source. A reading is positive with probability 0.25 after fuel from the bad source and 0.04 otherwise. A Bayesian update after each reading gives the probability that each source is the bad one; we recorded the day it first passed 99%, over 2,000 runs.</p>
+<h3>4.4 Design verification</h3>
+<p>We compared KiCad's own netlist export with the design source pin by pin, checked that every footprint and part number exists, ran KiCad's design-rule check (0.15 mm clearance, 0.127 mm minimum track, 0.2 mm minimum drill) after routing with Freerouting on two layers, and ran the firmware's decision logic against 21 host unit tests.</p>
+
+<h2>5. Results</h2>
+<p>Table 3 collects the main results. Every row is <span class="sim">SIMULATED</span>.</p>
+<div class="tbl"><table>
+<caption><b>Table 3.</b> Main results. Medians, with 5th to 95th percentiles in brackets.</caption>
+<thead><tr><th>Quantity</th><th class="n">Result</th></tr></thead>
+<tbody>
+<tr><td>Signal at 350 nm from 10<sup>4</sup> cells/mL</td><td class="n">60 fA (32 to 105)</td></tr>
+<tr><td>Noise at 350 nm, 6 s read</td><td class="n">4.1 fA rms</td></tr>
+<tr><td>Detection limit, clean water</td><td class="n">2.1×10<sup>3</sup> cells/mL (1.2 to 3.9×10<sup>3</sup>)</td></tr>
+<tr><td>Detection limit with fuel glow, one colour</td><td class="n">1.3×10<sup>8</sup> cells/mL (0.3 to 5.2×10<sup>8</sup>)</td></tr>
+<tr><td>Detection limit with fuel glow, two colours</td><td class="n">6.7×10<sup>6</sup> cells/mL (1.6 to 28×10<sup>6</sup>)</td></tr>
+<tr><td>Improvement from the second colour</td><td class="n">19×</td></tr>
+<tr><td>Water vs fuel impedance at 1 kHz</td><td class="n">35 kΩ vs 2.8 GΩ (4.9 decades)</td></tr>
+<tr><td>Events caught before heavy (FANG, biomass factor 10 to 100)</td><td class="n">86%</td></tr>
+<tr><td>Energy per test; tests per charge</td><td class="n">22.4 J; 252</td></tr>
+<tr><td>Days to name a bad fuel source at 99%</td><td class="n">5 (2 to 10)</td></tr>
+<tr><td>Cost per test, 20 aircraft, first year</td><td class="n">$0.34</td></tr>
+</tbody></table></div>
+
+<h3>5.1 Optics</h3>
+<p>With our filter bands, tryptophan keeps 40% of its 350 nm signal at 380 nm while the naphthalene family keeps 10% (Figure 3). In clean water, FANG's detection limit is 2.1×10<sup>3</sup> cells/mL, close to the 1.4×10<sup>3</sup> CFU/mL measured for a published low-cost sensor [12]. That agreement suggests the photon budget is reasonable. In fuel-contacted water, a single colour can only reach 1.3×10<sup>8</sup> cells/mL, because the fuel's glow varies from drain to drain. Two colours reach 6.7×10<sup>6</sup> cells/mL, 19 times better (Figure 4).</p>
+<figure class="chart"><img src="img/optics_spectra.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 3.</b> Modelled fluorescence of tryptophan (microbes) and jet fuel naphthalenes under 280 nm light, with FANG's two filter bands. The two sources share the 350 nm band but differ strongly at 380 nm.</figcaption></figure>
+<figure class="chart"><img src="img/optics_lod_montecarlo.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 4.</b> Detection limits from 200,000 Monte Carlo draws: clean water, fuel-contacted water with one colour, and with two-colour unmixing.</figcaption></figure>
+
+<h3>5.2 Early warning</h3>
+<p>Table 4 and Figure 5 compare how often each strategy catches a contamination before it turns heavy. Annual kits catch 6%, because growth usually outruns a once-a-year test. Monthly kits catch 64%. In the conservative case, FANG's fuel-limited detection limit (6.7×10<sup>6</sup> cells/mL) sits above the heavy threshold, so it catches none in time. With a biomass factor of 10 to 100, the effective limit drops to roughly 10<sup>5</sup> cells/mL, and daily testing catches 86%. Across all events, the median time from detection to the heavy threshold is 3.9 days for FANG and 5.0 days for monthly kits, but the kits' spread is far wider: at the 5th percentile, a monthly kit detects the event 16 days after it has turned heavy, against 1.6 days for FANG.</p>
+<div class="tbl"><table>
+<caption><b>Table 4.</b> <span class="sim">SIMULATED</span> Share of 20,000 contamination events caught before 10<sup>6</sup> cells/mL, and median days from the start of growth to detection.</caption>
+<thead><tr><th>Strategy</th><th class="n">Caught before heavy</th><th class="n">Median days to detection</th></tr></thead>
+<tbody>
+<tr><td>Kit, once a year</td><td class="n">6%</td><td class="n">203</td></tr>
+<tr><td>Kit, once a month</td><td class="n">64%</td><td class="n">35</td></tr>
+<tr><td>FANG, conservative (free bacteria only)</td><td class="n">0%</td><td class="n">44</td></tr>
+<tr class="us"><td>FANG, biomass factor 10 to 100</td><td class="n">86%</td><td class="n">33</td></tr>
+</tbody></table></div>
+<figure class="chart wide"><img src="img/growth_early_warning.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 5.</b> Left: one contamination event and the levels at which each method sees it. Right: share of 20,000 events caught before they turn heavy.</figcaption></figure>
+
+<h3>5.3 Water</h3>
+<p>At 1 kHz, the pins read about 35 kΩ in fresh water, 6.5 kΩ in salty or biofilm water and 2.8 GΩ in jet fuel with antistatic additive (Figure 6). Water and fuel sit 4.9 decades apart, and the 3 MΩ threshold falls far from both.</p>
+<figure class="chart sm"><img src="img/impedance_spectra.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 6.</b> Impedance at 1 kHz between the two pins in jet fuel, fresh water and salty water, on a log scale. FANG's 3 MΩ threshold sits far from all three.</figcaption></figure>
+
+<h3>5.4 Circuits and power</h3>
+<p>The transimpedance amplifier has a gain of 100 MV/A, a −3 dB bandwidth of 1.68 kHz with no peaking, and an input noise of 13.5 fA/√Hz at 1 kHz, limited by the feedback resistor. The LED current sink settles to 100.2 mA with a 4.4 µs rise, 0.06% overshoot and settling within 1% in 11.9 µs (Figure 7). These macro-models leave out op-amp voltage noise, output-swing limits and real MOSFET capacitance, so bench tests must confirm them. One test uses 22.4 J, mostly the LED (9.5 J) and the processor (9.3 J), which gives 252 tests per charge and 260 days of standby (Figure 8).</p>
+<figure class="chart wide"><img src="img/circuit_spice.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 7.</b> ngspice results. Left: the transimpedance amplifier's gain against frequency, with the 1 kHz chop marked. Right: the LED current over several chop cycles.</figcaption></figure>
+<figure class="chart sm"><img src="img/power_budget.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 8.</b> Energy per test by load, with tests per charge and standby time.</figcaption></figure>
+
+<h3>5.5 Design checks</h3>
+<p>These results are deterministic checks of the design files, not models of performance. KiCad's netlist matched the design source on 64 of 64 nets and 331 of 331 pins. Every footprint exists and every IC has a manufacturer part number. After routing, the board has zero design-rule violations and zero unconnected pads, with the radio module's antenna keep-out respected. The firmware passes 21 of 21 host unit tests, including recovering a 1 µV signal under a 50 mV drifting background, rejecting mains hum 2,000 times the signal, exact two-colour unmixing with fuel glow 100 times the biology, learning the fuel ratio to ±0.3%, and never producing a result when the LED is dim, the cup is tilted, the window is dirty or an electrode fails.</p>
+
+<h3>5.6 Fleet tracing</h3>
+<p>In the network model, the posterior named the contaminated source with 99% confidence in a median of 5 days (5th to 95th percentile: 2 to 10), and within a week in 84% of runs (Figure 9). The detection probabilities in this model are assumptions; field data will replace them.</p>
+<figure class="chart sm"><img src="img/network_source_tracing.png" alt="">
+<figcaption><span class="sim">SIMULATED</span><b>Figure 9.</b> Probability that each of six fuel sources is the contaminated one, updated after each day's readings, in one run. It passes 99% on day 5.</figcaption></figure>
+
+<h2>6. Discussion</h2>
+<h3>6.1 What the numbers mean</h3>
+<p>The clean-water result lands near a published measurement, so the optical design is plausible. The real limit in fuel is the fuel's own glow, and the second colour cuts it by a factor of 19. Whether that is enough depends on one quantity we have not measured: how much tryptophan-like fluorescence a real tank colony gives per colony-forming unit. If it is 10 to 100 times that of a free bacterium, as the protein content of fungal hyphae and biofilm suggests, daily FANG tests catch most contamination before it turns heavy. If it is close to 1, the fluorescence channel adds little, and FANG's value falls back to its water check plus fleet data until the method improves (Section 6.5).</p>
+
+<h3>6.2 Compared with today's tests</h3>
+<div class="tbl"><table>
+<caption><b>Table 5.</b> FANG next to current microbe tests for aviation fuel. FANG's numbers are design targets and simulations.</caption>
+<thead><tr><th></th><th>Lab culture</th><th>Gel culture</th><th>Immunoassay kit</th><th>FANG</th></tr></thead>
+<tbody>
+<tr><td>Answer in</td><td>4 to 10 days [3]</td><td>about 4 days [16]</td><td>10 to 15 min [17]</td><td>about 60 s</td></tr>
+<tr><td>Used up per test</td><td>sample, shipping, lab fee</td><td>a gel bottle</td><td>a kit, $135.95 [6]</td><td>nothing</td></tr>
+<tr><td>Checks free water</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr><td>Practical every flight day</td><td>no</td><td>no</td><td>too costly</td><td>yes, about $0.34 a test</td></tr>
+<tr><td>Output</td><td>count</td><td>category</td><td>category</td><td>screen: send to lab or not</td></tr>
+</tbody></table></div>
+<p>FANG is a screen, not a count. It does not replace laboratory tests; it tells an operator when to use one. For a school with 20 aircraft, three tanks each and 200 flight days a year, daily screening means 12,000 tests a year. With kits that would cost about $1.64 million; FANG's first year costs about $4,099 (one $499 cup and a $15 monthly fee per aircraft), or $0.34 a test.</p>
+
+<h3>6.3 Limitations</h3>
+<ul>
+<li><b>Nothing is measured yet.</b> Every performance number here is a model.</li>
+<li><b>The biomass factor is assumed.</b> It decides whether the fluorescence channel helps in time (Section 6.1).</li>
+<li><b>Spectra are approximations.</b> We model them as Gaussians, and the naphthalene family's shape changes with fuel composition.</li>
+<li><b>Ratio learning is assumed to reach ±3%.</b> The residual in Section 3.4 grows in proportion to this error.</li>
+<li><b>Only intracellular tryptophan of free bacteria is modelled</b> in the conservative case; dissolved protein and other fluorophores are ignored.</li>
+<li><b>The kit model is simple.</b> We modelled kit results as arriving 4 days after sampling; an immunoassay kit answers the same day, which would raise the monthly kit's catch rate somewhat.</li>
+<li><b>Circuit models are macro-models.</b> Real noise, swing and MOSFET behaviour need bench measurement.</li>
+<li><b>Jet fuel only.</b> Avgas fluoresces differently and would need its own tuning; the water check works on any fuel.</li>
+</ul>
+
+<h3>6.4 Path to use</h3>
+<p>FANG stays on the ground, like the cup it replaces, so it needs no airworthiness approval. It still needs a spark-safety assessment, because fuelling areas are classified as hazardous zones [20] (IECEx, or UL 913 in the US), a UV photobiological safety assessment (IEC 62471), and side-by-side agreement with accepted methods such as ASTM D7978 culture [14] and ASTM D8070 immunoassay kits, with a target of at least 80% agreement on negligible, moderate and heavy samples. Sharing that data with fuel-quality groups is how operators could write FANG into their procedures.</p>
+
+<h3>6.5 Novelty and next methods</h3>
+<p>In December 2026 we searched patents, products and papers [22]. We found no product or patent that combines a drain sample cup, UV fluorescence of microbes in the settled water, a second colour to cancel jet fuel's glow, and a water check in one reading. The closest patent describes a light-scattering (mainly Raman) detector installed inside an aircraft fuel tank that reports water, ice and microbes (US 12,578,283 B2). The closest product, an ATP test, answers in under 10 minutes but uses a reagent pen and a separate reader. TLF sensors exist for drinking water but do not handle fuel glow. FANG's originality is the combination and where it is used, not new physics. If two colours prove too weak, the next step is fluorescence lifetime: tryptophan decays in about 3 ns and naphthalene in tens of nanoseconds, so frequency-domain detection near 10 MHz could separate them without relying on spectra, at the cost of a faster detector and amplifier.</p>
+
+<h2>7. Planned validation</h2>
+<p>Table 6 lists the bench tests that turn the simulated numbers into measured ones, in the order they decide the design. Organisms are biosafety level 1 only, fuel volumes are small, and UV work happens inside a closed box.</p>
+<div class="tbl"><table>
+<caption><b>Table 6.</b> Bench tests and pass criteria. Full details are in the test plan [21].</caption>
+<thead><tr><th>Test</th><th>What it measures</th><th>Pass</th></tr></thead>
+<tbody>
+<tr><td>Water pins</td><td>Resistance between two 316 pins in dry fuel and with 0.1 to 1 mL of water</td><td>Fuel reads open every time; water reads below 1 MΩ</td></tr>
+<tr><td>Glow spectra</td><td>280 nm emission of tryptophan and of yeast or bacteria at known counts, in a lab fluorometer</td><td>Straight-line response with count</td></tr>
+<tr><td>Fuel's own glow</td><td>The same spectra for water that has touched jet fuel, with and without microbes</td><td>380/350 ratios differ at least 3×; two-colour estimate within ±30%</td></tr>
+<tr><td>Cup mock-up</td><td>A printed cup with a clear window, filmed while water settles</td><td>Water covers the window within 30 s</td></tr>
+<tr><td>Fuel-glow interference (rev A)</td><td>Naphthalene 0.1 to 2 mg/L plus fixed tryptophan in the sump</td><td>Estimate within ±20% at 3× the detection limit</td></tr>
+<tr><td>Biomass factor (rev A)</td><td>Fluorescence per CFU of a fuel fungus against free bacteria</td><td>Measures the key unknown</td></tr>
+<tr><td>Side by side with kits (rev A)</td><td>FANG and immunoassay kits on split samples</td><td>At least 80% agreement</td></tr>
+</tbody></table></div>
+
+<h2>8. Conclusion</h2>
+<p>FANG moves microbe screening into the one fuel check that already happens before every flight. The rev A design is complete and checked, and the models show that a two-colour fluorescence cup can make daily screening practical at about 34 cents a test. Whether it catches contamination in time depends on the biomass factor, which our first bench tests will measure. We will publish those measurements, including where FANG is wrong.</p>
+
+<h2>Acknowledgements and availability</h2>
+<p>We are getting help from Georgia Tech and Emory to build and bench-test FANG. The design files, simulation code and results can be viewed at github.com/shaunakbuche/fang. FANG is not open source: © 2026 Shaunak Buche and Vishesh Sood, all rights reserved.</p>
+
+<h2>References</h2>
+<ol class="refs">
+{{REFS}}
+</ol>
+</body>
+</html>

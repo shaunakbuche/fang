@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FANG: one-page summary</title>
+<style>
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "FANG Display"; src: url("fang-display.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "FANG Display"; src: url("fang-display-black.woff2") format("woff2"); font-weight: 900; }
+@page { size: Letter; margin: 0; }
+:root { --ink: #0E1A40; --ink2: #3B4668; --yel: #FFD23F; --paper: #FFFCF2; --sky: #DDF2FF; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; width: 8.5in; height: 11in; overflow: hidden; color: var(--ink); background: var(--paper); font: 400 8.6pt/1.4 "Atkinson Hyperlegible Next", sans-serif; }
+.top { background: var(--ink); color: var(--paper); padding: 0.42in 0.5in 0.3in; }
+.brand { display: flex; align-items: center; gap: 8pt; }
+.brand .mk { width: 26pt; height: 26pt; color: var(--paper); }
+.brand .wm { height: 14pt; width: auto; color: var(--paper); }
+.brand span { margin-left: auto; font-size: 8.4pt; opacity: .8; }
+h1 { font: 400 23pt/1.05 "FANG Display", sans-serif; margin: 14pt 0 0; max-width: 6.6in; }
+.top p { margin: 7pt 0 0; font-size: 10pt; max-width: 6.4in; opacity: .9; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0.5in; transform: translateY(-1pt); background: var(--yel); border: 1.6pt solid var(--ink); border-top: 0; border-radius: 0 0 10pt 10pt; }
+.nums div { padding: 8pt 10pt 9pt; border-left: 1pt solid rgba(14, 26, 64, .25); }
+.nums div:first-child { border-left: 0; }
+.nums b { display: block; font: 400 19pt/1 "FANG Display", sans-serif; }
+.nums span { font-size: 7.8pt; }
+.body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 0.3in; padding: 0.2in 0.5in 0; }
+h2 { font: 400 12.5pt/1.1 "FANG Display", sans-serif; margin: 11pt 0 3pt; }
+h2:first-child { margin-top: 0; }
+p { margin: 0 0 4pt; }
+ul, ol { margin: 0 0 4pt; padding-left: 13pt; }
+li { margin-bottom: 1.6pt; }
+table { width: 100%; border-collapse: collapse; font-size: 7.9pt; line-height: 1.3; }
+th, td { text-align: left; padding: 2.4pt 4pt 2.4pt 0; border-bottom: .5pt solid #C9CEDB; vertical-align: top; }
+thead th { border-bottom: 1pt solid var(--ink); }
+td.us, th.us { background: #FFF1B8; font-weight: 700; padding-left: 4pt; }
+.cup { display: grid; grid-template-columns: 1.05in 1fr; gap: 9pt; align-items: center; background: #FFFCF2; border: 1pt solid var(--ink); border-radius: 8pt; padding: 6pt 9pt; margin: 2pt 0 4pt; }
+.cup img { width: 1.05in; height: auto; display: block; }
+.cup ol { margin: 0; padding-left: 12pt; }
+.lights { display: flex; gap: 8pt; flex-wrap: wrap; font-size: 8pt; margin: 3pt 0 0; }
+.lights i { display: inline-block; width: 8pt; height: 8pt; border-radius: 50%; border: .8pt solid var(--ink); margin-right: 3pt; vertical-align: -1pt; }
+.built li { margin-bottom: 1pt; }
+.team p { margin-bottom: 5pt; }
+.sim { font-size: 6.9pt; font-weight: 700; padding: 0 3pt; border: .7pt solid var(--ink); border-radius: 2.5pt; background: var(--yel); vertical-align: .5pt; }
+.foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; gap: 20pt; display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--ink2); border-top: .8pt solid var(--ink); padding-top: 5pt; }
+</style>
+</head>
+<body>
+<section class="top">
+  <div class="brand">
+    <svg class="mk" viewBox="0 0 48 48" aria-hidden="true">{{MARK}}</svg>
+    <svg class="wm" viewBox="0 -14 3822 714" role="img" aria-label="FANG">{{WORD}}</svg>
+    <span>One-page summary, December 2026</span>
+  </div>
+  <h1>A 60-second microbe test for jet fuel, built into the cup pilots already use</h1>
+  <p>FANG (Fuel Analysis of Nascent Growth) checks the fuel drain for water and microbes before every flight, with nothing used up.</p>
+</section>
+<div class="nums">
+  <div><b>60 s</b><span>to an answer</span></div>
+  <div><b>$0.34</b><span>a test, at a 20-plane school</span></div>
+  <div><b>~400×</b><span>cheaper per test than a kit</span></div>
+  <div><b>86%</b><span>caught before heavy, if slime glows strongly <span class="sim">SIMULATED</span></span></div>
+</div>
+
+<div class="body">
+<div>
+  <h2>The problem</h2>
+  <ul>
+    <li>Water collects at the bottom of fuel tanks. Bacteria and fungi grow in it and feed on the fuel. Their slime blocks filters, eats tanks and can cost an engine its power.</li>
+    <li>Pilots drain fuel into a clear cup before every flight. It shows water and dirt, but microbes are too small to see.</li>
+    <li>A test kit costs about $137 and a lab takes 4 to 10 days, so most planes are tested once a year. That leaves 364 days where nobody knows.</li>
+    <li>In 2020, a biocide overdose given to treat microbes fouled both engines of an A321 after takeoff from London Gatwick. The crew declared a MAYDAY and landed safely.</li>
+  </ul>
+
+  <h2>How FANG works</h2>
+  <div class="cup">
+    <img src="img/cup-exploded.png" alt="The FANG cup, pulled apart">
+    <ol>
+      <li>Drain fuel into FANG, just like today. Water sinks onto a small window in the floor.</li>
+      <li>Two steel pins check for water. No water means nothing can grow.</li>
+      <li>280 nm UV light makes microbes glow. Two colours cancel the fuel's own glow.</li>
+    </ol>
+  </div>
+  <div class="lights"><span><i style="background:#2EC97F"></i>Green: fly</span><span><i style="background:#FFD23F"></i>Yellow: water, drain again</span><span><i style="background:#FF4B3E"></i>Red: send a sample to the lab</span><span><i style="background:#7B5CFF"></i>Purple: test again</span></div>
+
+  <h2>Why FANG wins</h2>
+  <table>
+    <thead><tr><th></th><th>Lab culture</th><th>Test kit</th><th class="us">FANG</th></tr></thead>
+    <tbody>
+      <tr><td>Answer in</td><td>4 to 10 days</td><td>10 to 15 min</td><td class="us">60 seconds</td></tr>
+      <tr><td>Each test uses up</td><td>sample, shipping</td><td>a kit, about $137</td><td class="us">nothing</td></tr>
+      <tr><td>Checks for water</td><td>no</td><td>no</td><td class="us">yes</td></tr>
+      <tr><td>Every flight day?</td><td>no</td><td>too costly</td><td class="us">yes</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:4pt">Hard to copy: kit makers earn money on every kit; our paired FANG-and-lab data grows with every test; the FANG Network gets sharper with every cup; a provisional patent is planned.</p>
+</div>
+
+<div>
+  <h2>What we've built</h2>
+  <ul class="built">
+    <li>Circuit board: 116 parts, 0 design-rule errors, 331 of 331 pins checked</li>
+    <li>Cup model: 17 parts, 271 mL; firmware: 21 of 21 tests pass</li>
+    <li>7 simulations and a search of 19 patents and products</li>
+  </ul>
+  <p>Detection limit about 2,100 bacteria per mL of clean water <span class="sim">SIMULATED</span>, close to a published sensor's 1,400. Two colours make detection in fuel 19× better <span class="sim">SIMULATED</span>.</p>
+  <p><b>Biggest unknown:</b> how brightly a real tank colony glows. It is our first bench test, next to FUELSTAT kits, with a target of 80% agreement.</p>
+
+  <h2>Who buys it first</h2>
+  <p>Jet-fuel operators in hot, wet places with no lab nearby. First, humanitarian bush planes that fly medicine (MAF flies 117 to 138 aircraft). Then charter fleets and flight schools in Georgia, Florida and Texas.</p>
+
+  <h2>Business model</h2>
+  <p>A $499 cup ($899 for repair shops) plus $15 per plane a month for the FANG Network. It costs $158 to build at 1,000 a year: a 68% margin. For 20 planes, daily testing costs $4,099 a year with FANG and $1.64M with kits.</p>
+
+  <h2>Team</h2>
+  <div class="team">
+    <p><b>Shaunak Buche, co-founder and CEO.</b> Product and engineering. Medtech founder, researcher at Harvard, researcher with the United Nations.</p>
+    <p><b>Vishesh Sood, co-founder and COO.</b> Business and operations. Machine-learning and engineering researcher at Georgia Tech.</p>
+  </div>
+
+  <h2>Join the field trial</h2>
+  <p>Fly on jet fuel? FANG runs next to your usual checks, at no cost to you. Email shaunak.buche@gmail.com.</p>
+</div>
+</div>
+
+<div class="foot"><span>Simulated results are marked. Full method in the FANG research paper.</span><span>shaunakbuche.github.io/fang. © 2026 Shaunak Buche and Vishesh Sood, all rights reserved.</span></div>
+</body>
+</html>
