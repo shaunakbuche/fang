@@ -15,15 +15,17 @@ Notes before you paste this into the portal:
 
 Microbes grow in the water at the bottom of aircraft fuel tanks. Their slime clogs filters, eats tanks and can cost an engine its power. Pilots can't see them. A test kit costs $137 and a lab takes days, so most planes are tested once a year.
 
-FANG is the clear fuel-tester cup pilots already use, with a sensor in the floor. Drain fuel, wait 60 seconds and read one light: green, amber or red. UV light makes microbes glow, two colours separate their glow from the fuel's, and two steel pins find water.
+FANG is the clear fuel-tester cup pilots already use, with a sensor in the floor. Drain fuel, wait 60 seconds and read one light: green, yellow or red. UV light makes microbes glow, two colours separate their glow from the fuel's, and two steel pins find water.
 
 A test costs about 34 cents. Our first customers are jet-fuel fleets in hot, wet places, starting with bush planes that fly medicine. We sell the cup for $499 and charge $15 a month per aircraft for the FANG Network, which maps fuel health across a fleet.
 
 ## 2. Team
 
-We are Shaunak Buche and Vishesh Sood.
+We are Shaunak Buche and Vishesh Sood. Between us we cover every job the company needs.
 
-[Fill in: each person's role, for example product and hardware lead, and business and research lead. Add one line of background each. Shaunak's earlier brief mentioned a United Nations internship, which could go here.]
+**Shaunak Buche, co-founder and CEO (product and engineering).** Shaunak sets FANG's direction and leads the product: the cup, the circuit board, the firmware and the science behind the glow test. He runs bench testing, safety certification and our patent filing. He brings experience from a United Nations internship. [Add more real experience.]
+
+**Vishesh Sood, co-founder and COO (business and operations).** Vishesh runs the business side: customers and field trials, sales and partnerships, pricing, the budget and fundraising. He also runs operations: suppliers, assembly, shipping and support. [Add Vishesh's real experience.]
 
 We started with one question. Pilots check their fuel for water before every flight, so why check for microbes only once a year? The answer was cost and time. We set out to fix both.
 
@@ -48,7 +50,7 @@ The problem is growing. In May 2026, JIG, IATA, Airlines for America and the IAT
 1. Two steel pins check for water. Water conducts about 80,000 times better than jet fuel, so the two can't be confused.
 2. A 280 nm UV light shines through the window, flashing 1,000 times a second. Every bacterium and fungus contains tryptophan, which glows under this light.
 3. Two sensors read the glow in two colours. Jet fuel glows too, but in a different colour ratio, so FANG subtracts it.
-4. One light gives the answer. Green: no water, nothing can grow. Amber: water, drain again. Red: growth, send a sample to the lab before flying.
+4. One light gives the answer. Green: no water, nothing can grow. Yellow: water, drain again. Red: growth, send a sample to the lab before flying.
 
 **What is new.** Each part exists. The combination does not: a microbe and water test built into the cup pilots already use, cheap enough for every flight. The two-colour subtraction solves the problem that has kept UV sensing out of jet fuel: the fuel's own glow. In simulation it improves detection 19 times over one colour.
 
@@ -64,7 +66,7 @@ A red never grounds a plane by itself. It sends a sample to the lab.
 
 **Impact.** For a 20-aircraft school, daily testing with FANG costs $4,099 a year, or $0.34 a test. The same coverage with kits would cost $1.6 million. In a simulation of 20,000 contaminations, FANG caught 86% before they turned heavy if fungus and slime glow like the protein they carry; monthly kits caught 64% and yearly kits 6%. For humanitarian fleets, that means medicine flights that leave on time. For everyone, it means fewer throwaway kits and biocide only where a test says it is needed.
 
-**Protection.** Our design is published openly, which starts the one-year US grace period. We plan to file a provisional patent on the two-colour cup before the Summit. Our stronger moats are the paired FANG-and-lab calibration data, which only grows with use, and the FANG Network, which gets more useful with every cup.
+**Protection.** FANG is not open source; all rights are reserved. We plan to file a provisional patent on the two-colour cup before the Summit. Because our website already shows the design, we will file within the one-year US grace period. Our stronger moats are the paired FANG-and-lab calibration data, which only grows with use, and the FANG Network, which gets more useful with every cup.
 
 ## 5. Validation and progress
 

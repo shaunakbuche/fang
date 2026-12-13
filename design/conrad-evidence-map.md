@@ -20,5 +20,5 @@ Where the evidence for each judging criterion lives. Team: Shaunak Buche and Vis
 
 ## Rules reminders
 
-- US finalists must file a provisional patent before the Summit. Publishing this design starts the US one-year grace period for filing; most other countries have no grace period.
+- US finalists must file a provisional patent before the Summit. The website already shows the design, which starts the US one-year grace period for filing; most other countries have no grace period, so file early.
 - AI tool use must be cited in the submission.

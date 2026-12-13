@@ -109,7 +109,15 @@ if (!reduced) {
 
 // ------------------------------------------------------------ one loop for everything
 let activeStep = -1;
-const lights = $$('.lights span');
+const lights = $$('.lights button');
+const SAY = ['Green: no water, so nothing can grow. Good to fly.', 'Yellow: water found, but no growth yet. Drain again until it turns green.', 'Red: something is growing. Don\'t fly yet. Send a sample to a lab.'];
+let picked = -1, pickTimer;
+lights.forEach((b, i) => b.addEventListener('click', () => {
+  picked = i; $('#lightSay').textContent = SAY[i];
+  if (story) story.pick = i;
+  clearTimeout(pickTimer);
+  pickTimer = setTimeout(() => { picked = -1; if (story) story.pick = -1; }, 8000);
+}));
 gsap.ticker.add((time, deltaMs) => {
   lenis.raf(time * 1000);
   const dt = Math.min(deltaMs / 1000, 0.05);
@@ -128,7 +136,8 @@ gsap.ticker.add((time, deltaMs) => {
   const s = T < 1 ? -1 : Math.min(3, Math.floor(T - 0.95));
   if (s !== activeStep) { activeStep = s; steps.forEach((el, i) => el.classList.toggle('is-active', i === s)); }
   const a = story ? story.answer : -1;
-  lights.forEach((el, i) => el.classList.toggle('on', i === a));
+  const lit = picked >= 0 ? picked : a;
+  lights.forEach((el, i) => { const on = i === lit; if (el.classList.contains('on') !== on) { el.classList.toggle('on', on); el.setAttribute('aria-pressed', String(on && picked >= 0)); } });
 });
 computeAnchors();
 addEventListener('load', () => ScrollTrigger.refresh());

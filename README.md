@@ -4,7 +4,7 @@
 
 Website: **https://shaunakbuche.github.io/fang/**
 
-Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, amber or red.
+Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, yellow or red.
 
 Conrad Challenge 2026–27 · Aerospace & Aviation · Shaunak Buche and Vishesh Sood.
 
@@ -50,11 +50,6 @@ The biggest open question is how much tryptophan-like fluorescence a real tank b
 
 Needs KiCad 7 (`kicad-cli`, `pcbnew` Python), Java 25 + Freerouting 2.6 (Maven Central `app.freerouting:freerouting`), Python with `kiutils`, `cadquery`, `trimesh`, `numpy`, `matplotlib`, and `ngspice`. Each stage can also be run on its own; see the README in each folder.
 
-## Licences
+## Copyright
 
-- Hardware (`hardware/`, `mechanical/`): **CERN-OHL-S-2.0**
-- Firmware, scripts, website code: **MIT**
-- Documentation and figures: **CC BY 4.0**
-- `skills/`: each skill keeps its upstream licence (MIT or Apache-2.0)
-
-See [`LICENSE.md`](LICENSE.md).
+Copyright © 2026 Shaunak Buche and Vishesh Sood. All rights reserved. FANG is not open source: these files are shared for review only. See [`LICENSE.md`](LICENSE.md).

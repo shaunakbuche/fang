@@ -20,6 +20,7 @@ const SUMP = new THREE.Vector3(3, 4, 0);
 
 export class Story {
   constructor({ canvas, frame, sfx, onReady }) {
+    this.pick = -1;
     this.canvas = canvas; this.frame = frame; this.sfxEl = sfx;
     this.T = 0; this.Ts = 0; this.time = 0; this.visible = true; this.ready = false;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -182,12 +183,14 @@ export class Story {
       }
       pos.needsUpdate = true; p.material.opacity = read;
     }
-    // answer: the light cycles green -> amber -> red
-    const ans = clamp((t - 4) / 0.9), on = smooth((t - 3.9) / 0.2);
-    const col = ans < 0.34 ? '#2EC97F' : ans < 0.67 ? '#FFD23F' : '#FF4B3E';
+    // answer: the light cycles green -> yellow -> red, unless a light button was tapped (this.pick)
+    const ans = clamp((t - 4) / 0.9), forced = this.pick >= 0;
+    const idx = forced ? this.pick : ans < 0.34 ? 0 : ans < 0.67 ? 1 : 2;
+    const on = forced ? 1 : smooth((t - 3.9) / 0.2);
+    const col = ['#2EC97F', '#FFD23F', '#FF4B3E'][idx];
     this.status.material.color.set(col); this.status.material.opacity = on * (0.8 + 0.2 * Math.sin(time * 6));
     if (P.light_pipe) { P.light_pipe.material.emissive.set(col); P.light_pipe.material.emissiveIntensity = on; }
-    this.answer = on > 0.5 ? (ans < 0.34 ? 0 : ans < 0.67 ? 1 : 2) : -1;
+    this.answer = on > 0.5 ? idx : -1;
 
     this.sfx('blub', 'blub!', t > 2.3 && t < 2.95, SUMP.clone().add(new THREE.Vector3(-18, 14, 0)), -8);
     this.sfx('zap', 'ZAP!', t > 3.05 && t < 3.85, new THREE.Vector3(-26, -8, 10), -10);

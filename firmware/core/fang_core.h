@@ -6,7 +6,7 @@
  *   2. ratio to the reference photodiode (cancels LED ageing / temperature)
  *   3. two-colour unmixing: separates bacterial tryptophan from jet-fuel aromatic glow
  *   4. free-water classification from the AD5933 impedance
- *   5. the decision: GREEN / AMBER / RED, with UV-safety and self-test interlocks
+ *   5. the decision: GREEN / YELLOW / RED, with UV-safety and self-test interlocks
  */
 #ifndef FANG_CORE_H
 #define FANG_CORE_H
@@ -53,7 +53,7 @@ typedef enum { FANG_DRY = 0, FANG_WATER = 1, FANG_IMP_FAULT = 2 } fang_water_t;
 fang_water_t fang_classify_water(double z_ohm);
 
 /* ---------- 5. decision ----------------------------------------------------------- */
-typedef enum { FANG_GREEN = 0, FANG_AMBER = 1, FANG_RED = 2, FANG_ABORT = 3 } fang_result_t;
+typedef enum { FANG_GREEN = 0, FANG_YELLOW = 1, FANG_RED = 2, FANG_ABORT = 3 } fang_result_t;
 
 typedef struct {
     bool   upright_and_still;  /* LIS3DH interlock satisfied for the whole read */
@@ -65,7 +65,7 @@ typedef struct {
 
 typedef struct {
     double trp_red;        /* tryptophan-equivalent threshold for RED */
-    double trp_amber;      /* threshold for AMBER (re-test / trend watch) */
+    double trp_yellow;      /* threshold for YELLOW (re-test / trend watch) */
     double led_ma_min, led_ma_max;
     double ref_min;        /* reference too low = dirty window or dead LED */
 } fang_limits_t;

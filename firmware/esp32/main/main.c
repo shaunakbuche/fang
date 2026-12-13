@@ -2,7 +2,7 @@
  *
  *   press TEST -> wait for the cup to be upright and still -> 30 s settling (water sinks to the sump)
  *   -> impedance: is there free water?  -> if yes: 1 kHz chopped UV, 3 colours x 6 s lock-in
- *   -> unmix fuel glow from tryptophan -> GREEN / AMBER / RED  -> log + send to the phone app
+ *   -> unmix fuel glow from tryptophan -> GREEN / YELLOW / RED  -> log + send to the phone app
  */
 #include <stdio.h>
 #include <math.h>
@@ -31,7 +31,7 @@ static void show(fang_result_t r)
 {
     switch (r) {
     case FANG_GREEN: status_led(0, 255, 60); break;
-    case FANG_AMBER: status_led(255, 150, 0); break;
+    case FANG_YELLOW: status_led(255, 200, 0); break;
     case FANG_RED:   status_led(255, 0, 0); break;
     default:         status_led(80, 0, 120); break;
     }

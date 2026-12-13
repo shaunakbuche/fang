@@ -80,7 +80,7 @@ static void test_decide(void)
                      .optics = {.trp = 0.0, .fuel = 50, .valid = true}};
     CHECK(fang_decide(&t, L, &why) == FANG_GREEN, "dry sample -> GREEN");
     t.water = FANG_WATER; t.optics.trp = 0.1;
-    CHECK(fang_decide(&t, L, &why) == FANG_AMBER, "free water without growth -> AMBER");
+    CHECK(fang_decide(&t, L, &why) == FANG_YELLOW, "free water without growth -> YELLOW");
     t.optics.trp = 2.0;
     CHECK(fang_decide(&t, L, &why) == FANG_RED, "water with growth -> RED");
     printf("  RED reason: %s\n", why);

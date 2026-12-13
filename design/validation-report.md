@@ -84,7 +84,7 @@ These macro-models leave out op-amp voltage noise, output-swing limits under loa
 | Temperature compensation | yes |
 | Fuel-ratio learning | converges to ±0.3% |
 | Biological-looking readings are not learned as fuel | yes |
-| Decision logic | dry → GREEN, water → AMBER, growth → RED |
+| Decision logic | dry → GREEN, water → YELLOW, growth → RED |
 | Aborts (dim LED, tilted cup, dirty window, electrode fault) | never produce a result |
 | UV interlock | permits exactly 1 of 8 states |
 

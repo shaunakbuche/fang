@@ -2,7 +2,7 @@
 
 | Folder | What it is | Status |
 |---|---|---|
-| `core/` | Portable C99 measurement core: lock-in demodulation, two-colour unmixing (tryptophan vs jet-fuel aromatics), temperature compensation, free-water classification, GREEN/AMBER/RED decision, UV-safety interlock | **Compiled and unit-tested on a host PC: 21/21 tests pass** (`core/test_output.txt`) |
+| `core/` | Portable C99 measurement core: lock-in demodulation, two-colour unmixing (tryptophan vs jet-fuel aromatics), temperature compensation, free-water classification, GREEN/YELLOW/RED decision, UV-safety interlock | **Compiled and unit-tested on a host PC: 21/21 tests pass** (`core/test_output.txt`) |
 | `esp32/` | ESP-IDF 5.x application for the ESP32-S3 on the FANG rev A board: drivers for ADS1220, AD5933, TMP117, LIS3DH, the UV LED chopper and the SK6812 status LED | Written against the datasheets and the board's pin map; **not yet built for the target or run on hardware** |
 
 Run the core tests:
@@ -29,6 +29,6 @@ idf.py build flash monitor
    The ADS1220 reads the reference photodiode, the 350 nm channel and the 380 nm channel, 6 s each.
 5. The lock-in removes ambient light and mains hum. Dividing by the reference cancels LED ageing.
    The two colours are unmixed to separate bacterial tryptophan from the naphthalene glow of the fuel.
-6. Decision: no free water → GREEN. Water without growth → AMBER (keep draining). Water with growth → RED.
+6. Decision: no free water → GREEN. Water without growth → YELLOW (keep draining). Water with growth → RED.
    A dim LED, a dirty window or a tilted cup never produce a result: they abort.
 7. The record goes out as one JSON line (USB) and to the phone app over BLE (BLE layer: next milestone).

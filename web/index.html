@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FANG: is something growing in your fuel?</title>
-<meta name="description" content="FANG is the fuel-tester cup pilots already use, with a UV sensor that checks for microbes in 60 seconds, every flight day, with no consumables. Open hardware.">
+<meta name="description" content="FANG is the fuel-tester cup pilots already use, with a UV sensor that checks for microbes in 60 seconds, every flight day, with no consumables.">
 <meta property="og:title" content="FANG: Fuel Analysis of Nascent Growth">
 <meta property="og:description" content="The cup pilots already use, now answering the question it never could: is something growing in my fuel? Conrad Challenge 2026–27, Aerospace and Aviation. By Shaunak Buche and Vishesh Sood.">
 <meta property="og:type" content="website">
@@ -170,8 +170,9 @@
         <article class="step" data-step="4">
           <span class="num" aria-hidden="true">4</span>
           <h3>Answer</h3>
-          <p>One light. Green: no water, so nothing can grow. Amber: water found, drain again. Red: something is growing. Send a sample to a lab before flying.</p>
-          <div class="lights" aria-hidden="true"><span class="g">Green</span><span class="a">Amber</span><span class="r">Red</span></div>
+          <p>One light. Green: no water, so nothing can grow. Yellow: water found, drain again. Red: something is growing. Send a sample to a lab before flying.</p>
+          <div class="lights" role="group" aria-label="Try each light"><button type="button" class="g" data-light="0">Green</button><button type="button" class="y" data-light="1">Yellow</button><button type="button" class="r" data-light="2">Red</button></div>
+          <p class="light-say" id="lightSay" aria-live="polite">Tap a light to see what it means.</p>
         </article>
       </section>
     </div>
@@ -180,7 +181,7 @@
       <div class="stage-frame" id="stageFrame">
         <canvas id="stage"></canvas>
         <div class="sfx" id="sfx"></div>
-        <p class="stage-cap" id="stageCap">Drag the page to fly through it</p>
+        <p class="stage-cap" id="stageCap">Scroll the page to fly through it</p>
         <div class="loading" id="stageLoading"><span>Loading the cup…</span></div>
       </div>
     </div>
@@ -438,7 +439,7 @@
           <ul class="moat">
             <li><b>The data.</b> Every test pairs a FANG reading with a lab result. That fuel data grows with every use.</li>
             <li><b>The network.</b> Each new cup makes everyone's fuel map sharper.</li>
-            <li><b>The method.</b> We shared the design openly. US law still gives us one year to file a patent. We plan to file before the Summit.</li>
+            <li><b>The method.</b> We plan to file a provisional patent on the two-colour cup before the Summit.</li>
           </ul>
         </div>
       </div>
@@ -469,12 +470,12 @@
       <div class="head"><h2 id="proof-h">The physics, checked before we build.</h2>
         <p class="sub">Every chart is a computer simulation built from published data. The code is in our repo. Our test plan says how we'll measure each one for real.</p></div>
       <div class="figs">
-        <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow spectra of bacteria and jet fuel with FANG's two colour bands" loading="lazy" decoding="async" width="1319" height="661"><figcaption><b>Why two colours.</b> In the second colour, bacteria keep 40% of their glow. Jet fuel keeps only 10%.</figcaption></figure>
-        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="Limit of detection histograms" loading="lazy" decoding="async" width="1360" height="691"><figcaption><b>Detection limit.</b> About 2,100 bacteria per mL of clean water. A published sensor got 1,400<a class="cite" href="#s12">12</a>. In tank water, two colours work 19× better than one.</figcaption></figure>
-        <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="Early warning simulation" loading="lazy" decoding="async" width="1400" height="559"><figcaption><b>The early-warning race.</b> We simulated 20,000 contaminations. If fungus and slime count, FANG catches 86% before they get bad. Monthly kits catch 64%. If only single bacteria count, FANG is too late. That's our first lab test.</figcaption></figure>
-        <figure class="fig"><img src="./img/impedance_spectra.webp" alt="Water versus fuel impedance" loading="lazy" decoding="async" width="1336" height="666"><figcaption><b>Water vs fuel.</b> Water carries electricity about 80,000 times better. Impossible to confuse.</figcaption></figure>
-        <figure class="fig"><img src="./img/network_source_tracing.webp" alt="Finding the contaminated fuel truck" loading="lazy" decoding="async" width="1319" height="637"><figcaption><b>Find the bad truck.</b> When many cups share results, the network finds the bad fuel source in about 5 days.</figcaption></figure>
-        <figure class="fig wide"><img src="./img/circuit_spice.webp" alt="Amplifier and LED driver circuit simulations" loading="lazy" decoding="async" width="1400" height="389"><figcaption><b>Circuits.</b> The sensor amplifier keeps up with the flashing light. The UV light reaches full power in 12 millionths of a second.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow of jet fuel and microbes across colours, with FANG's two colour windows" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Why two colours.</b> In the second colour, bacteria keep 40% of their glow. Jet fuel keeps only 10%.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="How few bacteria FANG can spot in clean water and tank water" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Detection limit.</b> About 2,100 bacteria per mL of clean water. A published sensor got 1,400<a class="cite" href="#s12">12</a>. In tank water, two colours work 19× better than one.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="How often FANG and test kits catch a contamination before it turns heavy" loading="lazy" decoding="async" width="1400" height="646"><figcaption><b>The early-warning race.</b> We simulated 20,000 contaminations. If fungus and slime count, FANG catches 86% before they get bad. Monthly kits catch 64%. If only single bacteria count, FANG is too late. That's our first lab test.</figcaption></figure>
+        <figure class="fig"><img src="./img/impedance_spectra.webp" alt="Resistance between the pins for water and jet fuel" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Water vs fuel.</b> Water carries electricity about 80,000 times better. Impossible to confuse.</figcaption></figure>
+        <figure class="fig"><img src="./img/network_source_tracing.webp" alt="The FANG Network singling out the contaminated fuel truck over 15 days" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Find the bad truck.</b> When many cups share results, the network finds the bad fuel source in about 5 days.</figcaption></figure>
+        <figure class="fig wide"><img src="./img/circuit_spice.webp" alt="Amplifier response and UV light current from circuit simulations" loading="lazy" decoding="async" width="1400" height="560"><figcaption><b>Circuits.</b> The sensor amplifier keeps up with the flashing light. The UV light reaches full power in 12 millionths of a second.</figcaption></figure>
       </div>
       <h3 class="risk-h" id="false-alarms">How FANG avoids false alarms</h3>
       <p class="fa-sub">A cup that cries wolf gets ignored. So each thing that could fake a result has a guard. If FANG isn't sure, it says so. A purple light means test again, and the app says why.</p>
@@ -520,9 +521,19 @@
     <div class="wrap"><div class="panel panel-pink two">
       <div class="head"><h2 id="team-h">Two students, one cup.</h2>
         <p class="sub">We kept asking one question. Pilots check for water before every flight. So why check for microbes only once a year? The answer: cost and time. FANG fixes both.</p>
-        <ul class="people">
-          <li><span class="av a1">SB</span>Shaunak Buche</li><li><span class="av a2">VS</span>Vishesh Sood</li>
-        </ul>
+        <div class="crew">
+          <article class="person p1">
+            <div class="who-top"><span class="av a1">SB</span><div><h3>Shaunak Buche</h3><p class="title">Co-founder and CEO. Product and engineering.</p></div></div>
+            <p>Shaunak sets FANG's direction and leads the product. He owns the cup, the circuit board, the firmware and the science behind the glow test. He also runs bench testing, safety certification and our patent filing.</p>
+            <p class="xp">Experience: United Nations internship.</p>
+            <ul class="tags"><li>Product design</li><li>Hardware and firmware</li><li>Science and testing</li><li>Safety and patents</li></ul>
+          </article>
+          <article class="person p2">
+            <div class="who-top"><span class="av a2">VS</span><div><h3>Vishesh Sood</h3><p class="title">Co-founder and COO. Business and operations.</p></div></div>
+            <p>Vishesh runs the business side. He owns customers and field trials, sales and partnerships, and our money: pricing, the budget and fundraising. He also runs operations: suppliers, assembly, shipping and support.</p>
+            <ul class="tags"><li>Customers and trials</li><li>Sales and partnerships</li><li>Finance and fundraising</li><li>Operations</li></ul>
+          </article>
+        </div>
         <p class="team-help">Getting help from Georgia Tech and Emory to build and bench-test FANG.</p>
       </div>
       <dl class="mvv">
@@ -536,10 +547,10 @@
   <!-- ====================================================== FILES + SOURCES -->
   <section class="files" id="files" aria-labelledby="files-h">
     <div class="wrap"><div class="panel">
-      <div class="head"><h2 id="files-h">Take it. Build it. Make it better.</h2>
-        <p class="sub">Everything is open. Hardware: CERN-OHL-S-2.0. Code: MIT. Docs: CC BY 4.0. Every number here can be rebuilt from our files.</p></div>
+      <div class="head"><h2 id="files-h">Files and sources.</h2>
+        <p class="sub">The design files and simulations behind every number on this page. They're here for judges and partners to review. FANG is not open source: © 2026 Shaunak Buche and Vishesh Sood, all rights reserved.</p></div>
       <div class="row">
-        <a class="btn btn-yellow" href="https://github.com/shaunakbuche/fang">Open the repository</a>
+        <a class="btn btn-yellow" href="https://github.com/shaunakbuche/fang">See the files</a>
         <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/hardware">Circuit board</a>
         <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/mechanical">Cup CAD</a>
         <a class="btn" href="https://github.com/shaunakbuche/fang/tree/main/simulation">Simulations</a>

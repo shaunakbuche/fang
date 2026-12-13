@@ -30,26 +30,8 @@ os.makedirs(FIG, exist_ok=True)
 rng = np.random.default_rng(20261212)
 R = {}
 
-# ---------------------------------------------------------------- plot style (matches the website)
-BG, FG, MUTED, GRID = "#FFFCF2", "#0E1A40", "#4A5578", "#EDE6D3"
-GREEN, AMBER, RED, BLUE, VIOLET = "#1FB872", "#F5A300", "#FF4B3E", "#1E9BF0", "#7B5CFF"
-plt.rcParams.update({
-    "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG, "text.color": FG,
-    "axes.labelcolor": FG, "axes.edgecolor": FG, "axes.linewidth": 2.2, "xtick.color": FG, "ytick.color": FG,
-    "xtick.major.width": 1.6, "ytick.major.width": 1.6, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 1.0,
-    "font.size": 11.5, "axes.titleweight": "bold", "axes.titlesize": 14, "axes.titlecolor": FG, "legend.frameon": False,
-    "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 2.6,
-    "patch.edgecolor": FG, "patch.linewidth": 1.2,
-})
-
-
-def save(fig, name):
-    fig.savefig(os.path.join(FIG, name), dpi=160, bbox_inches="tight")
-    plt.close(fig)
-
-
-def tag(ax):
-    ax.figure.text(0.995, 0.005, "simulated", ha="right", va="bottom", fontsize=9, color=RED, fontweight="bold")
+# ---------------------------------------------------------------- figures live in plots.py (website style)
+import plots  # noqa: E402
 
 
 # ============================================================================
@@ -106,20 +88,8 @@ f_fuel = (band(S_fuel, F350), band(S_fuel, F380))
 R["optics_band_fractions"] = dict(trp_350=f_trp[0], trp_380=f_trp[1], fuel_350=f_fuel[0], fuel_380=f_fuel[1],
                                   trp_ratio_380_350=f_trp[1] / f_trp[0], fuel_ratio_380_350=f_fuel[1] / f_fuel[0])
 
-# spectra figure
-fig, ax = plt.subplots(figsize=(8.6, 4.2))
-ax.fill_between(lam, S_fuel / S_fuel.max(), color=AMBER, alpha=0.18, lw=0)
-ax.plot(lam, S_fuel / S_fuel.max(), color=AMBER, lw=2, label="Jet A aromatics (naphthalenes) in tank water")
-ax.fill_between(lam, S_trp / S_trp.max(), color=GREEN, alpha=0.15, lw=0)
-ax.plot(lam, S_trp / S_trp.max(), color=GREEN, lw=2, label="Bacterial tryptophan")
-for F, nm, col in ((F350, 350, VIOLET), (F380, 380, BLUE)):
-    ax.plot(lam, F / P["filt_T"], color=col, lw=1.2, ls="--")
-    ax.text(nm, 1.07, f"{nm} nm channel", color=col, ha="center", fontsize=9, family="DejaVu Sans Mono")
-ax.set_xlim(290, 450); ax.set_ylim(0, 1.15)
-ax.set_xlabel("emission wavelength (nm), excitation 280 nm"); ax.set_ylabel("normalised intensity")
-ax.set_title("Why FANG reads two colours")
-ax.legend(loc="upper right", fontsize=9, bbox_to_anchor=(1, 0.93))
-tag(ax); save(fig, "optics_spectra.png")
+plots.spectra(lam, S_fuel, S_trp, F350, F380, P["filt_T"],
+              f_trp[1] / f_trp[0], f_fuel[1] / f_fuel[0])
 
 # --------------------------------------------------- Monte Carlo photon budget and LOD
 N = 200_000
@@ -177,17 +147,7 @@ R["optics"] = dict(
     literature_anchor="Low-cost 280/350 nm TLF sensor: LOD 1.4e3 CFU/mL in drinking water (Sensors 2018, 18, 2210)",
 )
 
-fig, ax = plt.subplots(figsize=(8.6, 4.4))
-bins = np.logspace(1, 10, 120)
-for arr, col, lab in ((lod_elec, GREEN, "clean water (electronics limit)"),
-                      (lod_dual, BLUE, "Jet A water bottom, two-colour FANG"),
-                      (lod_single, RED, "Jet A water bottom, single colour")):
-    ax.hist(arr, bins=bins, color=col, alpha=0.55, label=f"{lab}: median {np.median(arr):.1e}")
-ax.axvline(1.4e3, color=MUTED, ls=":", lw=1)
-ax.text(1.5e3, ax.get_ylim()[1] * 0.92, "published low-cost\nTLF sensor, 1.4e3", color=MUTED, fontsize=8)
-ax.set_xscale("log"); ax.set_xlabel("limit of detection (bacterial cells per mL of tank water)")
-ax.set_ylabel("Monte Carlo runs"); ax.set_title("Limit of detection, 200,000 Monte Carlo designs")
-ax.legend(fontsize=9, loc="upper right"); tag(ax); save(fig, "optics_lod_montecarlo.png")
+plots.detection(lod_elec, lod_dual, lod_single)
 
 # ============================================================================
 # 2. IMPEDANCE
@@ -206,22 +166,16 @@ def z_cell(sigma, eps_r, cdl=None):
     return zb
 
 
-cases = [("free water, fresh (100 uS/cm)", 100e-4, 80, 2e-7, BLUE),
-         ("free water, salty/biofilm (2000 uS/cm)", 2000e-4, 80, 2e-7, GREEN),
-         ("Jet A with antistatic additive (300 pS/m)", 300e-12, 2.1, None, AMBER),
-         ("dry air gap", 1e-15, 1.0, None, MUTED)]
-fig, ax = plt.subplots(figsize=(8.6, 4.2))
+cases = [("free water, fresh (100 uS/cm)", 100e-4, 80, 2e-7),
+         ("free water, salty/biofilm (2000 uS/cm)", 2000e-4, 80, 2e-7),
+         ("Jet A with antistatic additive (300 pS/m)", 300e-12, 2.1, None),
+         ("dry air gap", 1e-15, 1.0, None)]
 zs = {}
-for lab, s, er, cdl, col in cases:
-    z = np.abs(z_cell(s, er, cdl)); zs[lab] = z
-    ax.loglog(f, z, color=col, lw=2, label=lab)
-ax.axhspan(1e3, 1e7, color=GREEN, alpha=0.05)
-ax.text(1.2e2, 1.4e3, "AD5933 range with 100 kOhm gain resistor (calibrated)", color=MUTED, fontsize=8)
-ax.set_xlabel("frequency (Hz)"); ax.set_ylabel("|Z| between electrodes (Ohm)")
-ax.set_title("Water vs fuel at the two 316L electrodes")
-ax.legend(fontsize=9, loc="lower left"); tag(ax); save(fig, "impedance_spectra.png")
+for lab, s_, er, cdl in cases:
+    zs[lab] = np.abs(z_cell(s_, er, cdl))
 i1k = np.argmin(np.abs(f - 1e3))
 sep = zs["Jet A with antistatic additive (300 pS/m)"][i1k] / zs["free water, fresh (100 uS/cm)"][i1k]
+plots.water_vs_fuel(float(zs[cases[0][0]][i1k]), float(zs[cases[1][0]][i1k]), float(zs[cases[2][0]][i1k]))
 # sump geometry: electrodes sit 13.6 mm from the sump axis on a cone (17 mm radius, 5 mm deep)
 r_e, R_s, D_s, r_w = 13.6, 17.0, 5.0, 10.6
 h_e = D_s * (r_e - r_w) / (R_s - r_w)                 # electrode tip height above window
@@ -271,25 +225,10 @@ R["growth"] = dict(fang_lod_conservative_cells_mL=lod_cons, biomass_factor="10-1
                    heavy_threshold=heavy, doubling_days="1-5 (log-uniform)",
                    caught_before_heavy=caught, days_from_onset_to_detection=lag, days_of_warning_before_heavy=warn,
                    note="Kits detect lower levels but only on the day they are used, plus ~4 days incubation.")
-fig, axs = plt.subplots(1, 2, figsize=(10.8, 4.3), gridspec_kw=dict(width_ratios=[1.2, 1]))
-ax = axs[0]
 tt = np.linspace(0, 60, 400)
 pop = Ncap / (1 + (Ncap / N0 - 1) * np.exp(-np.log(2) / 2.5 * tt))
-ax.semilogy(tt, pop, color=FG, lw=2)
 lr = float(np.median(lod_dual / np.exp(rng.uniform(np.log(10), np.log(100), lod_dual.size))))
-for y_, col, txt in ((lod_cons, MUTED, "FANG, conservative"), (lr, GREEN, "FANG, realistic biomass"),
-                     (heavy, RED, "heavy: tank cleaning, aircraft grounded")):
-    ax.axhline(y_, color=col, ls="--", lw=1); ax.text(1, y_ * 1.5, txt, color=col, fontsize=9)
-ax.set_xlabel("days after contamination starts (doubling time 2.5 days)"); ax.set_ylabel("cells per mL of tank water")
-ax.set_title("One contamination event"); tag(ax)
-ax = axs[1]
-names = list(res.keys()); vals = [caught[n] * 100 for n in names]
-bars = ax.barh(names, vals, color=[MUTED, AMBER, "#4f6b5e", GREEN])
-for b_, v in zip(bars, vals):
-    ax.text(v + 1, b_.get_y() + b_.get_height() / 2, f"{v:.0f}%", va="center", color=FG)
-ax.set_xlim(0, 112); ax.set_xlabel("contaminations caught before 'heavy' (%)")
-ax.set_title(f"{trials:,} simulated contaminations"); ax.grid(axis="y", visible=False); tag(ax)
-fig.tight_layout(); save(fig, "growth_early_warning.png")
+plots.early_warning(tt, pop, lr, lod_cons, heavy, caught, trials)
 
 # ============================================================================
 # 4. POWER
@@ -311,16 +250,7 @@ standby_days = cap_J / (I_sleep * V) / 86400
 per_day = 6
 R["power"] = dict(energy_per_test_J=E_tot, breakdown_J=E_test, tests_per_charge=tests,
                   standby_days=standby_days, days_per_charge_at_6_tests_per_day=1 / (per_day / tests + 86400 * I_sleep * V / cap_J))
-fig, ax = plt.subplots(figsize=(8.6, 3.4))
-left = 0
-cols = [VIOLET, GREEN, BLUE, AMBER, MUTED]
-for (k, v), col in zip(E_test.items(), cols):
-    ax.barh([0], [v], left=left, color=col); ax.text(left + v / 2, 0.42, f"{v:.1f} J", ha="center", color=col, fontsize=9)
-    left += v
-ax.set_yticks([]); ax.set_xlabel("energy per 60-second test (J)")
-ax.set_title(f"{E_tot:.0f} J per test -> {tests:.0f} tests per charge, {standby_days:.0f} days standby")
-ax.legend(list(E_test.keys()), fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.35), ncol=2)
-ax.set_ylim(-0.6, 0.8); tag(ax); save(fig, "power_budget.png")
+plots.power(E_test, tests, standby_days)
 
 # ============================================================================
 # 5. NETWORK: which fuel source is contaminated?
@@ -351,14 +281,7 @@ for rr in range(runs):
 R["network"] = dict(sources=n_src, aircraft=n_air, p_positive_from_bad_source=p_pos_bad, false_positive=p_pos_good,
                     days_to_99pct_identification=pct(np.array(needed)),
                     identified_within_7_days=float(np.mean(np.array(needed) <= 7)))
-fig, ax = plt.subplots(figsize=(8.6, 4.0))
-for j in range(n_src):
-    ax.plot(np.arange(1, n_days + 1), post_example[:, j], lw=2.2 if j == bad else 1.2,
-            color=RED if j == bad else MUTED, alpha=1 if j == bad else 0.7,
-            label="contaminated truck" if j == bad else ("clean trucks" if j == 0 else None))
-ax.set_xlabel("days of FANG readings across a 40-aircraft base"); ax.set_ylabel("probability it's this source")
-ax.set_title("FANG Network: tracing contamination to the fuel truck"); ax.set_xlim(1, 15)
-ax.legend(fontsize=9); tag(ax); save(fig, "network_source_tracing.png")
+plots.network(post_example, bad)
 
 # ============================================================================
 # 6. ECONOMICS (same assumptions as the Lean Canvas)
@@ -398,15 +321,7 @@ if os.path.exists(os.path.join(SP, "tia_ac.txt")):
                         tia_input_noise_fA_per_rtHz_at_1kHz=n1k / z1k * 1e15,
                         led_current_mA=i_ss, led_rise_10_90_us=(t90 - t10) * 1e6, led_overshoot_pct=over,
                         led_settling_1pct_us=settle * 1e6)
-    fig, axs = plt.subplots(1, 3, figsize=(12.6, 3.7))
-    ax = axs[0]; ax.loglog(fz, zt, color=GREEN, lw=2); ax.set_xlim(1, 1e5)
-    ax.set_xlabel("Hz"); ax.set_ylabel("transimpedance (V/A)"); ax.set_title(f"TIA: 100 MV/A, -3 dB at {bw/1e3:.1f} kHz")
-    ax.axvline(1e3, color=MUTED, ls=":"); ax.text(1.1e3, zt[0] * 0.3, "1 kHz lock-in", color=MUTED, fontsize=8); tag(ax)
-    ax = axs[1]; ax.loglog(nz[:, 0], nz[:, 1] / np.interp(nz[:, 0], fz, zt) * 1e15, color=BLUE, lw=2)
-    ax.set_xlabel("Hz"); ax.set_ylabel("input noise (fA/rtHz)"); ax.set_title(f"{n1k / z1k * 1e15:.1f} fA/rtHz at 1 kHz"); tag(ax)
-    ax = axs[2]; ax.plot(t * 1e3, il, color=VIOLET, lw=1.6); ax.set_xlabel("ms"); ax.set_ylabel("LED current (mA)")
-    ax.set_title(f"LED: {i_ss:.1f} mA, rise {(t90 - t10) * 1e6:.0f} us, overshoot {over:.1f}%"); tag(ax)
-    fig.tight_layout(); save(fig, "circuit_spice.png")
+    plots.circuits(fz, zt, t * 1e3, il, i_ss, settle * 1e6)
     print("circuit", {k: round(v, 3) for k, v in R["circuit"].items()})
 
 json.dump(R, open(os.path.join(HERE, "results.json"), "w"), indent=1, default=float)
