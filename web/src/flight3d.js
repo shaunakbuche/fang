@@ -129,7 +129,7 @@ export class FlightView {
     this.camera = new THREE.PerspectiveCamera(50, 1, 1, 70000); this.camera.rotation.order = 'YXZ';
     this.uniforms = { uScale: { value: 600 }, uTime: { value: 0 } };
     this.build();
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 });
     this.composer = new EffectComposer(R, rt);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.5, 0.55);
@@ -238,9 +238,9 @@ export class FlightView {
     this.land = [-1.6, 1.6].map(off => { const sp = new THREE.SpotLight('#FFF4E0', 0, 900, .3, .65, 2); sp.userData.off = off; S.add(sp, sp.target); return sp; });
   }
   resize(w, h) {
-    const dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1 : 1.25);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1, 1600 / Math.max(w, 1));   // the bloom hides the lower resolution
     this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); this.composer.setPixelRatio(dpr); this.composer.setSize(w, h);
-    this.bloom.resolution.set(w / 2, h / 2);
+    this.bloom.resolution.set(w / 3, h / 3);
     this.camera.aspect = w / h; this.camera.fov = w / h < .9 ? 64 : 50;
     this.camera.setViewOffset(w, h, w * (.5 - .31), h * (.5 - .4), w, h);       // captain's seat: look-ahead point at 31% across, 40% down
     this.camera.updateProjectionMatrix();
