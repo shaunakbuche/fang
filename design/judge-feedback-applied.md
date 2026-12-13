@@ -9,7 +9,7 @@ Source: the Conrad judges' written feedback on our 2025–26 entry (Innovation S
 | A blind spot nobody else had solved | The 364 days between yearly fuel tests | Site: The problem; Brief Q3 |
 | The integration is the innovation, not one new sensor | Two-colour UV + water pins + the cup pilots already use + the network | Site: How FANG fixes it; Brief Q4 |
 | Low cost, no consumables, easy upkeep, works without good infrastructure | $0.34 a test, no kits, self-check every test, answer needs no signal | Site: Built for a busy ramp |
-| Partnerships with Emory and Georgia Tech | Help from Georgia Tech and Emory for build and bench tests | Site: Team, Roadmap; Brief Q2, Q5 |
+| Partnerships | Build at Georgia Tech's Hive, bench tests through Georgia Tech Aerospace Engineering, field trial at Gwinnett County Airport from May 2027 | Site: Team, Roadmap; Brief Q2, Q5 |
 | A mature regulatory roadmap | Path to selling: ground equipment, ASTM D7978/D8070 bench tests, spark safety (IECEx / UL 913), UV safety (IEC 62471) | Site: Built for a busy ramp; Brief Q5 |
 | Built on existing technology, no breakthrough needed | Every part is sold today | Site: Built for a busy ramp |
 | Showed how it works from start to finish | Scroll story: drain, settle, read, answer; clickable 3D cup | Site: story, explorer |
