@@ -756,6 +756,7 @@ main > section.gatwick { position: relative; height: 380vh; padding: 0; }
 .g-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--white); background: #03050C; }
 .fp-shake { position: absolute; inset: -8px; will-change: transform; }
 .fp-view { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); display: block; }
+.fp-film { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; display: block; }
 .fp-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(255, 40, 30, .38) 100%); }
 .warn .fp-flash { animation: redwash 1.1s ease-in-out infinite; }
 @keyframes redwash { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }

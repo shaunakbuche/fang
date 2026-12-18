@@ -212,7 +212,7 @@ export class FlightView {
       const x = LON.x + 1200 + r() * 2600 - 1300, z = LON.z + 2200 + (r() - .5) * 2400;
       add(x, 60 + r() * 190, z, C.red, 1.9, r(), r() < .5 ? 1 : 0);
     }
-    towns.push({ x: LON.x, z: LON.z, r: 13500, d: 1.25 });                             // its glow on the ground and the clouds
+    towns.push({ x: LON.x, z: LON.z, r: 13500, d: .62 });                             // its glow on the ground and the clouds
     for (const rd of roads) { const n = Math.hypot(rd.dx, rd.dz); rd.dx /= n; rd.dz /= n;
       if (rd.lit) for (let s = 0; s < rd.len; s += 40) for (const sd of [-14, 14]) { const x = rd.x + rd.dx * s - rd.dz * sd, z = rd.z + rd.dz * s + rd.dx * sd; if (Math.abs(x) < 900 && z < 1000 && z > -4200) continue; add(x, 10, z, C.sodium, 2.6, r()); } }
     this.roads = roads; this.towns = towns;
@@ -235,7 +235,7 @@ export class FlightView {
     // ground: dark land with the towns' glow painted in
     const EXT = 92000;
     const glow = glowTexture(towns, roads, 1024, EXT);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(EXT, EXT), new THREE.MeshStandardMaterial({ color: '#0C0E12', roughness: 1, emissive: new THREE.Color('#FFA866'), emissiveMap: glow, emissiveIntensity: .3 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(EXT, EXT), new THREE.MeshStandardMaterial({ color: '#0C0E12', roughness: 1, emissive: new THREE.Color('#FFA866'), emissiveMap: glow, emissiveIntensity: .2 }));
     ground.rotation.x = -Math.PI / 2; S.add(ground);
     const rw = new THREE.Mesh(new THREE.PlaneGeometry(45, 3300), new THREE.MeshStandardMaterial({ map: runwayTexture(), roughness: .82, metalness: 0 }));
     rw.rotation.x = -Math.PI / 2; rw.position.set(0, .05, -1650); S.add(rw);

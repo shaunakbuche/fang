@@ -100,9 +100,23 @@ const gSec = $('#top'), gStage = $('#gStage'), gBeats = $$('.g-beats li'), gTick
 const gClock = $('#gClock'), fpShake = $('#fpShake'), gScroll = $('.g-scroll'), fpDus = $('#fpDus');
 const displays = new Displays(fpDus, track());
 const skyEl = $('#sky'), night = $('#night');
-// the outside: WebGL (bloom, haze, lit runway), or the 2D light renderer if WebGL is unavailable
+// the outside, best first: the baked footage (film-quality frames, scrubbed by scroll),
+// else WebGL (bloom, haze, lit runway), else the 2D light renderer
 let flight = null, cockpit;
 try { flight = new FlightView($('#fpView')); cockpit = new Cockpit(null); } catch (e) { flight = null; cockpit = new Cockpit($('#fpView')); }
+const film = $('#fpFilm');
+let filmOn = false, filmT = -1;
+const saveData = navigator.connection && navigator.connection.saveData;
+if (film && !saveData) {
+  const tryFilm = () => {
+    if (filmOn || !isFinite(film.duration) || film.duration <= 0) return;
+    filmOn = true; film.hidden = false; $('#fpView').style.visibility = 'hidden';
+    film.currentTime = film.duration - 0.05;                  // warm the tail of the file for seeks
+    filmT = -1; lastP = -1;                                   // then the scroll sets the real frame
+  };
+  film.addEventListener('canplaythrough', tryFilm, { once: true });
+  film.load();
+}
 const BEAT_AT = [0, .23, .4, .55, .8], ANSWER_AT = .94;   // takeoff, surge, MAYDAY, the cause, landing
 const hudTxt = ['', '', ''];
 let idleTick = 0, gBeat = 0, nightOp = -1, gWasLive = true, gAns = false, gFly = false, gWarn = false, lastP = -1, lastT = 0, lastBank = 0;
@@ -133,7 +147,10 @@ function gatwick(r, time) {
   if (!busy && !(flight && (idleTick = (idleTick + 1) % 3) === 0)) return;   // idle: the 3D view still runs its traffic at 20 fps
   lastP = p;
   const s = cockpit.state(p, dt);
-  if (flight) flight.render(s, p, time); else cockpit.render(p, time, s);
+  if (filmOn) {
+    const want = p * (film.duration - 1 / 24);
+    if (Math.abs(want - filmT) > 1 / 48) { filmT = want; film.currentTime = want; }
+  } else if (flight) flight.render(s, p, time); else cockpit.render(p, time, s);
   // instruments: the clock on the glareshield; PFD, ND and engine display on the panel
   displays.render(p, time, s);
   const clk = '00:' + String(Math.round(9 + 11 * Math.min(1, p / TOUCHDOWN))).padStart(2, '0');
