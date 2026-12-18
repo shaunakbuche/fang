@@ -17,7 +17,7 @@ By Shaunak Buche and Vishesh Sood.
 | [`hardware/`](hardware) | KiCad 7 schematic + PCB for the rev A main board, generated from one Python design file. Gerbers, drill, BOM, pick-and-place, STEP, renders, DRC report | **Schematic verified (331/331 pins), PCB routed, DRC 0 violations, 0 unconnected** |
 | [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
-| [`firmware/`](firmware) | Portable C measurement core + ESP-IDF application for the ESP32-S3 | Core **21/21 host unit tests pass**; ESP32 build not yet run |
+| [`firmware/`](firmware) | Portable C measurement core + record/history code + ESP-IDF application for the ESP32-S3, with the Bluetooth link to the app | Core **21/21** and record **15/15** host tests pass; **builds clean** with ESP-IDF 5.3 for the ESP32-S3 (622 KB image, 41% of the app partition free) |
 | [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |

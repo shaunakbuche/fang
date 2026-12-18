@@ -25,7 +25,7 @@ export const HOTSPOTS = [
     text: 'A small computer with Bluetooth. It turns very faint glows into numbers and decides the answer.' },
   { part: 'battery_500mAh', at: [-6, -17.5, -4], n: [0.4, -0.2, 0.9], need: 'exploded', title: 'Battery',
     text: 'About 250 tests per charge. It sleeps for 260 days between uses. Charges over USB-C.' },
-  { part: 'light_pipe', at: [33, -5.2, -23.4], n: [0.82, 0, -0.57], title: 'One light',
+  { part: 'light_pipe', at: [33, -2.8, -23.4], n: [0.82, 0, -0.57], title: 'One light',
     text: 'Green, yellow or red. No screen, no menus. Easy to read with gloves on, in the rain.' },
 ];
 

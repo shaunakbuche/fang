@@ -1,0 +1,23 @@
+{
+ "collisions": [],
+ "clearances": {
+  "TO-5 can top (max tolerance) to 350 nm filter, mm": 0.4,
+  "TO-18 can top (max tolerance) to 380 nm filter, mm": 0.9,
+  "wall, LED port to 350 nm filter seat, mm": 1.0,
+  "wall, LED port to 380 nm filter seat, mm": 0.85,
+  "350 nm filter overlaps the photodiode window by, mm": 2.3,
+  "380 nm filter overlaps the photodiode window by, mm": 2.1,
+  "350 nm photodiode window inside the optical port, %": 100.0,
+  "380 nm photodiode window inside the optical port, %": 89.3,
+  "electrode tip to J3 pad (spring contact working height), mm": 5.3,
+  "electrodes vs J3 pad centres (0, 13.6) and (6, 13.6), mm": 0.0,
+  "bench bottom to board top, mm": 0.1,
+  "bench relief pockets cut": 13,
+  "light pipe bottom to status LED top, mm": 0.3,
+  "TEST button at rest: overlap with switch actuator, mm3": 0.0,
+  "TEST button pushed 2 mm: overlap with switch actuator, mm3 (should be > 0)": 0.479,
+  "TEST button pushed 2 mm: overlap with switch body, mm3 (should be 0)": 0.0,
+  "relief pockets that open into a photodiode bore": 0
+ },
+ "stray_light_paths": []
+}

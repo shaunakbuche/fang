@@ -12,14 +12,14 @@
   "color": "#1d1f1e",
   "explode_z": 16,
   "note": "Cone + sump funnels water and biomass onto the window",
-  "volume_cm3": 58.48,
-  "mass_g": 82.5
+  "volume_cm3": 57.92,
+  "mass_g": 81.7
  },
  "fused_silica_window": {
   "material": "fused silica",
   "color": "#e8f6ff",
   "explode_z": 12,
-  "note": "UV-grade JGS1, 20 x 1.5 mm",
+  "note": "UV-grade JGS1, 20 x 1.5 mm, flush with the sump floor",
   "volume_cm3": 0.47,
   "mass_g": 1.0
  },
@@ -27,15 +27,15 @@
   "material": "FKM (Viton)",
   "color": "#3a2a24",
   "explode_z": 8,
-  "note": "Seals the window, fuel-rated FKM",
-  "volume_cm3": 0.07,
+  "note": "FKM window gasket, die-cut 20 x 17.6 x 0.8 mm; a fuel-resistant adhesive fillet holds the window on it",
+  "volume_cm3": 0.04,
   "mass_g": 0.1
  },
  "electrodes_316L": {
   "material": "316L stainless",
   "color": "#b9bec2",
   "explode_z": 10,
-  "note": "Impedance electrodes, 6 mm apart",
+  "note": "Impedance electrodes, 1.5 x 9.2 mm, 6 mm apart; spring contacts on the board press on their ends",
   "volume_cm3": 0.03,
   "mass_g": 0.3
  },
@@ -43,17 +43,17 @@
   "material": "FKM (Viton)",
   "color": "#3a2a24",
   "explode_z": 26,
-  "note": "Chamber-to-floor seal",
-  "volume_cm3": 0.62,
-  "mass_g": 1.2
+  "note": "AS568-041 FKM O-ring in the spigot groove (shown compressed)",
+  "volume_cm3": 0.58,
+  "mass_g": 1.1
  },
  "optical_bench": {
   "material": "acetal (POM)",
   "color": "#111312",
   "explode_z": -2,
-  "note": "Holds both filters; baffles stop direct LED light reaching the photodiodes",
-  "volume_cm3": 0.67,
-  "mass_g": 0.9
+  "note": "Light-tight pockets: LED port, two stepped photodiode bores under the filters, reference channel",
+  "volume_cm3": 1.65,
+  "mass_g": 2.3
  },
  "bandpass_filter_350nm": {
   "material": "bandpass filter (glass)",
@@ -76,7 +76,7 @@
   "color": "#1d1f1e",
   "explode_z": -16,
   "note": "Houses board + battery; USB-C, TEST button, light pipe",
-  "volume_cm3": 15.67,
+  "volume_cm3": 15.65,
   "mass_g": 22.1
  },
  "fang_pcb_placeholder": {
@@ -99,8 +99,8 @@
   "material": "acetal (POM)",
   "color": "#e8b34a",
   "explode_z": -12,
-  "note": "Glove-friendly TEST button",
-  "volume_cm3": 0.08,
+  "note": "Glove-friendly TEST button; ramped plunger presses the switch",
+  "volume_cm3": 0.09,
   "mass_g": 0.1
  },
  "light_pipe": {
@@ -124,8 +124,8 @@
   "color": "#1d1f1e",
   "explode_z": 40,
   "note": "Clamps to the chamber; carries the drain probe",
-  "volume_cm3": 2.49,
-  "mass_g": 3.5
+  "volume_cm3": 2.42,
+  "mass_g": 3.4
  },
  "drain_probe": {
   "material": "brass",
@@ -137,9 +137,102 @@
  },
  "_envelope_mm": {
   "x": 100.0,
-  "y": 80.2,
+  "y": 80.1,
   "z": 112.1
  },
- "_total_mass_g": 219.4,
- "_chamber_volume_mL": 271.0
+ "_total_mass_g": 219.8,
+ "_chamber_volume_mL": 271.0,
+ "_bench_reliefs": [
+  [
+   -4.1,
+   -3.3,
+   -9.22,
+   -7.62,
+   -6.0
+  ],
+  [
+   -6.26,
+   -5.46,
+   4.7,
+   6.3,
+   -6.0
+  ],
+  [
+   5.56,
+   8.76,
+   -11.85,
+   -10.25,
+   -5.9
+  ],
+  [
+   13.93,
+   19.93,
+   7.95,
+   12.85,
+   -4.7
+  ],
+  [
+   -5.99,
+   -5.19,
+   -6.95,
+   -5.35,
+   -6.0
+  ],
+  [
+   12.55,
+   17.45,
+   -8.5,
+   -2.5,
+   -4.7
+  ],
+  [
+   -4.33,
+   -3.53,
+   -12.91,
+   -11.31,
+   -6.0
+  ],
+  [
+   13.55,
+   18.45,
+   -0.5,
+   5.5,
+   -4.7
+  ],
+  [
+   -1.65,
+   -0.05,
+   -11.23,
+   -10.43,
+   -5.65
+  ],
+  [
+   -6.23,
+   -5.43,
+   -11.24,
+   -9.64,
+   -6.0
+  ],
+  [
+   1.82,
+   3.42,
+   -11.05,
+   -10.25,
+   -6.0
+  ],
+  [
+   10.62,
+   11.42,
+   -7.94,
+   -6.34,
+   -5.65
+  ],
+  [
+   -0.35,
+   0.9,
+   -15.09,
+   -13.09,
+   -5.2
+  ]
+ ]
 }
