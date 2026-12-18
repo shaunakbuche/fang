@@ -162,7 +162,10 @@ function gatwick(r, time) {
     const fly = sp > .025;
     if (fly !== gFly) { gFly = fly; gStage.classList.toggle('flying', fly); }
     let b = 0; for (let i = 0; i < BEAT_AT.length; i++) if (sp >= BEAT_AT[i]) b = i;
-    if (b !== gBeat) { gBeats[gBeat].classList.remove('is-on'); gBeats[b].classList.add('is-on'); gBeat = b; }
+    if (b !== gBeat) {
+      gBeats[gBeat].classList.remove('is-on'); gBeats[b].classList.add('is-on'); gBeat = b;
+      gBeats.forEach((el, i) => el.classList.toggle('was', i < b));   // the transcript keeps what was already said
+    }
     const ans = sp >= ANSWER_AT;
     if (ans !== gAns) { gAns = ans; gStage.classList.toggle('is-answer', ans); }
     const tick = ans ? 5 : b;

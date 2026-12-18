@@ -781,19 +781,20 @@ main > section.gatwick { position: relative; height: 380vh; padding: 0; }
 .fp-dim { position: absolute; inset: 0; background: rgba(3, 5, 12, .78); opacity: 0; pointer-events: none; transition: opacity .6s; }
 .is-answer .fp-dim { opacity: 1; }
 
-.g-copy, .g-answer { position: absolute; z-index: 2; left: 50%; text-align: center; }
-.g-copy { top: calc(var(--nav-h) + 5.5vh); width: min(1100px, 82vw); transform: translateX(-50%); transition: opacity .45s, transform .55s var(--ease-pop), visibility 0s; }
-.g-copy::before { content: ""; position: absolute; left: -10%; right: -10%; top: -30%; bottom: -40%; z-index: -1; background: radial-gradient(closest-side, rgba(3, 5, 12, .55), transparent); pointer-events: none; }
+.g-copy, .g-answer { position: absolute; z-index: 2; }
+.g-answer { left: 50%; text-align: center; }
+.g-copy { left: clamp(26px, 6vw, 110px); top: calc(var(--nav-h) + 5vh); width: min(620px, 46vw); text-align: left; transition: opacity .45s, transform .55s var(--ease-pop), visibility 0s; }
+.g-copy::before { content: ""; position: absolute; left: -18%; right: -14%; top: -24%; bottom: -16%; z-index: -1; background: radial-gradient(closest-side, rgba(3, 5, 12, .5), transparent); pointer-events: none; }
 .g-place { font: 500 clamp(14px, 1.15vw, 17px)/1.2 var(--body); color: rgba(255, 254, 249, .75); margin: 0 0 clamp(10px, 1.6vh, 18px); }
-.g-copy h1 { font: 900 clamp(52px, min(8.6vw, 13vh), 138px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.004em; color: var(--white); transition: opacity .4s, transform .5s var(--ease-pop); }
+.g-copy h1 { font: 900 clamp(44px, min(6vw, 11vh), 104px)/.88 var(--display); text-transform: uppercase; letter-spacing: -.004em; color: var(--white); transition: opacity .4s, transform .5s var(--ease-pop); }
 .g-copy h1 span { display: block; }
 .flying .g-copy h1 { opacity: 0; transform: translateY(-14px); position: absolute; left: 0; right: 0; pointer-events: none; }
-.g-ticks { list-style: none; padding: 0; margin: clamp(16px, 2.6vh, 28px) 0 clamp(10px, 1.6vh, 16px); display: flex; justify-content: center; gap: 6px; }
-.g-ticks li { width: 26px; height: 3px; border-radius: 2px; background: rgba(255, 254, 249, .22); transition: background-color .3s; }
-.g-ticks li.on { background: var(--yellow); }
-.g-beats { list-style: none; padding: 0; margin: 0 auto; position: relative; min-height: 4.4em; max-width: 32em; }
-.g-beats li { position: absolute; inset: 0 0 auto; font: 500 clamp(17px, min(1.6vw, 2.6vh), 24px)/1.4 var(--body); text-shadow: 0 1px 12px rgba(0, 0, 0, .9); opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .45s var(--ease-pop); }
+.g-beats { list-style: none; padding: 0; margin: clamp(20px, 3.4vh, 34px) 0 0; max-width: 30em; }
+.g-beats li { display: grid; grid-template-columns: 5.4em 1fr; gap: 10px; margin-bottom: clamp(8px, 1.4vh, 13px); font: 500 clamp(14.5px, min(1.15vw, 2.1vh), 17px)/1.45 var(--body); text-shadow: 0 1px 10px rgba(0, 0, 0, .9); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .45s var(--ease-pop); }
+.g-beats li b { font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.g-beats li.g-why b { font-size: .78em; line-height: 1.9; text-transform: uppercase; }
 .g-beats li.is-on { opacity: 1; transform: none; }
+.g-beats li.was { opacity: .38; transform: none; }
 .g-beats .cite { color: var(--ink); text-shadow: none; }
 .g-answer { top: calc(var(--nav-h) + 6vh); width: min(1000px, 90vw); transform: translate(-50%, 28px); opacity: 0; visibility: hidden; transition: opacity .35s, transform .45s, visibility 0s .45s; }
 .is-answer .g-copy { opacity: 0; transform: translate(-50%, -28px); visibility: hidden; transition: opacity .35s, transform .45s, visibility 0s .45s; }
@@ -807,7 +808,8 @@ main > section.gatwick { position: relative; height: 380vh; padding: 0; }
 .g-stats b { display: block; font: 400 clamp(34px, 3.8vw, 58px)/1 var(--display); color: var(--yellow); }
 .g-stats span { display: block; margin: 6px auto 0; max-width: 15ch; font-size: clamp(13px, 1vw, 15px); line-height: 1.3; color: rgba(255, 254, 249, .75); }
 .g-answer .cta { justify-content: center; margin-top: clamp(22px, 3.6vh, 34px); }
-.g-scroll { position: absolute; z-index: 2; left: 50%; top: 58%; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(3, 5, 12, .6); border: 1px solid rgba(255, 254, 249, .3); font: 700 14px/1 var(--body); transition: opacity .3s; }
+.g-scroll { position: absolute; z-index: 2; left: clamp(26px, 6vw, 110px); bottom: 34.5%; margin: 0; max-width: 340px; font: 700 15px/1.45 var(--body); text-shadow: 0 1px 10px rgba(0, 0, 0, .95); transition: opacity .3s; }
+.g-scroll span { display: block; font-weight: 500; color: rgba(255, 254, 249, .8); }
 @media (prefers-reduced-motion: reduce) {
   main > section.gatwick { height: auto; }
   .g-stage { position: relative; height: auto; min-height: 100vh; padding: calc(var(--nav-h) + 60px) 0 60px; }
@@ -973,8 +975,8 @@ details.src .sources { margin-top: 18px; }
 .person ul.xp li { position: relative; padding-right: 14px; margin-right: 12px; }
 .person ul.xp li:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--ink); opacity: .5; }
 /* skip the flight */
-.g-skip { position: absolute; z-index: 3; right: 16vw; bottom: calc(30% + 14px); padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 254, 249, .45); background: rgba(3, 5, 12, .55); color: var(--white); font: 700 14px/1 var(--body); cursor: pointer; transition: opacity .3s, background-color .15s; }
-.g-skip:hover { background: rgba(255, 254, 249, .14); }
+.g-skip { position: absolute; z-index: 3; right: clamp(24px, 6vw, 110px); bottom: calc(30% + 16px); padding: 4px 2px; border: 0; background: none; color: rgba(255, 254, 249, .85); font: 700 14px/1 var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); transition: opacity .3s, color .15s; }
+.g-skip:hover { color: var(--white); }
 .is-answer .g-skip { opacity: 0; pointer-events: none; }
 @media (max-width: 700px) { .g-skip { right: 16px; bottom: calc(30% + 12px); font-size: 13px; padding: 8px 12px; } }
 @media (prefers-reduced-motion: reduce) { .g-skip { display: none; } }
@@ -1085,10 +1087,10 @@ main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1
 @media (max-width: 520px) { .built-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* the first screen says what FANG is */
-.g-scroll { display: grid; gap: 4px; text-align: center; width: max-content; max-width: min(90vw, 480px); padding: 12px 18px; border-radius: 16px; font: 500 14px/1.35 var(--body); }
+.g-scroll { display: grid; gap: 5px; font: 500 14px/1.4 var(--body); }
 .g-scroll b { font: 400 clamp(18px, 1.6vw, 22px)/1.15 var(--display); color: var(--white); }
 .g-scroll span { color: rgba(255, 254, 249, .82); }
-@media (max-width: 700px) { .g-scroll { top: 47%; } }
+@media (max-width: 700px) { .g-scroll { bottom: 36%; max-width: 72vw; } }
 
 /* what microbes cost an airline today (problem section) */
 .cost-now { margin: clamp(26px, 3vw, 40px) 0 clamp(34px, 4vw, 56px); padding: clamp(20px, 2.6vw, 34px); }
