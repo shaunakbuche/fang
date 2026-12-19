@@ -6,6 +6,12 @@
 
 Website: **https://shaunakbuche.github.io/fang/**
 
+<p align="center">
+  <img src="paper/ieee/figs/cup.png" alt="Exploded CAD render of the FANG cup: clear cup, sump with window, sensor board and base" width="360">
+  <img src="hardware/outputs/fang-pcb-top-green-1k.png" alt="Render of the 70 mm round FANG main board, top side" width="360">
+</p>
+<p align="center"><sub>Left: exploded render of the cup from the CadQuery model. Right: render of the rev A main board. Both are generated from the files in this repo.</sub></p>
+
 Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, yellow or red.
 
 By Shaunak Buche and Vishesh Sood.
@@ -40,6 +46,11 @@ By Shaunak Buche and Vishesh Sood.
 | FANG Network | contaminated fuel source found in a median 5 days (40-aircraft base) | simulation |
 | Prototype BOM | $525 (two catalogue optical filters are $325 of it) | `hardware/outputs/cost_summary.json` |
 | Volume parts / COGS | $107 / $133 at 1k units → 73% margin at $499; cost-down target $75 parts | cost model |
+
+<p align="center">
+  <img src="simulation/figures/optics_lod_montecarlo.png" alt="Simulated limit of detection from the Monte Carlo optics model" width="640">
+</p>
+<p align="center"><sub>Simulated limit of detection (Monte Carlo optics model). Simulated, pending bench tests.</sub></p>
 
 The biggest open question is how much tryptophan-like fluorescence a real tank biofilm carries per colony. Conservative (free bacteria only), FANG sees growth late; with fungal and biofilm biomass at 10–100× more protein per colony, it catches 86% of contaminations before "heavy". The first bench tests measure exactly this. See [`design/validation-report.md`](design/validation-report.md).
 
