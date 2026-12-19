@@ -1,3 +1,0 @@
--r requirements.txt
-cadquery==2.8.0
-matplotlib>=3.8,<4

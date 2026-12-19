@@ -1,9 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-work/
-generated/
-.DS_Store
-.mpl-cache/
-.pytest_cache/

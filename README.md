@@ -21,7 +21,6 @@ By Shaunak Buche and Vishesh Sood.
 | [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
-| [`skills/`](skills) | 800 MIT/Apache-licensed agent skills collected for PCB, firmware, CAD, simulation, web and business work | Reference |
 
 ## Headline numbers
 

@@ -1,9 +1,0 @@
-{
-  "tools": {
-    "probe_rs": "probe-rs",
-    "gdb": "arm-none-eabi-gdb"
-  },
-  "probe-rs": {
-    "gdb_port": 3333
-  }
-}
