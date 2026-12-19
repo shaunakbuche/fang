@@ -1,0 +1,17 @@
+name: firmware tests
+on:
+  push:
+    branches: [main]
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measurement core (21 tests)
+        working-directory: firmware/core
+        run: cc -O2 -std=c99 -Wall -Wextra -Werror fang_core.c test_fang_core.c -lm -o core_tests && ./core_tests
+      - name: Record and history (15 tests)
+        working-directory: firmware/core
+        run: cc -O2 -std=c99 -Wall -Wextra -Werror fang_core.c fang_record.c test_fang_record.c -lm -o record_tests && ./record_tests

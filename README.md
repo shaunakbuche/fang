@@ -2,6 +2,8 @@
 
 **A smart fuel-tester cup that checks aircraft fuel for microbial contamination in 60 seconds, every flight day, with no consumables.**
 
+[![firmware tests](https://github.com/shaunakbuche/fang/actions/workflows/firmware.yml/badge.svg)](https://github.com/shaunakbuche/fang/actions/workflows/firmware.yml)
+
 Website: **https://shaunakbuche.github.io/fang/**
 
 Pilots already drain fuel into a clear cup before every flight to look for water. FANG *is* that cup, and it answers the question the cup never could: is something growing in my fuel? Water sinks into a sump with a fused-silica window. A 280 nm UV LED makes the tryptophan in bacteria and fungi glow, and two photodiodes read that glow in two colours (350 nm and 380 nm) so the naphthalene glow of jet fuel can be subtracted. Two stainless electrodes measure free water. One light gives the answer: green, yellow or red.
