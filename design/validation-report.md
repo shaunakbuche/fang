@@ -20,8 +20,9 @@ Every number here comes from `simulation/fang_sim.py`, `simulation/spice/*.cir`,
 | Result | Median (5–95%) |
 |---|---|
 | 350 nm signal from 10⁴ cells/mL | 60 fA (32–105) |
-| Noise (20 s lock-in) | 2.3 fA rms |
-| **LOD, clean water** | **2.1×10³ cells/mL (1,200–3,900), 6 s lock-in reads as in firmware** |
+| Noise (8.5 s lock-in, 500 Hz chop; the amplifiers pass 81% of the signal) | 4.3 fA rms |
+| **LOD, clean water** | **2.1×10³ cells/mL (1,200–4,000), rev B read plan as in firmware** |
+| The same with rev A timing (1 kHz chop passes 62%, 6 s reads) | 3.3×10³ cells/mL |
 | LOD with Jet A naphthalenes (0.1–2 mg/L), single colour | 1.3×10⁸ (3.0×10⁷–5.2×10⁸) |
 | **LOD with Jet A, two-colour unmixing** | **6.7×10⁶ (1.6×10⁶–2.8×10⁷)**, 19× better |
 
@@ -50,15 +51,16 @@ Logistic growth from 10 cells/mL with doubling times of 1–5 days (log-uniform)
 
 ## 4. Free-water impedance (SIMULATED)
 
-Two 1.5 mm 316L pins, 6 mm apart, 2 mm wetted. The cell constant is 328 m⁻¹ (parallel-cylinder formula), with a double-layer constant-phase element for water.
+Rev B: two 1.5 mm 316L rods, 6 mm apart, each bent to an L. The feet lie on the sump floor in a well at window level, 5.1 mm long, with their tips on the rim of the window. The cell constant is 258 m⁻¹ (parallel-cylinder formula, doubled because rods on an insulating floor conduct through the half-space above them), with a double-layer constant-phase element for water.
 
 | Medium | |Z| at 1 kHz |
 |---|---|
-| Fresh free water (100 µS/cm) | 35 kΩ |
-| Salty / biofilm water (2,000 µS/cm) | 6.5 kΩ |
-| Jet A with antistatic additive (300 pS/m) | 2.8 GΩ |
+| Fresh free water (100 µS/cm) | 27 kΩ |
+| The same water as a 0.3 mm layer between the feet | 290 kΩ |
+| Salty / biofilm water (2,000 µS/cm) | 5.1 kΩ |
+| Jet A with antistatic additive (300 pS/m) | 2.2 GΩ |
 
-Water and fuel sit 4.9 decades apart, and the decision threshold is 3 MΩ. From the sump geometry, the window is covered at 0.11 mL of free water and the electrodes are wetted at 1.1 mL.
+Water and fuel sit 4.9 decades apart, and the decision threshold is 3 MΩ. In a flat-layer model of the sump, a 0.3 mm layer of free water (0.12 mL) covers the window and wets the electrode feet at the same time. Rev A's upright pins left the cone wall 2.6 mm above the window and needed 1.1 mL. The model ignores beading; bench test Q1 measures the real volume.
 
 ## 5. Circuits (ngspice)
 

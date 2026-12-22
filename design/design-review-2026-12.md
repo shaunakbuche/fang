@@ -22,7 +22,23 @@ Core host tests went from 21 to 45. The ESP32-S3 build is 625 KB.
 One repo fix: `firmware/esp32/sdkconfig.defaults` was being ignored by git, so a fresh clone could not
 build the Bluetooth code. It is now tracked.
 
-## Found, not changed: these need a bench result or your decision
+## Rev B, the same day: the three open items below are now done
+
+| Open item | Rev B change | Result (simulated or checked by computer) |
+|---|---|---|
+| Pins needed 1.1 mL; the window needs 0.1 mL | The two electrodes are L-shaped. They lie on the sump floor in a well at window level, tips on the rim of the window. The board is unchanged | Flat-layer model: wet at 0.12 mL, with the window. Fit check: 0 collisions, 0 stray-light paths, tips 0.2 mm outside the clear aperture |
+| Amplifiers pass 63% of the signal at a 1 kHz chop | Chop at 500 Hz (two ADC conversions per LED state) | 81% of the signal (`firmware/tools/chop_sync_sim.py`) |
+| The reference read took 6 of the 18 s | Reference 1 s, each colour 8.5 s. Still 18 s of UV, so the battery numbers hold | Noise 16% lower |
+
+Net effect on the detection limit in clean water: 2,100 bacteria per mL with the settling loss now in the
+model. The same model gives 3,300 for rev A's timing. Water reads 27 kΩ and Jet A 2.2 GΩ between the new
+electrodes, still 4.9 decades apart.
+
+The simulated campaign in `data/` was generated for rev A. Its two "below the wetting volume" rows
+(0.15 and 0.55 mL reading dry) are what this change is for. The beading question is still open, and bench
+test Q1 answers it.
+
+## Found on 21 December (the text below is the review as first written)
 
 **1. The pins need about 1 mL of water. The window needs about 0.1 mL.**
 Between those two volumes the pins read dry and the light is green, but a water film can sit on the window.

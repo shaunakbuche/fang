@@ -5,7 +5,7 @@
 | Block | Parts |
 |---|---|
 | Power | USB-C (5.1k CC), polyfuse, USBLC6 ESD, MCP73831 charger (250 mA), PMOS load sharing, AP2112K 3.3 V digital rail, LP5907 switchable low-noise analog rail |
-| UV-C LED driver | MT3608 9 V boost (off by default), OPA2333 + AO3400A + 4.99 Ω current sink (100 mA), TS5A3159 chopper for 1 kHz lock-in |
+| UV-C LED driver | MT3608 9 V boost (off by default), OPA2333 + AO3400A + 4.99 Ω current sink (100 mA), TS5A3159 chopper for the lock-in (500 Hz in rev B firmware) |
 | Optical front end | 280 nm UV-C LED, S1336-5BQ (350 nm) and S1336-18BQ (380 nm) photodiodes behind bandpass filters, GUVA-S12SD GaN reference, 2× OPA2376 (100 MΩ / 1 MΩ TIAs + bias buffer), ADS1220 24-bit ADC |
 | Impedance | AD5933 with AC-coupled, mid-rail-biased, buffered excitation (ADI CN-0217 method), pogo pads to two 316L electrodes |
 | MCU | ESP32-S3-WROOM-1 (FANG edge-antenna footprint variant), BOOT + reset RC |

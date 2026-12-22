@@ -54,7 +54,9 @@ P = dict(
     area_350_mm2=5.7, area_380_mm2=1.2, dist_mm=7.0,
     filt_T=0.50, filt_fwhm=10.0,    # hard-coated bandpass peak transmission, nm
     stray=(1e-4, 1e-3), od=4.0,     # excitation reaching each filter; filter blocking (OD4)
-    Rf=100e6, T_int_s=6.0, T_K=300.0,
+    Rf=100e6, Cf=0.95e-12, T_K=300.0,
+    # rev B read plan: 18 s of chopped UV as before, but the bright reference gets 1 s and each colour 8.5 s
+    T_int_s=8.5, T_ref_s=1.0, chop_hz=500.0,
     naph_mgL=(0.1, 2.0),      # naphthalenes dissolved in tank water bottoms from Jet A (water-soluble fraction)
     eps_naph=5600.0, qy_naph=0.23,
 )
@@ -116,9 +118,21 @@ stray = LU(P["stray"]) * 10 ** (-P["od"])
 I_stray350 = P["led_mW"] * 1e-3 * U(P["coupling"]) * stray * geo(P["area_350_mm2"]) * 4 * math.pi * 0.12
 enbw = 1 / (2 * P["T_int_s"])
 i_j = math.sqrt(4 * kB * P["T_K"] / P["Rf"])
-noise350 = np.sqrt((i_j ** 2 + 2 * q * I_stray350) * enbw) * 1.11   # 1.11 = square-wave lock-in penalty
-noise380 = np.sqrt((i_j ** 2) * enbw) * 1.11
+
+
+def lockin_fraction(chop_hz, tau=P["Rf"] * P["Cf"]):
+    """Share of a chopped signal the lock-in recovers through a first-order amplifier (time constant tau).
+    The 100 MOhm amplifiers are still settling at the start of every LED half period."""
+    t_half = 1 / (2 * chop_hz)
+    return 1 - (2 * tau / t_half) * math.tanh(t_half / (2 * tau))
+
+
+amp = lockin_fraction(P["chop_hz"])          # 0.81 at the rev B 500 Hz chop (0.62 at rev A's 1 kHz)
+noise350 = np.sqrt((i_j ** 2 + 2 * q * I_stray350) * enbw) * 1.11 / amp   # 1.11 = square-wave lock-in penalty
+noise380 = np.sqrt((i_j ** 2) * enbw) * 1.11 / amp                        # both referred to the photocurrent
 lod_elec = 3 * noise350 / sig350                                     # cells/mL, clean water
+# rev A timing for comparison: 1 kHz chop, 6 s per colour
+lod_rev_a = lod_elec * amp / lockin_fraction(1000.0) * math.sqrt(P["T_int_s"] / 6.0)
 
 # fuel background: dissolved naphthalenes
 naph_M = LU(P["naph_mgL"]) * 1e-3 / 128.17
@@ -143,7 +157,9 @@ R["optics"] = dict(
     signal_350_fA_per_1e4_cells_mL=pct(sig350 * 1e4 * 1e15),
     noise_350_fA_rms=pct(noise350 * 1e15),
     tia_johnson_fA_per_rtHz=i_j * 1e15,
+    lockin_fraction_500Hz=amp, lockin_fraction_1kHz=lockin_fraction(1000.0),
     lod_clean_water_cells_mL=pct(lod_elec),
+    lod_clean_water_rev_a_timing_cells_mL=pct(lod_rev_a),
     lod_single_colour_with_fuel_cells_mL=pct(lod_single),
     lod_two_colour_with_fuel_cells_mL=pct(lod_dual),
     improvement_two_colour_vs_single_median=float(np.median(lod_single) / np.median(lod_dual)),
@@ -158,8 +174,12 @@ plots.detection(lod_elec, lod_dual, lod_single)
 f = np.logspace(2, 5, 200)
 w = 2 * np.pi * f
 eps0 = 8.854e-12
-d_pin, gap, L_wet = 1.5e-3, 6.0e-3, 2.0e-3            # electrode diameter, centre spacing, wetted length
-K = math.acosh(gap / d_pin) / (math.pi * L_wet)       # cell constant of two parallel cylinders (1/m)
+# rev B electrodes: two 1.5 mm rods lying on the sump floor, 6 mm apart, 5.1 mm long, tips on the window rim.
+# Rods on an insulating floor conduct through the half-space above them, so the cell constant is twice
+# that of the same rods in open liquid.
+d_pin, gap, L_wet = 1.5e-3, 6.0e-3, 5.1e-3            # electrode diameter, centre spacing, foot length
+K = 2 * math.acosh(gap / d_pin) / (math.pi * L_wet)   # cell constant (1/m)
+K_REV_A = math.acosh(gap / d_pin) / (math.pi * 2.0e-3)  # rev A: upright pins, 2 mm wetted
 
 
 def z_cell(sigma, eps_r, cdl=None):
@@ -169,8 +189,9 @@ def z_cell(sigma, eps_r, cdl=None):
     return zb
 
 
-cases = [("free water, fresh (100 uS/cm)", 100e-4, 80, 2e-7),
-         ("free water, salty/biofilm (2000 uS/cm)", 2000e-4, 80, 2e-7),
+CDL = 2e-7 * (L_wet / 2.0e-3) / 2            # double layer scales with the wetted area (upper half of the rods)
+cases = [("free water, fresh (100 uS/cm)", 100e-4, 80, CDL),
+         ("free water, salty/biofilm (2000 uS/cm)", 2000e-4, 80, CDL),
          ("Jet A with antistatic additive (300 pS/m)", 300e-12, 2.1, None),
          ("dry air gap", 1e-15, 1.0, None)]
 zs = {}
@@ -179,16 +200,27 @@ for lab, s_, er, cdl in cases:
 i1k = np.argmin(np.abs(f - 1e3))
 sep = zs["Jet A with antistatic additive (300 pS/m)"][i1k] / zs["free water, fresh (100 uS/cm)"][i1k]
 plots.water_vs_fuel(float(zs[cases[0][0]][i1k]), float(zs[cases[1][0]][i1k]), float(zs[cases[2][0]][i1k]), f=f, zs=zs)
-# sump geometry: electrodes sit 13.6 mm from the sump axis on a cone (17 mm radius, 5 mm deep)
+# sump geometry: a cone, 17 mm radius and 5 mm deep, down to the 20 mm window. Flat-layer fill model:
+# it ignores beading, so the bench test (Q1) measures the real volumes.
 r_e, R_s, D_s, r_w = 13.6, 17.0, 5.0, 10.6
-h_e = D_s * (r_e - r_w) / (R_s - r_w)                 # electrode tip height above window
+h_e_rev_a = D_s * (r_e - r_w) / (R_s - r_w)           # rev A: upright pins left the cone wall this far above the window
 vol_to_height = lambda hh: math.pi * hh / 3 * (r_w ** 2 + r_w * (r_w + (R_s - r_w) * hh / D_s) + (r_w + (R_s - r_w) * hh / D_s) ** 2) / 1000  # noqa: E731
+# rev B: the electrode feet lie on the floor of a 9.0 x 6.3 mm well at window level, so they are wet as soon
+# as the window is (0.3 mm layer). About 48 mm2 of the well lies outside the sump's own floor.
+WET_DEPTH, WELL_AREA = 0.3, 48.0
+wet_mL = vol_to_height(WET_DEPTH) + WELL_AREA * WET_DEPTH / 1000
+# resistance of that thin layer between the feet (sheet of water, fresh 100 uS/cm), against the 3 MOhm line
+z_thin = (gap - d_pin) / (100e-4 * WET_DEPTH * 1e-3 * L_wet)
 R["impedance"] = dict(cell_constant_per_m=K, z_1kHz_fresh_water_ohm=float(zs[cases[0][0]][i1k]),
                       z_1kHz_salty_water_ohm=float(zs[cases[1][0]][i1k]),
                       z_1kHz_jetA_ohm=float(zs[cases[2][0]][i1k]), fuel_to_water_ratio_1kHz=float(sep),
                       orders_of_magnitude_separation=float(math.log10(sep)),
-                      window_covered_at_mL=round(vol_to_height(0.3), 2),
-                      electrodes_wet_at_mL=round(vol_to_height(h_e), 2))
+                      window_covered_at_mL=round(wet_mL, 2),
+                      electrodes_wet_at_mL=round(wet_mL, 2),
+                      electrodes_wet_at_mL_rev_a=round(vol_to_height(h_e_rev_a), 2),
+                      z_1kHz_fresh_water_thin_layer_ohm=float(z_thin),
+                      thin_layer_margin_to_3MOhm=float(3.0e6 / z_thin),
+                      cell_constant_rev_a_per_m=K_REV_A)
 
 # ============================================================================
 # 3. GROWTH: the early-warning race
@@ -238,7 +270,7 @@ plots.early_warning(tt, pop, lr, lod_cons, heavy, caught, trials)
 # ============================================================================
 V = 3.7
 loads = {  # (current A at rail, rail V, efficiency to battery, seconds per test)
-    "UV LED (100 mA, 9 V boost, 50% duty)": (0.100 * 0.5, 9.0, 0.85, 18),  # 3 reads x 6 s (firmware)
+    "UV LED (100 mA, 9 V boost, 50% duty)": (0.100 * 0.5, 9.0, 0.85, 18),  # 18 s of chopped UV: 1 + 8.5 + 8.5 s (firmware)
     "ESP32-S3 active, radio off": (0.040, 3.3, 0.85, 60),
     "BLE result sync": (0.090, 3.3, 0.85, 4),
     "analog front end + ADC + AD5933": (0.020, 3.3, 0.85, 25),

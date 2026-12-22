@@ -3,7 +3,7 @@
  *   press TEST -> wait for the cup to be upright and still -> 30 s settling (water sinks to the sump)
  *   -> impedance: is there free water?
  *   -> a 50 ms UV probe: is there liquid over the window at all, and how bright is its glow?
- *   -> 1 kHz chopped UV, 3 channels x 6 s lock-in, each at the gain the probe says is safe
+ *   -> 500 Hz chopped UV for 18 s: reference 1 s, then each colour 8.5 s, at the gain the probe says is safe
  *   -> unmix fuel glow from tryptophan -> GREEN / YELLOW / RED, or purple for "test again"
  *   -> save to the on-device history, print one JSON line over USB, then advertise over Bluetooth
  *      for a few seconds so the phone app can read the result and sync the history.
@@ -24,8 +24,11 @@
 #include "nvs.h"
 #include "nvs_flash.h"
 
-#define READ_HALF_PERIODS  12000    /* 6 s per channel at 1 kHz chop */
-#define PROBE_HALF_PERIODS 100      /* 50 ms: the only UV an empty cup ever gets */
+/* 18 s of UV in all, as in rev A. The reference photodiode is thousands of times brighter than the colour
+   channels, so it gets 1 s and each colour gets 8.5 s (rev A gave all three 6 s). */
+#define REF_HALF_PERIODS    (1 * HALF_PERIODS_PER_S)
+#define COLOUR_HALF_PERIODS (17 * HALF_PERIODS_PER_S / 2)
+#define PROBE_HALF_PERIODS  (HALF_PERIODS_PER_S / 20)   /* 50 ms: the only UV an empty cup ever gets */
 #define PROBE_MIN_V        0.0005   /* glow on the 350 nm channel that proves liquid is over the window.
                                        Placeholder until the bench test: empty cup vs dry Jet A. */
 #define GAIN_HEADROOM      0.6      /* keep every read below 60% of the ADC range */
@@ -55,7 +58,7 @@ static channel_t read_channel(uint8_t mux, uint8_t gain, double sign, size_t hal
 }
 
 /* The fuel's own glow can be thousands of times brighter than a few microbes, so no single gain fits both.
- * Look for 50 ms at gain 1, then read for 6 s at the most gain that keeps that level inside the ADC range. */
+ * Look for 50 ms at gain 1, then read for 8.5 s at the most gain that keeps that level inside the ADC range. */
 static uint8_t gain_for(const channel_t *probe)
 {
     return probe->clipped ? 0 : fang_pick_gain(probe->peak, ADS1220_FULL_SCALE_V, GAIN_HEADROOM, 7);
@@ -125,12 +128,12 @@ static void run_test(uint16_t id)
             bool liquid = t.water == FANG_WATER || (!p350.clipped && p350.amp >= PROBE_MIN_V);
             if (fang_uv_permitted(t.upright_and_still, liquid, true)) {
                 double ma = 0;
-                channel_t ref = read_channel(MUX_REF_VS_BIAS, 0, -1.0, READ_HALF_PERIODS, &ma);
+                channel_t ref = read_channel(MUX_REF_VS_BIAS, 0, -1.0, REF_HALF_PERIODS, &ma);
                 bool still = lis3dh_upright_still();
-                channel_t c350 = read_channel(MUX_350_VS_BIAS, gain_for(&p350), +1.0, READ_HALF_PERIODS, NULL);
+                channel_t c350 = read_channel(MUX_350_VS_BIAS, gain_for(&p350), +1.0, COLOUR_HALF_PERIODS, NULL);
                 still = still && lis3dh_upright_still();
                 channel_t p380 = read_channel(MUX_380_VS_REFCH, 0, -1.0, PROBE_HALF_PERIODS, NULL);
-                channel_t c380 = read_channel(MUX_380_VS_REFCH, gain_for(&p380), -1.0, READ_HALF_PERIODS, NULL);
+                channel_t c380 = read_channel(MUX_380_VS_REFCH, gain_for(&p380), -1.0, COLOUR_HALF_PERIODS, NULL);
                 t.upright_and_still = still && lis3dh_upright_still();
                 raw.ref = ref.amp; raw.s350 = c350.amp; raw.s380 = c380.amp;
                 t.led_current_ma = ma;

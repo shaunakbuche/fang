@@ -59,14 +59,17 @@ def timer_scheme(eps, phase):
     return lockin(np.array(out))
 
 
-def adc_scheme(eps):
-    """LED switched at every conversion boundary: the chop simply runs at the ADC's own rate."""
-    tc = T_HALF * (1 + eps)
-    t = np.arange(0, (N_HALF + 2) * tc, DT)
-    led = ((np.floor(t / tc) % 2) == 0).astype(float)
+def adc_scheme(eps, conv=1):
+    """LED switched on a conversion boundary, every `conv` conversions: the chop runs at the ADC's own rate.
+    conv=1 is a 1 kHz chop (rev A), conv=2 is 500 Hz (rev B)."""
+    tc = T_HALF * (1 + eps)                                        # one ADC conversion
+    th = tc * conv                                                 # one LED half period
+    n = N_HALF // conv
+    t = np.arange(0, (n + 2) * th, DT)
+    led = ((np.floor(t / th) % 2) == 0).astype(float)
     sig = lowpass(led)
     csum = np.concatenate(([0.0], np.cumsum(sig))) * DT
-    out = [(csum[int((i + 1) * tc / DT)] - csum[int(i * tc / DT)]) / tc for i in range(N_HALF)]
+    out = [(csum[int((i + 1) * th / DT)] - csum[int(i * th / DT)]) / th for i in range(n)]
     return lockin(np.array(out))
 
 
@@ -79,3 +82,4 @@ if __name__ == "__main__":
     print("timer: the signal is lost or inverted, depending on how the two clocks happen to drift.")
     print("adc:   the same fraction every time. The loss is the amplifier settling after each LED edge;")
     print("       it is the same for both colours, so it cancels in the 380/350 ratio and is calibrated out.")
+    print(f"ADC-clocked at 500 Hz (two conversions per LED state, rev B): {adc_scheme(0.0, conv=2):+.2f}")

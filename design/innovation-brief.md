@@ -39,7 +39,7 @@ The problem is growing. In May 2026, JIG, IATA, Airlines for America and the IAT
 **Design.** FANG is a 271 mL sampling cup, 100 × 80 × 112 mm, made only of fuel-safe materials: polycarbonate, acetal, fluoroelastomer seals, 316L steel and fused silica. A cone-shaped floor slides settled water onto a small window.
 
 **How one test works.** Once the water has settled into the cone:
-1. Two steel pins measure impedance at 1 kHz. Water reads about 35 kΩ and jet fuel about 2.8 GΩ, 4.9 decades apart (simulated). No free water means nothing can grow: green.
+1. Two steel pins measure impedance at 1 kHz. Water reads about 27 kΩ and jet fuel about 2.2 GΩ, 4.9 decades apart (simulated). No free water means nothing can grow: green.
 2. If water is present, a 280 nm LED flashes 1,000 times a second. Tryptophan, found in every bacterium and fungus, absorbs it and glows near 350 nm.
 3. Two photodiodes read the glow at 350 and 380 nm. Jet fuel's naphthalenes also glow under 280 nm light [10], but they keep about 10% of their glow at 380 nm, while microbes keep about 40%. FANG solves two equations to remove the fuel's share.
 4. Firmware compares the result with calibrated levels and lights green, yellow, red or purple ("test again").

@@ -1,4 +1,4 @@
-"""FANG smart fuel-tester cup: parametric CadQuery model (rev A.1, after the board fit check).
+"""FANG smart fuel-tester cup: parametric CadQuery model (rev B: electrodes at the window rim).
 
 Run:  python3 fang_cup.py      (needs cadquery + trimesh)
 Writes mechanical/out/: one STEP and STL per part, the assembled STEP, a GLB for the
@@ -10,7 +10,9 @@ How it works, top to bottom:
                    It slides over the floor's spigot and seals on an FKM O-ring in a groove.
   sensor floor     black acetal (POM). Its top is a cone that funnels free water and biomass into a sump.
                    The fused-silica window sits flush with the bottom of the sump on a flat FKM gasket,
-                   held by a fuel-resistant adhesive fillet. Two 316L electrode pins pass through the sump wall.
+                   held by a fuel-resistant adhesive fillet. Two 316L electrodes come up through the floor in a
+                   well at window level and lie flat, with their tips resting on the rim of the window:
+                   the first water that wets the window also bridges the electrodes (rev B).
   optical bench    black acetal, between the floor and the board. It stands on the board (0.1 mm gap) and
                    gives each optical part its own light-tight pocket: the UV LED shines up a square port,
                    each photodiode can sits in a stepped bore under its own bandpass filter, and a small
@@ -72,7 +74,16 @@ TO18 = dict(flange=5.6, cap=4.8, h=4.0)    # S1336-18BQ: 5.4+0.2, 4.7+0.1, 3.6+0
 
 # electrodes and spring contacts
 SPRING_H = 5.3                            # working height of the spring contact on each J3 pad
-ELEC_Z0, ELEC_Z1 = PCB_TOP + SPRING_H, 8.0   # pin tip ~1.4 mm proud of the sump wall
+ELEC_Z0 = PCB_TOP + SPRING_H              # bottom end of each electrode, on its spring contact
+# Rev B: each electrode is an L. The leg comes up over its J3 pad; the foot lies on the sump floor and
+# points at the window, with its tip resting 1 mm onto the glass (outside the 8.8 mm clear aperture).
+# Rev A had straight pins that left the cone wall 2.6 mm above the window: 1.1 mL of water to reach them.
+ELEC_R = 0.75
+ELEC_FOOT_Z = Z_SUMP + ELEC_R + 0.05      # foot axis: the foot rests on the floor and the glass
+ELEC_TIP_Y = 8.5                          # far end of the foot (window edge is at y = 9.54 on these x)
+ELEC_Z1 = ELEC_FOOT_Z + ELEC_R            # highest point of an electrode
+WELL_X = (ELEC[0][0] - 1.5, ELEC[1][0] + 1.5)   # the well: sump floor carried out to the electrodes
+WELL_Y = (ELEC_TIP_Y + 0.4, ELEC[0][1] + 1.6)
 
 # chamber seal: AS568-041 FKM O-ring (ID 67.95, CS 1.78), radial squeeze ~21%
 SPIG_R1 = CH_OD / 2 - CH_WALL - 0.1       # 35.5 spigot outer radius
@@ -161,7 +172,12 @@ floor = floor.cut(cq.Workplane().add(sump))
 floor = floor.cut(cyl(WIN_D / 2 + 0.1, WIN_T + GASKET_T + 0.01, *SUMP_OFF, WIN_Z0 - GASKET_T))  # window + gasket seat
 floor = floor.cut(cyl(PORT_R, WIN_Z0 - GASKET_T, *SUMP_OFF, 0))                               # optical port
 for (x, y) in ELEC:
-    floor = floor.cut(cyl(0.8, FLOOR_H, x, y, 0))                                            # electrode bores
+    floor = floor.cut(cyl(0.8, Z_SUMP + 0.01, x, y, 0))                                      # electrode bores
+well = (cq.Workplane("XY").workplane(offset=Z_SUMP)
+        .center((WELL_X[0] + WELL_X[1]) / 2, (WELL_Y[0] + WELL_Y[1]) / 2)
+        .rect(WELL_X[1] - WELL_X[0], WELL_Y[1] - WELL_Y[0]).extrude(FLOOR_H - Z_SUMP)
+        .edges("|Z").fillet(1.2))
+floor = floor.cut(well)                                                                      # electrode well (rev B)
 for (x, y) in PEGS:
     floor = floor.cut(cyl(1.05, 1.4, x, y, 0))                                               # bench locating holes
 for a in (90, 210, 330):                                                                     # bay fastener holes
@@ -178,10 +194,15 @@ keep("window_oring", gasket, "FKM (Viton)", "#3a2a24", 8,
 
 electrodes = None
 for (x, y) in ELEC:
-    e = cyl(0.75, ELEC_Z1 - ELEC_Z0, x, y, ELEC_Z0).faces(">Z").edges().fillet(0.4)
+    leg = cyl(ELEC_R, ELEC_FOOT_Z - ELEC_Z0, x, y, ELEC_Z0)
+    y_end = ELEC_TIP_Y + ELEC_R               # centre of the rounded end; the rod stops at ELEC_TIP_Y
+    foot = (cq.Workplane("XZ").workplane(offset=-y).center(x, ELEC_FOOT_Z).circle(ELEC_R).extrude(y - y_end))
+    ball = lambda yy: cq.Workplane("XY").sphere(ELEC_R).translate((x, yy, ELEC_FOOT_Z))  # noqa: E731
+    e = leg.union(foot).union(ball(y)).union(ball(y_end))
     electrodes = e if electrodes is None else electrodes.union(e)
 keep("electrodes_316L", electrodes, "316L stainless", "#b9bec2", 10,
-     "Impedance electrodes, 1.5 x 9.2 mm, 6 mm apart; spring contacts on the board press on their ends")
+     "Impedance electrodes: 1.5 mm 316L rod bent to an L, 6 mm apart. Each foot lies on the sump floor with "
+     "its tip on the rim of the window; spring contacts on the board press on the lower ends")
 
 chamber_oring = cyl(CH_OD / 2 - CH_WALL, 1.9, 0, 0, FLOOR_H + 1.25).cut(cyl(GROOVE_R0, 1.9, 0, 0, FLOOR_H + 1.25))
 keep("chamber_oring", chamber_oring, "FKM (Viton)", "#3a2a24", 26, "AS568-041 FKM O-ring in the spigot groove (shown compressed)")

@@ -156,7 +156,7 @@ fang_result_t fang_decide(const fang_test_t *t, const fang_limits_t *L, const ch
         r = FANG_ABORT; w = "reading too noisy: keep the cup still and shaded, then test again";
     }
     else if (t->water == FANG_DRY) {
-        /* The pins need about 1 mL of water before they trip. A smaller film on the window can still glow. */
+        /* Water under fuel can bead: a small drop on the window can glow without touching the electrodes. */
         if (t->optics.valid && t->optics.trp >= L->trp_red) {
             r = FANG_YELLOW; w = "pins read dry but the glow looks biological: drain again and re-test";
         } else { r = FANG_GREEN; w = "no free water: no habitat for microbes"; }

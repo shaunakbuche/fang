@@ -793,7 +793,7 @@
    "block": "optics",
    "price_qty1": 0.03,
    "price_qty1k": 0.004,
-   "why": "TIA feedback cap: keeps the 100 MOhm stage stable with the photodiode's 65 pF and sets a 1.6 kHz bandwidth, just above the 1 kHz lock-in tone.",
+   "why": "TIA feedback cap: keeps the 100 MOhm stage stable with the photodiode's 65 pF and sets a 1.6 kHz bandwidth, above the lock-in tone (500 Hz in rev B firmware; rev A chopped at 1 kHz and lost 38% of the signal to settling).",
    "pins": {
     "1": "TIA_SIG_IN",
     "2": "PD_SIG"

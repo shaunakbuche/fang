@@ -113,8 +113,8 @@ def network(post, bad, days_shown=15):
 def circuits(fz, zt, t_ms, il_mA, i_ss, settle_us):
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(W1, 3.3))
     a1.loglog(fz, zt, color=K, lw=1.1)
-    a1.axvline(1e3, color=G1, lw=0.7, ls="--")
-    a1.text(1.15e3, zt[0] / 60, "1 kHz chop", fontsize=6.5, color="0.25")
+    a1.axvline(5e2, color=G1, lw=0.7, ls="--")
+    a1.text(5.8e2, zt[0] / 60, "500 Hz chop", fontsize=6.5, color="0.25")
     a1.set_xlim(1, 1e5); a1.set_ylim(zt[0] / 300, zt[0] * 3)
     a1.set_xlabel("Frequency (Hz)"); a1.set_ylabel(r"Transimpedance ($\Omega$)")
     a1.set_title("(a)", fontsize=8, loc="left", pad=3)

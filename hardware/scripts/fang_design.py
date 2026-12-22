@@ -181,7 +181,7 @@ add("U7", "Amplifier_Operational", "OPA2376xxD", "OPA2376", "Package_SO:SOIC-8_3
 R("R17", "100M", "TIA_SIG_IN", "PD_SIG", "optics", size="1206", mpn="HVC1206T1007FET (100M 1%)", p1=1.10, p1k=0.35,
   why="Signal TIA gain: 100 MOhm turns 1 pA of fluorescence photocurrent into 100 uV. Its thermal noise sets the floor, see simulation/optics.")
 C("C14", "1pF", "TIA_SIG_IN", "PD_SIG", "optics", size="0603", mpn="1pF C0G 0603 MLCC",
-  why="TIA feedback cap: keeps the 100 MOhm stage stable with the photodiode's 65 pF and sets a 1.6 kHz bandwidth, just above the 1 kHz lock-in tone.")
+  why="TIA feedback cap: keeps the 100 MOhm stage stable with the photodiode's 65 pF and sets a 1.6 kHz bandwidth, above the lock-in tone (500 Hz in rev B firmware; rev A chopped at 1 kHz and lost 38% of the signal to settling).")
 R("R18", "1M", "TIA_REF_IN", "PD_REF", "optics", why="Reference TIA gain: the reference diode sees the LED directly (much brighter), so 1 MOhm is enough.")
 C("C15", "10pF", "TIA_REF_IN", "PD_REF", "optics", mpn="10pF C0G 0603 MLCC", why="Reference TIA feedback cap (16 kHz bandwidth).")
 R("R19", "150k", "+3V3A", "VBIAS_DIV", "optics", why="Bias divider top: 3.3 V x 10k/160k = 0.21 V keeps all three TIA outputs off the ground rail.")

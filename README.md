@@ -23,7 +23,7 @@ By Shaunak Buche and Vishesh Sood.
 | Folder | Contents | Status |
 |---|---|---|
 | [`hardware/`](hardware) | KiCad 7 schematic + PCB for the rev A main board, generated from one Python design file. Gerbers, drill, BOM, pick-and-place, STEP, renders, DRC report | **Schematic verified (331/331 pins), PCB routed, DRC 0 violations, 0 unconnected** |
-| [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web. `fit_check.py` loads the real board into the cup | Rev A.1: **0 collisions, 0 stray-light paths** against the KiCad board ([`fit-report.md`](mechanical/fit-report.md)). Not yet printed |
+| [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web. `fit_check.py` loads the real board into the cup | Rev B (electrodes at the window rim): **0 collisions, 0 stray-light paths** against the KiCad board ([`fit-report.md`](mechanical/fit-report.md)). Not yet printed |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
 | [`firmware/`](firmware) | Portable C measurement core + record/history code + ESP-IDF application for the ESP32-S3, with the Bluetooth link to the app | Core **45/45** and record **15/15** host tests pass (run in CI); **builds clean** with ESP-IDF 5.3 for the ESP32-S3 (625 KB image, 40% of the app partition free). Not yet run on hardware |
 | [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
@@ -39,7 +39,7 @@ By Shaunak Buche and Vishesh Sood.
 | Blind spot | 365 days → 1 day (99.7% smaller) | IATA: test at least every 12 months |
 | Bacteria detectable, clean water | ~2,100 cells/mL (5–95%: 1,200–3,900), 6 s reads as in firmware | simulation, same order as a published 1,400 CFU/mL low-cost sensor |
 | Jet-fuel interference | single colour 1.3×10⁸ → two colours 6.7×10⁶ cells/mL (19× better, conservative) | simulation |
-| Free water vs Jet A | 4.9 decades apart in impedance; trips at 1.1 mL | simulation |
+| Free water vs Jet A | 4.9 decades apart in impedance; electrodes wet at 0.12 mL in a flat-layer model (rev A: 1.1 mL) | simulation |
 | 100 MΩ amplifier | 100 MV/A, 1.68 kHz, 13.5 fA/√Hz | ngspice |
 | UV LED current sink | 100.2 mA, 4.4 µs rise, 0.06% overshoot | ngspice |
 | Battery | 22.4 J/test, 252 tests/charge (about 4 busy days at a 20-plane school, 36 days at 6 tests a day), 260 days standby | calculation |

@@ -2,7 +2,7 @@
  * FANG measurement core: portable C99, no hardware dependencies.
  * Compiled into the ESP32-S3 firmware and into the host unit tests (core/test_fang_core.c).
  *
- *   1. lock-in demodulation of the chopped (1 kHz) photodiode signals, one sample at a time
+ *   1. lock-in demodulation of the chopped (500 Hz) photodiode signals, one sample at a time
  *   2. ratio to the reference photodiode (cancels LED ageing / temperature)
  *   3. two-colour unmixing: separates bacterial tryptophan from jet-fuel aromatic glow
  *   4. free-water classification from the AD5933 impedance

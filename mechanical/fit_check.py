@@ -89,7 +89,13 @@ def main():
                     n += 1
                     inside += math.hypot(x - C.SUMP_OFF[0], y - C.SUMP_OFF[1]) <= C.PORT_R
         m[f"{label} photodiode window inside the optical port, %"] = round(100 * inside / n, 1)
-    m["electrode tip to J3 pad (spring contact working height), mm"] = round(C.ELEC_Z0 - C.PCB_TOP, 2)
+    m["electrode lower end to J3 pad (spring contact working height), mm"] = round(C.ELEC_Z0 - C.PCB_TOP, 2)
+    # rev B: each electrode foot lies on the sump floor with its tip on the rim of the window
+    tip_r = min(math.hypot(x - C.SUMP_OFF[0], C.ELEC_TIP_Y - C.SUMP_OFF[1]) for x, _ in C.ELEC)
+    m["electrode foot tip beyond the clear optical aperture, mm"] = round(tip_r - C.PORT_R, 2)
+    m["electrode foot overlap onto the window glass, mm"] = round(C.WIN_D / 2 - tip_r, 2)
+    m["electrode foot underside above the window and well floor, mm"] = round(C.ELEC_FOOT_Z - C.ELEC_R - C.Z_SUMP, 2)
+    m["electrode highest point above the window, mm"] = round(C.ELEC_Z1 - C.Z_SUMP, 2)
     m["electrodes vs J3 pad centres (0, 13.6) and (6, 13.6), mm"] = round(max(
         math.dist(C.ELEC[0], (0.0, 13.6)), math.dist(C.ELEC[1], (6.0, 13.6))), 2)
     m["bench bottom to board top, mm"] = round(C.BENCH_Z0 - C.PCB_TOP, 2)

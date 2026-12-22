@@ -118,11 +118,10 @@ void uv_led_enable(bool on) { gpio_set_level(PIN_LED_PULSE, 0); gpio_set_level(P
  * start to finish, whatever the difference between the ADC's oscillator and the ESP32's (up to 2%). Timing
  * the LED from the ESP32 instead lets the two drift, and the reads then straddle the LED edges.
  *
- * CHOP_CONV conversions make one half period: 1 gives the 1 kHz chop of the rev A design. The 100 MOhm
- * amplifiers settle in about 0.1 ms, so a bench test may prefer CHOP_CONV 2 with CHOP_SKIP 1 (500 Hz,
- * first conversion after each edge thrown away). Returns false if the ADC stopped answering. */
-#define CHOP_CONV 1
-#define CHOP_SKIP 0
+ * CHOP_CONV conversions make one LED half period (drivers.h). The 100 MOhm amplifiers take about 0.1 ms to
+ * settle after each LED edge. At rev A's 1 kHz chop (CHOP_CONV 1) that costs 38% of the signal; at rev B's
+ * 500 Hz (CHOP_CONV 2) it costs 19% (tools/chop_sync_sim.py). CHOP_SKIP 1 would throw the settling
+ * conversion away instead; that loses more than it saves. Returns false if the ADC stopped answering. */
 bool capture_lockin(fang_lockin_t *li, size_t half_periods, uint8_t gain_log2, double *led_ma)
 {
     double isum = 0; int icount = 0; bool ok = true;
@@ -139,9 +138,11 @@ bool capture_lockin(fang_lockin_t *li, size_t half_periods, uint8_t gain_log2, d
         }
         if (!ok) break;
         fang_lockin_push(li, acc / (CHOP_CONV - CHOP_SKIP));
-        if ((i % 2) == 0 && (i % 200) == 0) {
+        if ((i % 101) == 0) {
+            /* The sense RC (1 ms) does not flatten a 500 Hz pulse train, so sample it equally often at the end
+               of an on half period and of an off one (101 is odd): the two ripples cancel, leaving the mean. */
             int raw; adc_oneshot_read(s_adc1, ADC_CHANNEL_2, &raw);
-            isum += raw * 3.1 / 4095.0 / LED_SENSE_OHM * 1000.0 * 2.0; icount++;  /* RC averages a 50% duty pulse */
+            isum += raw * 3.1 / 4095.0 / LED_SENSE_OHM * 1000.0 * 2.0; icount++;  /* mean of a 50% duty pulse x 2 */
         }
     }
     gpio_set_level(PIN_LED_PULSE, 0);

@@ -27,12 +27,13 @@ idf.py build flash monitor
 1. The pilot presses TEST. If the battery is below 3.3 V the cup asks for a charge and stops there.
 2. The LIS3DH waits until the cup is upright and still. Then 30 s of settling: free water and biomass
    sink into the sump over the window.
-3. The AD5933 measures |Z| at 1 kHz between the two 316L electrodes. Water is 10³–10⁵ Ω, Jet A is >10⁹ Ω.
+3. The AD5933 measures |Z| at 1 kHz between the two 316L electrodes, which lie on the sump floor with
+   their tips on the window. Water is 10³–10⁵ Ω, Jet A is >10⁹ Ω.
 4. A 50 ms UV probe on the 350 nm channel. Jet fuel glows under 280 nm light and an empty cup does not,
    so the probe proves there is liquid over the window. Without water on the pins or a glow in the probe,
    the full UV read is refused: an empty cup gets 50 ms of UV, never 18 s.
-5. The UV LED is chopped at 1 kHz and the ADS1220 reads the reference photodiode, the 350 nm channel and
-   the 380 nm channel, 6 s each. Each colour is read at the most gain that keeps it inside the ADC range
+5. The UV LED is chopped at 500 Hz for 18 s. The ADS1220 reads the reference photodiode for 1 s, then the
+   350 nm channel and the 380 nm channel for 8.5 s each. Each colour is read at the most gain that keeps it inside the ADC range
    (the fuel's own glow can be thousands of times brighter than a few microbes).
 6. The lock-in removes ambient light and mains hum. Dividing by the reference cancels LED ageing.
    The two colours are unmixed to separate bacterial tryptophan from the naphthalene glow of the fuel.
@@ -55,8 +56,9 @@ A wrong colour is worse than no colour, so any of these ends the test without a 
 | Electrode impedance below 50 Ω or unreadable | Shorted or broken pins |
 | Noise on the microbe glow above a third of the yellow line | A read too noisy to trust |
 
-One more guard gives YELLOW, not purple: the pins read dry but the glow looks biological. The pins need
-about 1 mL of water to trip, and a smaller film on the window can still carry microbes.
+One more guard gives YELLOW, not purple: the pins read dry but the glow looks biological. In the
+flat-layer model the electrodes are wet as soon as the window is, but water under fuel can bead, so a
+small drop on the window may still miss them.
 
 ## How the fuel's glow ratio is learned
 
@@ -73,6 +75,7 @@ conversions would drift across the LED edges and the lock-in would lose or inver
 (`tools/chop_sync_sim.py`, simulated). So the firmware switches the LED the moment each conversion
 finishes: every conversion sees one LED state from start to finish.
 
-At a 1 kHz chop the 100 MΩ photodiode amplifiers (1.68 kHz) pass about 63% of the signal, the same for
-both colours. `CHOP_CONV` and `CHOP_SKIP` in `drivers.c` let a bench test trade chop rate against that
-loss. This is the first thing to measure on real hardware (`design/bench-test-plan.md`).
+The 100 MΩ photodiode amplifiers (1.68 kHz) are still settling after each LED edge. At rev A's 1 kHz chop
+they passed about 62% of the signal. Rev B chops at 500 Hz (`CHOP_CONV 2` in `drivers.h`) and they pass
+about 81%, the same for both colours. This is the first thing to measure on real hardware
+(bench test B15 in `design/bench-test-plan.md`).

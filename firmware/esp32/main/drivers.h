@@ -11,6 +11,11 @@ void   ads1220_set_channel(uint8_t mux, uint8_t gain_log2);
 double ads1220_read_volts(uint8_t gain_log2);        /* NAN if the ADC does not answer */
 #define ADS1220_FULL_SCALE_V 2.048                    /* at gain 1; divide by the gain */
 void   uv_led_enable(bool on);
+/* The ADC converts at 2 kSPS and clocks the LED chop: CHOP_CONV conversions per LED half period.
+ * 2 = a 500 Hz chop (rev B). CHOP_SKIP leading conversions of each half period are thrown away. */
+#define CHOP_CONV 2
+#define CHOP_SKIP 0
+#define HALF_PERIODS_PER_S (2000 / CHOP_CONV)
 bool   capture_lockin(fang_lockin_t *li, size_t half_periods, uint8_t gain_log2, double *led_ma);
 double ad5933_impedance(double f_hz, double gain_factor);
 double tmp117_read_c(void);

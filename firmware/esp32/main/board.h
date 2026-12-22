@@ -1,6 +1,6 @@
 /* FANG rev A pin map: generated from hardware/scripts/fang_design.py (U10 pin assignments). */
 #pragma once
-#define PIN_LED_PULSE    4    /* TS5A3159 IN: chops the LED current setpoint (1 kHz) */
+#define PIN_LED_PULSE    4    /* TS5A3159 IN: chops the LED current setpoint (500 Hz, clocked from the ADC) */
 #define PIN_LED_PWR_EN   5    /* MT3608 EN: 9 V boost, pulled low (off) by R11 */
 #define PIN_RGB_DIN      6    /* SK6812MINI-E data */
 #define PIN_BTN          7    /* TEST button, active low */
