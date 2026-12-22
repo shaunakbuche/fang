@@ -1098,6 +1098,7 @@ main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1
 .g-scroll b { font: 400 clamp(18px, 1.6vw, 22px)/1.15 var(--display); color: var(--white); }
 .g-scroll span { color: rgba(255, 254, 249, .82); }
 @media (max-width: 700px) { .g-scroll { bottom: 36%; max-width: 72vw; } }
+@media (prefers-reduced-motion: reduce) { .g-scroll { display: none; } }   /* no flight to scroll through */
 
 /* what microbes cost an airline today (problem section) */
 .cost-now { margin: clamp(26px, 3vw, 40px) 0 clamp(34px, 4vw, 56px); padding: clamp(20px, 2.6vw, 34px); }

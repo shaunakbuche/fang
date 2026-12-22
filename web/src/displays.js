@@ -28,7 +28,7 @@ export class Displays {
     ctx.restore();
   }
   render(p, t, s) {
-    const { ctx, dpr, n } = this; if (!this.S) return;
+    const { ctx, dpr, n } = this; if (!(this.S > 0)) return;   // hidden panel (reduced motion): nothing to draw
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, this.w, this.h);
     const v = { p, t, pitch: s.pitch, roll: s.roll, alt: Math.max(0, s.alt * 3.281), hd: ((257 + s.hd / D2R) % 360 + 360) % 360, spd: lerpK(SPEED, p), pos: s.C, head: s.hd };
     const order = n >= 3 ? ['pfd', 'nd', 'ewd'] : ['pfd', 'ewd'];
