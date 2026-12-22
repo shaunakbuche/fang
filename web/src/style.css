@@ -1198,3 +1198,71 @@ main > section.summary { background: linear-gradient(180deg, var(--night) 0%, #1
 .tech-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .tech-links a { display: inline-block; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 15.5px; text-decoration: none; }
 .tech-links a:hover, .tech-links a:focus-visible { background: var(--yellow); }
+
+/* ------------------------------------------------------------ RUN A TEST YOURSELF: the virtual cup (src/sim.js) */
+.sim { padding: clamp(16px, 2.4vw, 30px); }
+.sim-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 30px); align-items: start; }
+.sim-bench { position: relative; border: var(--line); border-radius: 22px; overflow: hidden; background: #EAF6FF; }
+.sim-bench canvas { display: block; width: 100%; height: auto; }
+.sim-clock { position: absolute; left: 14px; top: 12px; display: flex; align-items: baseline; gap: 10px; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 12px; }
+.sim-clock b { font: 400 24px/1 var(--display); font-variant-numeric: tabular-nums; }
+.sim-clock span { font-weight: 700; font-size: 15px; }
+.sim-track { list-style: none; display: flex; margin: 0; padding: 0; border-top: var(--line); background: var(--white); }
+.sim-track li { flex: var(--w) 1 0; min-width: 0; padding: 7px 4px; text-align: center; font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; position: relative; }
+.sim-track li + li { border-left: 2px solid var(--ink); }
+.sim-track li { isolation: isolate; }
+.sim-track li::before { content: ""; position: absolute; inset: 0; background: var(--yellow); transform-origin: left; transform: scaleX(var(--f, 0)); z-index: -1; }
+.sim-ctl { display: grid; gap: 14px; min-width: 0; }
+.sim-presets { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.sim-presets legend { font: 400 22px/1.1 var(--display); padding: 0; margin-bottom: 10px; }
+.sim-presets .btn[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.sim-row { display: grid; gap: 4px; }
+.sim-row label { font-weight: 700; font-size: 16px; }
+.sim-row output { font: 400 22px/1 var(--display); margin-left: 8px; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+.sim-two { grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.sim-row select { font: 700 16px/1.2 var(--body); color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; width: 100%; min-height: 44px; }
+.sim-go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sim-go .btn-yellow { font-size: 18px; padding: 14px 22px; }
+.sim-go .btn[disabled] { opacity: .55; cursor: default; transform: none; }
+.sim-go [hidden] { display: none; }
+.sim-light { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; border-top: var(--line); padding: 14px 16px; background: var(--white); min-height: 96px; }
+.sim-light i { width: 58px; height: 58px; border-radius: 50%; border: var(--line); background: #D9DEE9; transition: background-color .3s, box-shadow .3s; }
+.sim-light p { margin: 0; }
+.sim-light b { display: block; font: 400 28px/1.05 var(--display); }
+.sim-light span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; }
+.sim-light[data-r="0"] i { background: var(--green); box-shadow: 0 0 0 6px rgba(46, 201, 127, .28); }
+.sim-light[data-r="1"] i { background: var(--yellow); box-shadow: 0 0 0 6px rgba(255, 210, 63, .4); }
+.sim-light[data-r="2"] i { background: var(--red); box-shadow: 0 0 0 6px rgba(255, 75, 62, .28); }
+.sim-light[data-r="3"] i { background: var(--violet); box-shadow: 0 0 0 6px rgba(123, 92, 255, .28); }
+.sim-light[data-r="run"] i { background: #2B49C8; }
+.sim-read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; margin-top: clamp(16px, 2.4vw, 26px); }
+.sim-card { border: var(--line); border-radius: 18px; padding: 14px 16px 16px; background: var(--white); min-width: 0; }
+.sim-card h3 { font-size: 20px; margin-bottom: 6px; }
+.sim-card canvas { display: block; width: 100%; height: auto; }
+.sim-big { margin: 0 0 8px; font: 400 clamp(30px, 3.4vw, 42px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.sim-big small { font: 700 15px/1 var(--body); margin-left: 6px; }
+.sim-say { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+.sim-bar { position: relative; height: 18px; border: 2px solid var(--ink); border-radius: 9px; background: linear-gradient(90deg, #BFE9FF 0 57.9%, #FFF3C4 57.9%); margin: 26px 0 22px; }
+.sim-bar i { position: absolute; top: -7px; left: var(--x, 0%); width: 6px; height: 28px; margin-left: -3px; border-radius: 3px; background: var(--ink); opacity: var(--on, 0); transition: left .5s cubic-bezier(.2, .8, .2, 1); }
+.sim-bar em { position: absolute; left: var(--at); top: -24px; transform: translateX(-50%); font: 700 12.5px/1 var(--body); font-style: normal; white-space: nowrap; }
+.sim-bar em::after { content: ""; position: absolute; left: 50%; top: 15px; height: 25px; border-left: 2px dashed var(--ink); }
+.sim-bar span { position: absolute; top: 22px; font: 500 12.5px/1 var(--body); }
+.sim-bar span:first-of-type { left: 0; } .sim-bar span:last-of-type { right: 0; }
+.sim-bar-trp { background: linear-gradient(90deg, #D8F5E6 0 17.5%, #FFF3C4 17.5% 50%, #FFD5D1 50%); margin-bottom: 8px; }
+.sim-log { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+.sim-log li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 10px; font-size: 16px; line-height: 1.4; }
+.sim-log li b { font-variant-numeric: tabular-nums; }
+.sim-notes { margin-top: 16px; }
+.sim-notes summary { font-weight: 700; cursor: pointer; padding: 6px 0; }
+.sim-notes pre { margin: 10px 0; padding: 12px 14px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--paper); font: 500 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+.sim-notes ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
+@media (max-width: 980px) {
+  .sim-top { grid-template-columns: 1fr; }
+  .sim-read { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .sim-two { grid-template-columns: 1fr; }
+  .sim-clock b { font-size: 20px; }
+  .sim-track li { font-size: 12px; }
+}

@@ -39,6 +39,7 @@ The full rev A board is built in January. These four tests need no FANG board an
 | B14 | Battery life | Automated test every 10 min until cut-off | rig | ≥ 200 tests per charge |
 | B15 | Lock-in timing | Scope LED_PULSE against the ADS1220 DRDY line during a read. Then compare the lock-in amplitude with a DC (LED held on) reading of the same sample | scope, firmware log | LED edge within 20 µs after each DRDY; amplitude 75–86% of DC at the 500 Hz chop (the model says 81%), equal within 3% on the two colour channels. Also try `CHOP_CONV 1` (1 kHz) and 4 (250 Hz) and keep whichever gives the lowest noise |
 | B16 | Gain and empty-cup probe | Log the 50 ms probe and the chosen gain for: empty cup, dry Jet A, water only, water under Jet A. 10 repeats each | firmware log | No clipped read in any case; probe amplitude in dry Jet A at least 10× the empty cup, which sets `PROBE_MIN_V`; the empty cup always ends in "test again" |
+| B17 | Colour-channel match | Tryptophan standard in water (no fuel) over the window: log the raw 350 nm and 380 nm readings at 5 concentrations | L-tryptophan solution, firmware log | 380/350 ratio of the raw readings constant within 3%; `CH380_MATCH` set so the scaled ratio is 0.40 (design value 4.38) |
 
 ## Order
 

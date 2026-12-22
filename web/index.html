@@ -47,7 +47,7 @@
   <span class="hangar" id="hangar" aria-hidden="true"></span>
   <nav class="links" aria-label="Sections">
     <div class="dd"><button aria-expanded="false">Product</button>
-      <div class="dd-menu"><a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a></div></div>
+      <div class="dd-menu"><a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#sim">Run a test yourself</a><a href="#compare">Why FANG wins</a></div></div>
     <div class="dd"><button aria-expanded="false">Business</button>
       <div class="dd-menu"><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a></div></div>
     <a class="plain" href="#team">Team</a>
@@ -60,7 +60,7 @@
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#compare">Why FANG wins</a><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#partners">Partners</a>
+  <a href="#built">What we've built</a><a href="#problem">The problem</a><a href="#fix">How FANG works</a><a href="#story">Watch one test</a><a href="#sim">Run a test yourself</a><a href="#compare">Why FANG wins</a><a href="#market">Who buys it first</a><a href="#numbers">What a test costs</a><a href="#business">Business plan</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a><a href="#partners">Partners</a>
   <a href="#technical">Technical details</a><a href="#worked">One test, in numbers</a><a href="#explore">Take the cup apart</a><a href="#ramp">Specifications</a><a href="#board">Circuit board</a><a href="#app">The app</a><a href="#proof">Simulations</a><a href="#questions">Questions</a><a href="#files">Files</a><a href="./fang-research-paper.pdf">Research paper</a>
 </div>
 
@@ -322,7 +322,7 @@
           <span class="num" aria-hidden="true">3</span>
           <h3>Read</h3>
           <p>Two steel pins check for water. Then UV light shines up through the window. Microbes glow. FANG reads two colours to tell their glow from the fuel's.</p>
-          <p class="note">It can spot about 2,000 bacteria in one mL of water.</p>
+          <p class="note">In clean water it can spot about 3,800 bacteria in one mL (simulated).</p>
         </article>
         <article class="step" data-step="4">
           <span class="num" aria-hidden="true">4</span>
@@ -335,6 +335,83 @@
     </div>
   </div>
   <!-- ====================================================== WHY FANG WINS: the comparison, full-bleed -->
+  <section class="simlab" id="sim" aria-labelledby="sim-h">
+    <div class="wrap">
+      <div class="head"><h2 id="sim-h">Run a test yourself</h2>
+        <p class="sub">Choose what's in the cup, then press the button. The cup's own decision code runs right here in your browser, on signals from our physics model. Everything below is simulated, not measured.</p></div>
+      <div class="panel sim" id="simLab">
+        <div class="sim-top">
+          <div class="sim-bench">
+            <canvas id="simView" width="560" height="430" role="img" aria-label="Cutaway of the bottom of the cup: fuel on top, water settling onto the quartz window, the UV light and two colour sensors underneath, and the steel pins at the edge of the window."></canvas>
+            <div class="sim-clock" aria-hidden="true"><b id="simT">T+0:00</b><span id="simPhase">Ready</span></div>
+            <ol class="sim-track" id="simTrack" aria-hidden="true">
+              <li data-p="settle" style="--w:30">Settle</li><li data-p="water" style="--w:6">Water</li><li data-p="ref" style="--w:5">Ref</li><li data-p="c350" style="--w:12">350 nm</li><li data-p="c380" style="--w:12">380 nm</li>
+            </ol>
+            <div class="sim-light" id="simLight" data-r="idle" role="status" aria-live="polite">
+              <i aria-hidden="true"></i>
+              <p><b id="simAnswer">Ready</b><span id="simWhy">The answer shows here, in the words the cup's code uses.</span></p>
+            </div>
+          </div>
+          <form class="sim-ctl" id="simForm">
+            <fieldset class="sim-presets">
+              <legend>Start with a sample</legend>
+              <button type="button" class="btn btn-small" data-preset="dry">Clean, dry fuel</button>
+              <button type="button" class="btn btn-small" data-preset="water">Water, no microbes</button>
+              <button type="button" class="btn btn-small" data-preset="growth">Water with growth</button>
+              <button type="button" class="btn btn-small" data-preset="film">A film that misses the pins</button>
+              <button type="button" class="btn btn-small" data-preset="bump">Cup gets bumped</button>
+              <button type="button" class="btn btn-small" data-preset="empty">Empty cup</button>
+            </fieldset>
+            <div class="sim-row"><label for="simWater">Free water <output id="simWaterOut" for="simWater">0.50 mL</output></label>
+              <input type="range" id="simWater" min="0" max="3" step="0.01" value="0.5"></div>
+            <div class="sim-row"><label for="simCells">Microbes in that water <output id="simCellsOut" for="simCells">none</output></label>
+              <input type="range" id="simCells" min="0" max="100" step="1" value="0"></div>
+            <div class="sim-row sim-two">
+              <label for="simFuel">The fuel's own glow</label>
+              <select id="simFuel"><option value="0.1">Faint</option><option value="0.5" selected>Typical</option><option value="2">Strong</option></select>
+              <label for="simFault">Something goes wrong</label>
+              <select id="simFault"><option value="none" selected>Nothing</option><option value="bump">The cup gets bumped</option><option value="sun">Bright sun on the window</option><option value="battery">The battery is low</option><option value="empty">The cup is empty</option></select>
+            </div>
+            <div class="sim-go">
+              <button type="submit" class="btn btn-yellow" id="simRun">Run the 60-second test</button>
+              <button type="button" class="btn btn-small" id="simSkip" hidden>Skip to the answer</button>
+            </div>
+          </form>
+        </div>
+        <div class="sim-read">
+          <div class="sim-card">
+            <h3>Water check</h3>
+            <p class="sim-big" id="simZ">&ndash;</p>
+            <div class="sim-bar" id="simZBar" aria-hidden="true"><i></i><em style="--at:57.9%">3 M&Omega; line</em><span>1 k&Omega;</span><span>10 G&Omega;</span></div>
+            <p class="sim-say" id="simZSay">The pins measure how easily a tiny current crosses the gap. Water lets it through. Fuel doesn't.</p>
+          </div>
+          <div class="sim-card sim-wide">
+            <h3>What the colour sensors read</h3>
+            <canvas id="simScope" width="520" height="200" role="img" aria-label="Chart of the two colour readings settling as the noise averages out."></canvas>
+            <p class="sim-say" id="simScopeSay">The UV light flashes 500 times a second. The cup only counts light that flashes in step, so sunlight and drift drop out.</p>
+          </div>
+          <div class="sim-card">
+            <h3>Microbe glow</h3>
+            <p class="sim-big" id="simTrp">&ndash;</p>
+            <div class="sim-bar sim-bar-trp" id="simTrpBar" aria-hidden="true"><i></i><em style="--at:17.5%">watch</em><em style="--at:50%">red line</em></div>
+            <p class="sim-say" id="simTrpSay">What is left after the fuel's own glow is subtracted. 1.0 is the red line.</p>
+          </div>
+        </div>
+        <ol class="sim-log" id="simLog" aria-label="What happened in this test"></ol>
+        <details class="sim-notes">
+          <summary>What the cup sends to the phone, and how this simulation works</summary>
+          <pre id="simJson">Run a test to see the record.</pre>
+          <ul>
+            <li><b>Real code.</b> The decision is made by the same C code that is written for the cup's chip, compiled for the browser. It runs the same steps in the same order: settle, water check, a 0.05 s look, then 18 s of flashing UV.</li>
+            <li><b>Modelled signals.</b> The sensor signals come from our optics and impedance models: how much light microbes and fuel give off, amplifier noise, and how much water it takes to reach the pins.</li>
+            <li><b>Assumed until the bench tests.</b> The red line is set at the glow of about 20 million bacteria per mL. Neat fuel over the window is given a fixed glow. The fuel's colour ratio moves 3% from test to test. Water is treated as a flat layer, though real drops can bead.</li>
+            <li><b>Not a measurement.</b> No hardware made these numbers. The bench tests in the test plan replace them.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="versus" id="compare" aria-labelledby="compare-h">
     <div class="wrap">
       <div class="head">
@@ -633,7 +710,7 @@
       <ul class="kpis">
         <li><b>60 s</b><span>to an answer</span></li>
         <li><b>0.12 mL</b><span>free water the pins detect, about 2 drops (simulated)</span></li>
-        <li><b>~2,000</b><span>bacteria per mL it can spot (simulated)</span></li>
+        <li><b>~3,800</b><span>bacteria per mL it can spot in clean water (simulated)</span></li>
         <li><b>250</b><span>tests per USB-C charge</span></li>
         <li><b>220 g</b><span>100 × 80 × 112 mm</span></li>
         <li><b>$158</b><span>to build each, at 1,000 a year</span></li>
@@ -758,7 +835,7 @@
       
       <div class="figs">
         <figure class="fig"><img src="./img/optics_spectra.webp" alt="Glow of jet fuel and microbes across colours, with FANG's two colour windows" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Why two colours.</b> In the second colour, bacteria keep 40% of their glow. Jet fuel keeps only 10%.</figcaption></figure>
-        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="How few bacteria FANG can spot in clean water and tank water" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Detection limit.</b> About 2,100 bacteria per mL of clean water. A published sensor got 1,400<a class="cite" href="#s12">12</a>.</figcaption></figure>
+        <figure class="fig"><img src="./img/optics_lod_montecarlo.webp" alt="How few bacteria FANG can spot in clean water and tank water" loading="lazy" decoding="async" width="1200" height="720"><figcaption><b>Detection limit.</b> About 3,800 bacteria per mL of clean water. A published sensor got 1,400<a class="cite" href="#s12">12</a>.</figcaption></figure>
         <figure class="fig wide"><img src="./img/growth_early_warning.webp" alt="How often FANG and test kits catch a contamination before it turns heavy" loading="lazy" decoding="async" width="1400" height="646"><figcaption><b>The early-warning race.</b> In 20,000 simulated cases, FANG catches 86% before they turn heavy if slime glows strongly. Monthly kits catch 64%. If slime glows weakly, FANG is too late. Our first lab test settles which.</figcaption></figure>
       </div>
       <p class="fa-line" id="false-alarms"><b>False alarms.</b> Every way a reading could be faked has a check: a second colour for fuel's glow, a still cup, flashing light against sunlight, a reference sensor, a UV current check, a range and noise check and a temperature sensor. When unsure, FANG asks for a retest. A red light never grounds a plane; it means "send a sample to the lab".</p>

@@ -5,6 +5,7 @@
 | `core/` | Portable C99 measurement core: streaming lock-in, gain selection, two-colour unmixing (tryptophan vs jet-fuel aromatics), noise estimate, temperature compensation, free-water classification, the GREEN / YELLOW / RED decision, UV-safety interlocks. Plus the 20-byte test record, its JSON line and the on-device history | **Compiled and unit-tested on a host PC: 45/45 core tests and 15/15 record tests pass** (`core/test_output.txt`). The same tests run in CI on every push |
 | `esp32/` | ESP-IDF 5.x application for the ESP32-S3 on the FANG rev A board: drivers for ADS1220, AD5933, TMP117, LIS3DH, the UV LED chopper and the SK6812 status LED, and the Bluetooth link to the phone app | **Builds clean with ESP-IDF 5.3 for the ESP32-S3** (625 KB image, 40% of the app partition free). **Not yet run on hardware** |
 | `tools/` | `chop_sync_sim.py`: a small simulation of why the LED chop is clocked from the ADC | Simulated |
+| `sim/` | The virtual cup: the core and the test sequence run on simulated ADC samples (amplifier settling, thermal and shot noise, ADC range). Builds for a PC and for WebAssembly; the website's "Run a test yourself" section runs it | 11 scenarios pass on a PC (run in CI); the WebAssembly build gives the same numbers. Simulated |
 
 Run the core tests:
 

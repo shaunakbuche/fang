@@ -37,6 +37,11 @@
 #define CONNECTED_MS 30000          /* longest a connected phone can keep the cup awake */
 
 #define K_FUEL_FACTORY 0.104
+/* The 380 nm photodiode (S1336-18BQ, 1.2 mm2) is smaller than the 350 nm one (S1336-5BQ, 5.7 mm2), so the
+   same light gives it 0.228x the current: area 1.2/5.7 x responsivity 0.20/0.17 x photon energy 350/380.
+   Scaling its reading by 1/0.228 puts both colours in the same units, which is what the colour ratios
+   k_trp and k_fuel assume. Design value; the factory measures it with a tryptophan standard (bench test B17). */
+#define CH380_MATCH 4.384
 static fang_optics_cal_t cal = { .k_fuel = K_FUEL_FACTORY, .k_trp = 0.398, .gain_350 = 1.0, .tempco = -0.015, .t_ref_c = 25 };
 static const double AD5933_GAIN_FACTOR = 1.0e-9;   /* set at factory with a 100 kOhm calibration resistor */
 static fang_log_t s_log;
@@ -135,6 +140,7 @@ static void run_test(uint16_t id)
                 channel_t p380 = read_channel(MUX_380_VS_REFCH, 0, -1.0, PROBE_HALF_PERIODS, NULL);
                 channel_t c380 = read_channel(MUX_380_VS_REFCH, gain_for(&p380), -1.0, COLOUR_HALF_PERIODS, NULL);
                 t.upright_and_still = still && lis3dh_upright_still();
+                c380.amp *= CH380_MATCH; c380.se *= CH380_MATCH;
                 raw.ref = ref.amp; raw.s350 = c350.amp; raw.s380 = c380.amp;
                 t.led_current_ma = ma;
                 t.ref_amplitude = raw.ref;

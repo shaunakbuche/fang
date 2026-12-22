@@ -47,7 +47,7 @@ The problem is growing. In May 2026, JIG, IATA, Airlines for America and the IAT
 **What is new.** Each part exists; the combination does not. Our search of 19 patents and products found nothing that combines a sampling cup, microbial fluorescence of the settled water, a second colour to cancel fuel glow, and a water check in one reading [11]. Two-colour subtraction solves the problem that has kept simple UV sensing out of jet fuel.
 
 **Performance (simulated, from models built on published data [12]).**
-- Detection limit in clean water: about 2,100 cells/mL, close to the 1,400 CFU/mL measured for a published low-cost sensor [13].
+- Detection limit in clean water: about 3,800 cells/mL, the same order as the 1,400 CFU/mL measured for a published low-cost sensor [13].
 - In fuel-contacted water, the second colour improves detection 19 times over one colour.
 - In 20,000 simulated contaminations, daily FANG tests caught 86% before they turned heavy, against 64% for monthly kits and 6% for annual kits. This assumes tank biomass glows 10 to 100 times more per colony than a free bacterium; without that, FANG catches none in time. Measuring this biomass factor is our first bench test.
 - Energy: 22.4 J per test, about 250 tests per charge.
@@ -72,7 +72,7 @@ The problem is growing. In May 2026, JIG, IATA, Airlines for America and the IAT
 
 All performance numbers so far are simulated; none are measured yet.
 
-**Validation so far.** Our clean-water detection limit (2,100 cells/mL) is close to a published sensor's measured 1,400 CFU/mL [13], which supports the optical model. [ADD THE WATER-PIN RESULT FROM THE TEST SHEET: DRY ___ Ω, WITH 1.5 mL WATER ___ Ω, DATE.] [ADD ONE OPERATOR QUOTE WITH NAME AND TITLE.]
+**Validation so far.** Our clean-water detection limit (3,800 cells/mL) is the same order as a published sensor's measured 1,400 CFU/mL [13], which supports the optical model. [ADD THE WATER-PIN RESULT FROM THE TEST SHEET: DRY ___ Ω, WITH 1.5 mL WATER ___ Ω, DATE.] [ADD ONE OPERATOR QUOTE WITH NAME AND TITLE.]
 
 **Next, with dates.**
 1. January to April 2027: build rev A at Georgia Tech's Hive Makerspace [16] and bench-test through the Daniel Guggenheim School of Aerospace Engineering [17]. First, the biomass factor: how brightly real fuel fungi glow per colony. Then fuel-glow interference and a side-by-side comparison with FUELSTAT kits, targeting 80% agreement.

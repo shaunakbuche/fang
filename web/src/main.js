@@ -79,6 +79,7 @@ const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
 if (!(navigator.connection && navigator.connection.saveData)) addEventListener('load', () => setTimeout(() => idle(() => import('./story.js'), { timeout: 4000 }), 4000));
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { startExplorer(); o.disconnect(); } }, { rootMargin: '600px' }).observe($('#explorer'));
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { initPcb($('#pcb')); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#pcb'));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { import('./sim.js').then(({ SimLab }) => new SimLab($('#simLab'), { reduced })); o.disconnect(); } }, { rootMargin: '600px' }).observe($('#simLab'));
 
 // ------------------------------------------------------------ Kilo
 const kilo = new Kilo({ el: $('#kiloPlane'), shadow: $('#kiloShadow'), bubble: $('#bubble'), hangar: $('#hangar'), landing: $('#landing'),

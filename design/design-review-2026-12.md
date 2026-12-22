@@ -68,3 +68,36 @@ reads.
 Bench tests B15 (lock-in timing) and B16 (gain and the empty-cup probe) in
 [`bench-test-plan.md`](bench-test-plan.md). They take an hour with a scope and decide two constants:
 `PROBE_MIN_V` and `CHOP_CONV`.
+
+## 22 December: two more findings, from building the test simulator
+
+The website's "Run a test yourself" section runs the firmware core on simulated ADC samples
+(`firmware/sim`). Building it sample by sample showed two things the summary models had missed.
+
+**7. The noise model was too kind by 1.8 times. Fixed in the simulation.**
+The LED is on for half of each read, and the answer is the mean with the LED on minus the mean with it
+off. Each mean averages only half the read, and subtracting them doubles the variance. So the noise on
+the signal is twice what a steady signal averaged for the whole read would have. `simulation/fang_sim.py`
+used 1.11 (the figure for a sine-wave reference). It now uses 2.0.
+
+| | Before | Now |
+|---|---|---|
+| Noise, 350 nm channel, 8.5 s read | 4.3 fA rms | 7.7 fA rms |
+| Detection limit, clean water (median) | 2,100 bacteria per mL | 3,800 bacteria per mL (2,200 to 7,300) |
+| The same with rev A timing | 3,300 | 5,900 |
+| Detection limit in fuel-contacted water, two colours | 6.7 million | 6.7 million (set by the fuel's glow, not by noise) |
+| Share of contaminations caught before "heavy" | 86% | 86% |
+
+The virtual cup's own lock-in reports the same noise from its samples, which is how the error showed up.
+The website, the README and the validation report now say 3,800. The paper and the one-page summary still
+say 2,100 and need the same correction.
+
+**8. The two colour channels were not in the same units. Fixed in the firmware.**
+The 380 nm photodiode (S1336-18BQ, 1.2 mm²) is smaller than the 350 nm one (S1336-5BQ, 5.7 mm²). Both
+amplifiers are 100 MΩ, so for the same light the 380 nm channel reads 0.228 times as much: area 1.2/5.7,
+responsivity 0.20/0.17, photon energy 350/380. The colour ratios in the firmware (`k_trp` 0.398, `k_fuel`
+0.104) are ratios of light, not of raw readings. Used on raw readings they make the microbe signal come
+out negative, so the cup could never have shown red. `main.c` now scales the 380 nm reading by
+`CH380_MATCH` (4.384) before unmixing. This is a design value. The factory has to measure it with a
+tryptophan standard; that is new bench test B17.
+

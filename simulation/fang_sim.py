@@ -128,8 +128,14 @@ def lockin_fraction(chop_hz, tau=P["Rf"] * P["Cf"]):
 
 
 amp = lockin_fraction(P["chop_hz"])          # 0.81 at the rev B 500 Hz chop (0.62 at rev A's 1 kHz)
-noise350 = np.sqrt((i_j ** 2 + 2 * q * I_stray350) * enbw) * 1.11 / amp   # 1.11 = square-wave lock-in penalty
-noise380 = np.sqrt((i_j ** 2) * enbw) * 1.11 / amp                        # both referred to the photocurrent
+# The LED is on for half of the read and the answer is (mean with the LED on) - (mean with it off).
+# Each mean averages T/2 of white noise, and their difference doubles the variance, so the noise on the
+# signal is 2x what a steady signal averaged for the whole read would have. (Up to here this model used
+# 1.11, the sine-reference figure, which was too kind by 1.8x.) The amplifier's own low-pass trims about
+# 10% off this; that is left out, so the number errs on the safe side.
+CHOP_PENALTY = 2.0
+noise350 = np.sqrt((i_j ** 2 + 2 * q * I_stray350) * enbw) * CHOP_PENALTY / amp
+noise380 = np.sqrt((i_j ** 2) * enbw) * CHOP_PENALTY / amp                # both referred to the photocurrent
 lod_elec = 3 * noise350 / sig350                                     # cells/mL, clean water
 # rev A timing for comparison: 1 kHz chop, 6 s per colour
 lod_rev_a = lod_elec * amp / lockin_fraction(1000.0) * math.sqrt(P["T_int_s"] / 6.0)
@@ -164,6 +170,16 @@ R["optics"] = dict(
     lod_two_colour_with_fuel_cells_mL=pct(lod_dual),
     improvement_two_colour_vs_single_median=float(np.median(lod_single) / np.median(lod_dual)),
     literature_anchor="Low-cost 280/350 nm TLF sensor: LOD 1.4e3 CFU/mL in drinking water (Sensors 2018, 18, 2210)",
+    # medians the website's test simulator runs on (web/src/sim.js): photocurrent per cell and per mg/L of
+    # dissolved naphthalenes, and the amplifier constants the virtual cup needs to make ADC samples
+    web_model=dict(
+        trp_350_fA_per_cell_mL=float(np.median(sig350) * 1e15), trp_380_fA_per_cell_mL=float(np.median(sig380) * 1e15),
+        fuel_350_fA_per_mgL=float(np.median(bg350 / (naph_M * 128.17 * 1e3)) * 1e15),
+        fuel_380_fA_per_mgL=float(np.median(bg380 / (naph_M * 128.17 * 1e3)) * 1e15),
+        k_trp=float(np.median(k_trp)), k_fuel=float(np.median(k_fuel)), fuel_ratio_sigma=0.03,
+        tia_johnson_fA_per_rtHz=i_j * 1e15, Rf_ohm=P["Rf"], tau_s=P["Rf"] * P["Cf"],
+        T_colour_s=P["T_int_s"], T_ref_s=P["T_ref_s"], chop_hz=P["chop_hz"], chop_penalty=CHOP_PENALTY,
+    ),
 )
 
 plots.detection(lod_elec, lod_dual, lod_single)

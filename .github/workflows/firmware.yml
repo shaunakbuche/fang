@@ -15,3 +15,6 @@ jobs:
       - name: Record and history (15 tests)
         working-directory: firmware/core
         run: cc -O2 -std=c99 -Wall -Wextra -Werror fang_core.c fang_record.c test_fang_record.c -lm -o record_tests && ./record_tests
+      - name: Virtual cup, the firmware run on simulated samples (11 scenarios)
+        working-directory: firmware/sim
+        run: cc -O2 -std=c99 -Wall -Wextra -Werror ../core/fang_core.c ../core/fang_record.c fang_virtual.c test_fang_virtual.c -lm -o virtual_tests && ./virtual_tests

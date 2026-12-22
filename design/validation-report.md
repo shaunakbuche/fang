@@ -20,9 +20,9 @@ Every number here comes from `simulation/fang_sim.py`, `simulation/spice/*.cir`,
 | Result | Median (5–95%) |
 |---|---|
 | 350 nm signal from 10⁴ cells/mL | 60 fA (32–105) |
-| Noise (8.5 s lock-in, 500 Hz chop; the amplifiers pass 81% of the signal) | 4.3 fA rms |
-| **LOD, clean water** | **2.1×10³ cells/mL (1,200–4,000), rev B read plan as in firmware** |
-| The same with rev A timing (1 kHz chop passes 62%, 6 s reads) | 3.3×10³ cells/mL |
+| Noise (8.5 s lock-in, 500 Hz chop; the amplifiers pass 81% of the signal; LED on half the time) | 7.7 fA rms |
+| **LOD, clean water** | **3.8×10³ cells/mL (2,200–7,300), rev B read plan as in firmware** |
+| The same with rev A timing (1 kHz chop passes 62%, 6 s reads) | 5.9×10³ cells/mL |
 | LOD with Jet A naphthalenes (0.1–2 mg/L), single colour | 1.3×10⁸ (3.0×10⁷–5.2×10⁸) |
 | **LOD with Jet A, two-colour unmixing** | **6.7×10⁶ (1.6×10⁶–2.8×10⁷)**, 19× better |
 
