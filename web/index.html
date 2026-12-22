@@ -508,10 +508,10 @@
       <div class="head"><h2 id="roadmap-h">Roadmap</h2></div>
       <ol class="runway">
         <li class="done"><time>Oct 2026</time><b>The plan</b><span>Problem, market, unit economics.</span></li>
-        <li class="now"><time>Dec 2026</time><b>Rev A designed</b><span>Circuit board, cup, simulations, firmware.</span></li>
+        <li class="now"><time>Dec 2026</time><b>Rev B designed</b><span>Circuit board, cup, simulations, firmware.</span></li>
         <li><time>Jan–Apr 2027</time><b>Build and bench test</b><span>Built at Georgia Tech's Hive Makerspace. Tested through Georgia Tech Aerospace Engineering.</span></li>
         <li><time>May 2027</time><b>Field trial at Briscoe Field</b><span>Gwinnett County Airport. FANG runs next to the usual fuel checks and kits.</span></li>
-        <li><time>Late 2027</time><b>Field results and rev B</b><span>Share the trial data with operators and fuel-quality groups. Cheaper parts, fleet-wide maps.</span></li>
+        <li><time>Late 2027</time><b>Field results and rev C</b><span>Share the trial data with operators and fuel-quality groups. Cheaper parts, fleet-wide maps.</span></li>
       </ol>
       <div class="trial">
         <p><b>Our field trial starts at Briscoe Field in May 2027.</b> Fly on jet fuel somewhere else? FANG can run next to your usual fuel checks too, at no cost to you.</p>
@@ -589,8 +589,8 @@
       <div class="head"><h2 id="worked-h">One test, in numbers</h2>
         <p class="sub">One example from our model, step by step. Bench tests set the real levels.</p></div>
       <ol class="calc">
-        <li><b>Check for water</b><span class="eq">|Z| = 34 kΩ</span><span>Under 3 MΩ, so there is free water. The UV light may turn on.</span></li>
-        <li><b>Read two colours</b><span class="eq">350 nm: 1,260 pA<br>380 nm: 144 pA</span><span>Each is a 6-second read that only counts light flashing in step with the LED.</span></li>
+        <li><b>Check for water</b><span class="eq">|Z| = 27 kΩ</span><span>Under 3 MΩ, so there is free water. The UV light may turn on.</span></li>
+        <li><b>Read two colours</b><span class="eq">350 nm: 1,260 pA<br>380 nm: 144 pA</span><span>Each is an 8.5-second read that only counts light flashing in step with the LED.</span></li>
         <li><b>Know the fuel</b><span class="eq">fuel 0.100, microbes 0.40</span><span>Share of each glow that shows up at 380 nm. The fuel's share is learned from this fuel's dry drains.</span></li>
         <li><b>Subtract the fuel</b><span class="eq">(144 − 0.100 × 1,260) ÷ (0.40 − 0.100) = 60 pA</span><span>That is the microbe glow. The fuel's own 1,200 pA is taken out.</span></li>
         <li><b>Check the error</b><span class="eq">±12 pA</span><span>If the fuel's share is 3% off, the answer moves 12 pA. 60 pA is five times that, so it is real.</span></li>
@@ -628,11 +628,11 @@
   <!-- ====================================================== SPECS -->
   <section class="ramp" id="ramp" aria-labelledby="ramp-h">
     <div class="wrap"><div class="head"><h2 id="ramp-h">Specifications</h2>
-        <p class="sub">FANG rev A, as designed. Numbers marked "simulated" come from our models. Bench tests measure them next.</p></div><div class="panel spec-panel">
+        <p class="sub">FANG rev B, as designed. Numbers marked "simulated" come from our models. Bench tests measure them next.</p></div><div class="panel spec-panel">
       
       <ul class="kpis">
         <li><b>60 s</b><span>to an answer</span></li>
-        <li><b>1.1 mL</b><span>free water the pins detect, about 20 drops (simulated)</span></li>
+        <li><b>0.12 mL</b><span>free water the pins detect, about 2 drops (simulated)</span></li>
         <li><b>~2,000</b><span>bacteria per mL it can spot (simulated)</span></li>
         <li><b>250</b><span>tests per USB-C charge</span></li>
         <li><b>220 g</b><span>100 × 80 × 112 mm</span></li>
@@ -691,7 +691,7 @@
             <p class="ph-meta">Aircraft 07<br><b>Left wing sump</b></p>
             <div class="ph-result"><i aria-hidden="true"></i><div><b>Yellow</b><span>Rising biology. Drain and re-test.</span></div></div>
             <dl class="ph-rows">
-              <div><dt>Free water</dt><dd>Yes, 34 kΩ</dd></div>
+              <div><dt>Free water</dt><dd>Yes, 27 kΩ</dd></div>
               <div><dt>Microbe glow</dt><dd>60 pA</dd></div>
               <div><dt>Share of red level</dt><dd>0.40</dd></div>
               <div><dt>Fuel glow removed</dt><dd>1,200 pA</dd></div>
@@ -783,7 +783,7 @@
         <div><dt>Most trainers burn avgas. Does FANG work on it?</dt><dd>The water check works on any fuel. The microbe check is tuned for jet fuel. Avgas glows differently, so it would need its own tuning. We start with jet-fuel fleets: turboprops, helicopters, diesel trainers and charter. That's the fuel the May 2026 warning was about<a class="cite" href="#s11">11</a>.</dd></div>
         <div><dt>Is it safe to use electronics at the fuel drain?</dt><dd>Fuelling areas count as danger zones for sparks<a class="cite" href="#s20">20</a>. FANG uses very little power, has a sealed battery and just one button. Trial cups follow each operator's safety rules. Before we sell any, FANG gets a spark-safety test.</dd></div>
         <div><dt>Is the UV light safe?</dt><dd>It sits under the cup's floor and shines up into the fuel, which soaks it up. It runs only when the cup is upright, still and has liquid over the window. An empty cup gets a 50-millisecond check, then nothing. A UV eye-safety check (IEC 62471) comes before we sell any.</dd></div>
-        <div><dt>What if there's only a drop of water?</dt><dd>The pins need about 1 mL of water to trip (simulated). Below that the light is green. If a smaller film on the window glows like microbes, FANG shows yellow and asks for another drain. Our first bench test measures the real amount.</dd></div>
+        <div><dt>What if there's only a drop of water?</dt><dd>The pins lie on the floor with their tips on the window. In our model, about two drops wet the window and the pins together. Water under fuel can bead, so one drop may still miss them. If a film like that glows like microbes, FANG shows yellow. Our first bench test measures the real amount.</dd></div>
         <div><dt>What's your biggest unknown?</dt><dd>How brightly a real tank colony glows. If it glows like the protein it carries, FANG catches 86% of problems before they get bad. If it glows like single bacteria, FANG is too late. That's our first lab test. If it goes badly, we'll read longer and time the glow.</dd></div>
       </dl></div>
     </div>

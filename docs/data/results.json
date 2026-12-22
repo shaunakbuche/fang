@@ -39,8 +39,11 @@
    ],
    "od": 4.0,
    "Rf": 100000000.0,
-   "T_int_s": 20.0,
+   "Cf": 9.5e-13,
    "T_K": 300.0,
+   "T_int_s": 8.5,
+   "T_ref_s": 1.0,
+   "chop_hz": 500.0,
    "naph_mgL": [
     0.1,
     2.0
@@ -55,15 +58,22 @@
    "95": 104.9780634059226
   },
   "noise_350_fA_rms": {
-   "5": 2.2612545789489533,
-   "50": 2.2650653920904844,
-   "95": 2.276510101660195
+   "5": 4.282175978702097,
+   "50": 4.289392579895921,
+   "95": 4.311065619658395
   },
   "tia_johnson_fA_per_rtHz": 12.873228033403276,
+  "lockin_fraction_500Hz": 0.8100101918045448,
+  "lockin_fraction_1kHz": 0.6239157033899401,
   "lod_clean_water_cells_mL": {
-   "5": 647.7305338922379,
-   "50": 1127.7821163949252,
-   "95": 2131.19708327825
+   "5": 1226.6182493235492,
+   "50": 2135.7000370479645,
+   "95": 4035.883903057033
+  },
+  "lod_clean_water_rev_a_timing_cells_mL": {
+   "5": 1895.4303317474066,
+   "50": 3300.1878391807613,
+   "95": 6236.444606530236
   },
   "lod_single_colour_with_fuel_cells_mL": {
    "5": 30185763.941564634,
@@ -71,25 +81,29 @@
    "95": 522606444.6877732
   },
   "lod_two_colour_with_fuel_cells_mL": {
-   "5": 1593152.7783432268,
-   "50": 6657645.086814066,
-   "95": 27581656.82149065
+   "5": 1593251.6574401208,
+   "50": 6657717.836333195,
+   "95": 27581673.689788885
   },
-  "improvement_two_colour_vs_single_median": 18.94758650859822,
+  "improvement_two_colour_vs_single_median": 18.94737946650947,
   "literature_anchor": "Low-cost 280/350 nm TLF sensor: LOD 1.4e3 CFU/mL in drinking water (Sensors 2018, 18, 2210)"
  },
  "impedance": {
-  "cell_constant_per_m": 328.4062092737803,
-  "z_1kHz_fresh_water_ohm": 34724.54772172658,
-  "z_1kHz_salty_water_ohm": 6548.836912392734,
-  "z_1kHz_jetA_ohm": 2843782251.0043955,
-  "fuel_to_water_ratio_1kHz": 81895.44393187553,
+  "cell_constant_per_m": 257.5734974696316,
+  "z_1kHz_fresh_water_ohm": 27234.93938958948,
+  "z_1kHz_salty_water_ohm": 5136.342676386458,
+  "z_1kHz_jetA_ohm": 2230417451.768153,
+  "fuel_to_water_ratio_1kHz": 81895.44393187552,
   "orders_of_magnitude_separation": 4.9132597414394885,
-  "window_covered_at_mL": 0.11,
-  "electrodes_wet_at_mL": 1.08
+  "window_covered_at_mL": 0.12,
+  "electrodes_wet_at_mL": 0.12,
+  "electrodes_wet_at_mL_rev_a": 1.08,
+  "z_1kHz_fresh_water_thin_layer_ohm": 294117.64705882355,
+  "thin_layer_margin_to_3MOhm": 10.2,
+  "cell_constant_rev_a_per_m": 328.4062092737803
  },
  "growth": {
-  "fang_lod_conservative_cells_mL": 6657645.086814066,
+  "fang_lod_conservative_cells_mL": 6657717.836333195,
   "biomass_factor": "10-100 (log-uniform), assumption",
   "heavy_threshold": 1000000.0,
   "doubling_days": "1-5 (log-uniform)",
@@ -111,14 +125,14 @@
     "95": 55.305396289671386
    },
    "FANG, conservative": {
-    "5": 21.686369982862903,
-    "50": 43.82545581338794,
-    "95": 89.72975802309084
+    "5": 21.68643403221278,
+    "50": 43.82555530741203,
+    "95": 89.72978094817775
    },
    "FANG, realistic biomass": {
-    "5": 16.027404427634323,
-    "50": 32.61353804645538,
-    "95": 67.99213543981203
+    "5": 16.02740997377658,
+    "50": 32.613602831800044,
+    "95": 67.99234605159887
    }
   },
   "days_of_warning_before_heavy": {
@@ -133,30 +147,30 @@
     "95": 30.766290418917485
    },
    "FANG, conservative": {
-    "5": -17.19518330572372,
-    "50": -6.297766956739309,
-    "95": -1.94129557926011
+    "5": -17.19518915017514,
+    "50": -6.297846074282177,
+    "95": -1.9414074889572066
    },
    "FANG, realistic biomass": {
-    "5": -1.6265249486157187,
-    "50": 3.8564675526412486,
-    "95": 15.035339735180742
+    "5": -1.6265316113616137,
+    "50": 3.8564210130108094,
+    "95": 15.034913972194563
    }
   },
   "note": "Kits detect lower levels but only on the day they are used, plus ~4 days incubation."
  },
  "power": {
-  "energy_per_test_J": 23.48470588235294,
+  "energy_per_test_J": 22.425882352941176,
   "breakdown_J": {
-   "UV LED (100 mA, 9 V boost, 50% duty)": 10.588235294117647,
+   "UV LED (100 mA, 9 V boost, 50% duty)": 9.529411764705882,
    "ESP32-S3 active, radio off": 9.31764705882353,
    "BLE result sync": 1.3976470588235295,
    "analog front end + ADC + AD5933": 1.9411764705882355,
    "status LED": 0.24
   },
-  "tests_per_charge": 241.05049594229035,
+  "tests_per_charge": 252.43153918791313,
   "standby_days": 260.4166666666667,
-  "days_per_charge_at_6_tests_per_day": 34.805549826782745
+  "days_per_charge_at_6_tests_per_day": 36.22030835734246
  },
  "network": {
   "sources": 6,
