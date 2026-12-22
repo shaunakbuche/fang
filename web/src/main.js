@@ -119,16 +119,18 @@ function wantFlight() {
     if (filmOn) return;
     try { flight = new FlightView(fpView); } catch (e) { flight = null; cockpit = new Cockpit(fpView); cockpit2d = true; }
     fpView.hidden = false; if (poster) poster.hidden = true;
+    gStage.classList.add('is-live');                          // the drawn cockpit goes with the live view only
     buildHero();
   }).catch(() => {});
 }
 if (film && !saveData) {
   const portrait = matchMedia('(orientation: portrait)');
   const ext = film.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
-  const pick = () => `./media/flight${portrait.matches ? '-p' : ''}.${ext}`;   // phones get a cut of the centre: half the bytes
+  const pick = () => `./media/flight${portrait.matches ? '-p' : ''}.${ext}`;   // phones get their own upright cut
   const tryFilm = () => {
     if (filmOn || filmBad || !isFinite(film.duration) || film.duration <= 0) return;
     filmOn = true; film.hidden = false; fpView.hidden = true; if (poster) poster.hidden = false;
+    gStage.classList.remove('is-live');
     film.currentTime = film.duration - 0.05;                  // warm the tail of the file for seeks
     filmT = -1; lastP = -1;                                   // then the scroll sets the real frame
   };

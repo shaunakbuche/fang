@@ -27,7 +27,7 @@ By Shaunak Buche and Vishesh Sood.
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
 | [`firmware/`](firmware) | Portable C measurement core + record/history code + ESP-IDF application for the ESP32-S3, with the Bluetooth link to the app | Core **45/45** and record **15/15** host tests pass, and the virtual cup (`firmware/sim`) ends 11 simulated scenarios the way the rules say (all run in CI); **builds clean** with ESP-IDF 5.3 for the ESP32-S3 (625 KB image, 40% of the app partition free). Not yet run on hardware |
 | [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
-| [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
+| [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, a test simulator that runs the firmware core in the browser, business plan. [`web/tools/film`](web/tools/film) holds the scripts that render the opening film | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
 
 ## Headline numbers
@@ -67,3 +67,5 @@ Needs KiCad 7 (`kicad-cli`, `pcbnew` Python), Java 25 + Freerouting 2.6 (Maven C
 ## Copyright
 
 Copyright © 2026 Shaunak Buche and Vishesh Sood. All rights reserved. FANG is not open source: these files are shared for review only. See [`LICENSE.md`](LICENSE.md).
+
+The night map in the website's opening film is built from map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, used under the Open Database Licence.
