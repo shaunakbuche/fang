@@ -10,7 +10,7 @@ The full rev A board is built in January. These four tests need no FANG board an
 
 | # | Test | What you need | Steps | What it proves | Pass |
 |---|---|---|---|---|---|
-| Q1 | Water pins | Two 316 stainless (A4) M3 screws 6 mm apart through a cup floor, tips 3 mm up; a multimeter; mineral oil as a fuel stand-in (kerosene or Jet A only in a lab); tap water; salt water (1 g/L) | Measure resistance between the pins in dry oil, then with 0.5, 1.0 and 1.5 mL of water added and settled. 5 repeats each. Photograph the meter. | Water is easy to tell from fuel electrically | Fuel reads open (over limit) every time; any water reads under 1 MΩ |
+| Q1 | Water pins | Two 316 stainless (A4) M3 screws 6 mm apart through a cup floor, tips 3 mm up; a multimeter; mineral oil as a fuel stand-in (kerosene or Jet A only in a lab); tap water; salt water (1 g/L) | Measure resistance between the pins in dry oil, then with 0.1, 0.25, 0.5, 1.0, 1.5 and 3 mL of water added and settled. 5 repeats each. Photograph the meter, and photograph where the water sits: one flat layer, or a bead? | Water is easy to tell from fuel electrically | Fuel reads open (over limit) every time; any water that touches both pins reads under 1 MΩ. Record the smallest volume that trips them: the 1.1 mL in our model assumes a flat layer, and water under fuel tends to bead |
 | Q2 | Glow spectra (university fluorometer) | A lab spectrofluorometer with quartz cuvettes; L-tryptophan; yeast or *E. coli* K-12 at known counts | Excite at 280 nm, record emission 300–450 nm for: clean water; tryptophan at 1, 10, 100 µg/L; yeast or bacteria at 3–4 dilutions | The microbe glow is there and grows with the count | Straight-line response; record the smallest count that stands above clean water |
 | Q3 | Fuel's own glow | As Q2, plus water shaken with kerosene or Jet A for 1 hour, then separated | Record the same spectra for fuel-contacted water, alone and with tryptophan or microbes added | Jet fuel glows where microbes do, and the 350/380 nm ratio tells them apart | Ratio for fuel-water and for microbes differs by at least 3×; two-colour estimate within ±30% of the added amount |
 | Q4 | Cup mock-up | 3D-printed cup shell (from `mechanical/`), clear window insert | Drain water-in-fuel into it and film the water sliding onto the window | The cone floor collects the water where the sensor reads | Water covers the window within 30 seconds |
@@ -33,14 +33,16 @@ The full rev A board is built in January. These four tests need no FANG board an
 | B8 | Fuel fungus, biomass factor | *Hormoconis resinae* (culture collection, BSL-1) in Bushnell-Haas under Jet A, 2–4 weeks | as B7 | TLF per CFU compared with B7: **measures the biomass factor** |
 | B9 | Side by side with kits | Split samples: FANG vs FUELSTAT One (and a lab IP385 subset) | kits, partner lab | agreement on negligible / moderate / heavy ≥ 80% |
 | B10 | Free water | Fresh, salty (2,000 µS/cm) and biofilm water in Jet A; drops added 0.05–2 mL | pipettes | water detected at ≤ 1.2 mL, never in dry fuel (0/50 false) |
-| B11 | UV interlock | Tilt, shake, empty cup, lid off; measure UV leakage with a UV-C meter at 10 cm | UV-C radiometer | no emission in 7 of 8 interlock states; leakage below exposure limits |
+| B11 | UV interlock | Tilt, shake, empty cup, lid off; measure UV leakage with a UV-C meter at 10 cm | UV-C radiometer | no full read in 7 of 8 interlock states; an empty, upright cup gets the 50 ms probe only; leakage below exposure limits |
 | B12 | Fuel compatibility | 7-day soak of PC, POM, FKM, 316L, epoxy in Jet A and 100LL at 40 °C (ASTM D471-style mass/volume change) | balance, oven | < 2% mass change, no crazing |
 | B13 | Drop and handling | 1.2 m drops onto concrete (6 faces), gloved one-hand operation | — | no leaks, optics recalibrate within 5% |
 | B14 | Battery life | Automated test every 10 min until cut-off | rig | ≥ 200 tests per charge |
+| B15 | Lock-in timing | Scope LED_PULSE against the ADS1220 DRDY line during a read. Then compare the lock-in amplitude with a DC (LED held on) reading of the same sample | scope, firmware log | LED edge within 20 µs after each DRDY; amplitude 55–70% of DC at the 1 kHz chop, equal within 3% on the two colour channels. Try `CHOP_CONV 2` and keep whichever gives the lower noise |
+| B16 | Gain and empty-cup probe | Log the 50 ms probe and the chosen gain for: empty cup, dry Jet A, water only, water under Jet A. 10 repeats each | firmware log | No clipped read in any case; probe amplitude in dry Jet A at least 10× the empty cup, which sets `PROBE_MIN_V`; the empty cup always ends in "test again" |
 
 ## Order
 
-B1–B4 (electronics alive), then B5–B6 (does the optics work, does unmixing work), then B10–B11 (safety + water), then B7–B9 (biology), then B12–B14 (ruggedness). B5, B6 and B8 decide whether rev B keeps the spectral approach or adds lifetime detection.
+B1–B4 and B15–B16 (electronics alive, reads in step and in range), then B5–B6 (does the optics work, does unmixing work), then B10–B11 (safety + water), then B7–B9 (biology), then B12–B14 (ruggedness). B5, B6 and B8 decide whether rev B keeps the spectral approach or adds lifetime detection.
 
 ## Reporting
 

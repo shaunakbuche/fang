@@ -63,6 +63,87 @@ static void test_unmix(void)
     CHECK(c2.k_fuel == before, "biological-looking reading is not learned as fuel");
 }
 
+static void test_lockin_stream(void)
+{
+    /* the firmware pushes samples one at a time: same answer as the stored-array version, no 96 kB buffer */
+    enum { N = 12001 };                      /* odd on purpose: the unpaired last sample is ignored */
+    static double s[N];
+    for (int i = 0; i < N; i++) s[i] = 0.01 + 3e-5 * i * 0.0005 + 5e-6 * gauss() + ((i % 2 == 0) ? 2e-6 : 0);
+    double se_a, a = fang_lockin(s, N, &se_a), se_b;
+    fang_lockin_t li; fang_lockin_init(&li);
+    for (int i = 0; i < N; i++) fang_lockin_push(&li, s[i]);
+    double b = fang_lockin_finish(&li, &se_b);
+    CHECK(a == b && se_a == se_b && li.pairs == N / 2, "streaming lock-in matches the stored-array lock-in exactly");
+    CHECK(!fang_lockin_clipped(&li, 2.048 / 64), "a 10 mV background is inside the +/-32 mV range at gain 64");
+    /* the fuel's own glow (126 mV in the worked example) would rail the ADC at gain 64: it must be caught */
+    fang_lockin_init(&li);
+    for (int i = 0; i < 400; i++) fang_lockin_push(&li, (i % 2 == 0) ? 2.048 / 64 : 0.001);
+    fang_lockin_finish(&li, NULL);
+    CHECK(fang_lockin_clipped(&li, 2.048 / 64), "a read that hits the ADC rail is flagged as clipped");
+    /* a sample the ADC never delivered (timeout -> NaN) spoils the read instead of hanging or passing */
+    fang_lockin_init(&li);
+    for (int i = 0; i < 400; i++) fang_lockin_push(&li, i == 123 ? NAN : 0.001);
+    CHECK(isfinite(fang_lockin_finish(&li, NULL)) && fang_lockin_clipped(&li, 2.048), "a dropped ADC sample is flagged");
+    fang_lockin_init(&li);
+    CHECK(fang_lockin_clipped(&li, 2.048), "a read with no samples is never trusted");
+}
+
+static void test_gain(void)
+{
+    /* auto-range: probe at gain 1, then use the most gain that leaves 40% headroom */
+    CHECK(fang_pick_gain(0.126, 2.048, 0.6, 7) == 3, "126 mV of fuel glow -> gain 8, not the gain 64 that clips");
+    CHECK(fang_pick_gain(5.5e-6, 2.048, 0.6, 7) == 7, "a few microvolts -> full gain 128");
+    CHECK(fang_pick_gain(2.0, 2.048, 0.6, 7) == 0 && fang_pick_gain(NAN, 2.048, 0.6, 7) == 0, "a huge or missing probe -> gain 1");
+}
+
+static void test_quality(void)
+{
+    fang_optics_cal_t cal = {.k_fuel = 0.100, .k_trp = 0.400, .gain_350 = 1.0, .tempco = -0.015, .t_ref_c = 25};
+    fang_optics_raw_t raw = {.s350 = 1260, .s380 = 144, .ref = 1.0, .temp_c = 25};
+    /* worked example on the website: (144 - 0.100 x 1260) / (0.40 - 0.100) = 60 */
+    CHECK(fabs(fang_unmix(&raw, &cal).trp - 60.0) < 1e-9, "worked example: 60 pA of microbe glow under 1,200 pA of fuel glow");
+    /* noise: sqrt(se380^2 + (k_fuel se350)^2) / (k_trp - k_fuel) */
+    double n = fang_unmix_noise(&raw, 3.0, 0.4, &cal);
+    CHECK(fabs(n - sqrt(0.4 * 0.4 + 0.3 * 0.3) / 0.3) < 1e-12, "noise on the unmixed glow follows from the two lock-in errors");
+    CHECK(!isfinite(fang_unmix_noise(&raw, NAN, 0.4, &cal)), "an unknown lock-in error gives an unknown (infinite) noise");
+
+    /* the fuel ratio is only ever learned from a reading that looks like jet fuel */
+    fang_optics_cal_t c = cal;
+    fang_optics_raw_t odd = {.s350 = 100, .s380 = 30, .ref = 1, .temp_c = 25};    /* 0.30: between fuel and microbes */
+    fang_optics_raw_t low = {.s350 = 100, .s380 = 2, .ref = 1, .temp_c = 25};     /* 0.02: not fuel either */
+    CHECK(!fang_learn_fuel_ratio(&c, &odd, 0.05) && !fang_learn_fuel_ratio(&c, &low, 0.05) && c.k_fuel == 0.100,
+          "a ratio outside the jet-fuel window is never learned");
+    fang_optics_raw_t batch = {.s350 = 100, .s380 = 11.35, .ref = 1, .temp_c = 25};
+    CHECK(fang_relearn_fuel_ratio(&c, &batch) && fabs(c.k_fuel - 0.1135) < 1e-12, "new fuel load: one clean dry read sets the ratio");
+    CHECK(!fang_relearn_fuel_ratio(&c, &odd) && fabs(c.k_fuel - 0.1135) < 1e-12, "even a relearn refuses a non-fuel ratio");
+
+    /* decisions that end in 'test again' instead of a wrong colour */
+    const fang_limits_t *L = &FANG_DEFAULT_LIMITS;
+    const char *why;
+    fang_test_t ok = {.upright_and_still = true, .led_current_ma = 100, .ref_amplitude = 0.4, .water = FANG_WATER,
+                      .optics = {.trp = 2.0, .fuel = 50, .valid = true}, .trp_noise = 0.02, .vbat = 3.9};
+    CHECK(fang_decide(&ok, L, &why) == FANG_RED, "a quiet, unclipped read still gives RED");
+    fang_test_t t = ok; t.trp_noise = 0.5;
+    CHECK(fang_decide(&t, L, &why) == FANG_ABORT, "a noisy read asks for a re-test instead of showing RED");
+    t = ok; t.clipped = true;
+    CHECK(fang_decide(&t, L, &why) == FANG_ABORT, "a clipped read (sunlight on the sensor) asks for a re-test");
+    t = ok; t.vbat = 3.1;
+    CHECK(fang_decide(&t, L, &why) == FANG_ABORT, "a low battery asks for a charge, not a result");
+    t = ok; t.water = FANG_DRY; t.no_liquid = true; t.led_current_ma = 0; t.optics.valid = false;
+    CHECK(fang_decide(&t, L, &why) == FANG_ABORT, "an empty cup never shows GREEN");
+    printf("  empty-cup reason: %s\n", why);
+
+    /* the blind zone: a water film too small for the pins, but glowing like microbes */
+    fang_test_t dry = ok; dry.water = FANG_DRY; dry.optics.trp = 0.1;
+    CHECK(fang_decide(&dry, L, &why) == FANG_GREEN && fang_fuel_read_is_clean(&dry, L), "clean dry fuel: GREEN, and the fuel ratio may be learned");
+    dry.optics.trp = 1.4;
+    CHECK(fang_decide(&dry, L, &why) == FANG_YELLOW && !fang_fuel_read_is_clean(&dry, L),
+          "dry pins but a biological glow: YELLOW, and the fuel ratio is left alone");
+    dry.optics.trp = 0.1; dry.upright_and_still = false;
+    CHECK(!fang_fuel_read_is_clean(&dry, L), "an aborted read never changes the fuel ratio");
+    CHECK(!fang_fuel_read_is_clean(&ok, L), "a read with water in it never changes the fuel ratio");
+}
+
 static void test_water(void)
 {
     CHECK(fang_classify_water(3.5e4) == FANG_WATER, "fresh free water (35 kOhm) -> water");
@@ -98,13 +179,15 @@ static void test_uv_interlock(void)
     for (int m = 0; m < 8; m++) ok += fang_uv_permitted(m & 1, m & 2, m & 4);
     CHECK(ok == 1, "UV LED permitted in exactly one of 8 interlock states");
     CHECK(fang_uv_permitted(true, true, true), "UV allowed when upright, liquid present, seated");
+    CHECK(fang_uv_probe_permitted(true, true) && !fang_uv_probe_permitted(false, true) && !fang_uv_probe_permitted(true, false),
+          "the 50 ms liquid probe still needs an upright, still, seated cup");
 }
 
 int main(void)
 {
     srand(12);
     printf("FANG core tests\n");
-    test_lockin(); test_unmix(); test_water(); test_decide(); test_uv_interlock();
+    test_lockin(); test_lockin_stream(); test_gain(); test_unmix(); test_quality(); test_water(); test_decide(); test_uv_interlock();
     printf("%d passed, %d failed\n", passes, fails);
     return fails ? 1 : 0;
 }

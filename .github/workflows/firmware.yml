@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Measurement core (21 tests)
+      - name: Measurement core (45 tests)
         working-directory: firmware/core
         run: cc -O2 -std=c99 -Wall -Wextra -Werror fang_core.c test_fang_core.c -lm -o core_tests && ./core_tests
       - name: Record and history (15 tests)

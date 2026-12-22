@@ -2,14 +2,16 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "fang_core.h"
 
 void   board_init(void);
 void   afe_power(bool on);
 void   ads1220_init(void);
 void   ads1220_set_channel(uint8_t mux, uint8_t gain_log2);
-double ads1220_read_volts(uint8_t gain_log2);
+double ads1220_read_volts(uint8_t gain_log2);        /* NAN if the ADC does not answer */
+#define ADS1220_FULL_SCALE_V 2.048                    /* at gain 1; divide by the gain */
 void   uv_led_enable(bool on);
-size_t capture_chopped(double *buf, size_t n, uint8_t gain_log2, double *led_ma);
+bool   capture_lockin(fang_lockin_t *li, size_t half_periods, uint8_t gain_log2, double *led_ma);
 double ad5933_impedance(double f_hz, double gain_factor);
 double tmp117_read_c(void);
 void   lis3dh_init(void);

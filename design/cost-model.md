@@ -31,7 +31,8 @@ The prototype cost is dominated by two catalogue bandpass filters ($175 for 350 
 |---|---|
 | Price: flight schools / repair shops | $499 / $899 one-time |
 | Subscription | $15 per aircraft per month (FANG Network, logging, alerts) |
-| Gross margin on hardware, rev A at volume | 73% ($499), 85% ($899) |
+| Gross margin on hardware, rev A at volume (parts, assembly and shipping only) | 73% ($499), 85% ($899) |
+| The same, all-in (adds calibration, packaging, duties, warranty: see the three-year plan) | 68% ($499), 82% ($899) |
 | Gross margin after cost-down | ~80% ($499) |
 | Fixed costs, year 1 | $65 provisional patent (micro entity), $600 validation materials, $240/yr hosting |
 

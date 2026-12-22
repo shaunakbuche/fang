@@ -1,0 +1,54 @@
+# Design review, 21 December 2026
+
+A pass over the whole product before the board is built. It found six problems in the firmware that would
+have shown up on the first day of bench testing, and fixed them. It left the cup's geometry and every
+headline number alone. Nothing here has run on hardware yet.
+
+## Fixed in the firmware
+
+| # | Problem | What it would have done | Fix |
+|---|---|---|---|
+| 1 | The LED chop was timed by the ESP32, the ADC by its own oscillator | The ADC's 0.5 ms conversions drift across the LED edges. The lock-in loses or inverts the signal, the reference reads negative, and every test ends in "test again" (`firmware/tools/chop_sync_sim.py`, simulated) | The LED is switched the moment each ADC conversion finishes, so every conversion sees one LED state |
+| 2 | Both colours were read at a fixed gain of 64 (±32 mV range) | The fuel's own glow in the worked example is 126 mV at the amplifier. The read would clip, with no check | A 50 ms look at gain 1 picks the gain for each 6 s read. Any read that touches the ADC rails ends in "test again" |
+| 3 | "Is there liquid?" was true whenever the impedance was a finite number | It always is. The UV LED would run for 18 s in an empty cup | A 50 ms UV probe looks for the fuel's glow. No water on the pins and no glow means no full read |
+| 4 | The fuel's glow ratio was learned from any dry reading | It was learned even from a tilted or failed read, and from any ratio below the microbe ratio | Learned only from a dry read that passed every check and came out GREEN, and only if the ratio looks like jet fuel (0.05 to 0.20) |
+| 5 | Waiting for the ADC had no time limit | A dead ADC would hang the cup with the UV supply on | 5 ms time limit; the read is marked bad |
+| 6 | The lock-in's noise estimate was computed and thrown away | A noisy read (sunlight, a shaking hand) gave a colour anyway | Noise on the microbe glow above a third of the yellow line ends in "test again" |
+
+Also: the 96 kB sample buffer is gone (the lock-in now runs one sample at a time), the cup asks for a
+charge below 3.3 V instead of testing, and the app has a "new fuel" command for a change of fuel supplier.
+Core host tests went from 21 to 45. The ESP32-S3 build is 625 KB.
+
+One repo fix: `firmware/esp32/sdkconfig.defaults` was being ignored by git, so a fresh clone could not
+build the Bluetooth code. It is now tracked.
+
+## Found, not changed: these need a bench result or your decision
+
+**1. The pins need about 1 mL of water. The window needs about 0.1 mL.**
+Between those two volumes the pins read dry and the light is green, but a water film can sit on the window.
+The firmware now shows yellow if that film glows like microbes. It can't tell a faintly glowing film from a
+new fuel load: two colours aren't enough for that.
+
+The 1.1 mL is from a flat-layer model. Water under jet fuel beads (the capillary length is about 4 to 5 mm),
+so the real number may be larger. Bench test Q1 now measures it at six volumes. For rev B, the pins should
+sit where the first drop collects: at the window's edge, not 14 mm out on the cone wall.
+
+This was left alone because the paper and the simulated campaign both state the 1.1 mL figure.
+
+**2. At a 1 kHz chop the photodiode amplifiers pass about 63% of the signal.**
+The 100 MΩ amplifiers have a 1.68 kHz bandwidth, so they are still settling for the first part of every
+0.5 ms half period. The optical simulation assumes all of the signal. If the bench confirms 63%, the
+detection limit is about 1.6 times higher than simulated (about 3,300 bacteria per mL in clean water, not
+2,100), unless the chop is slowed. `CHOP_CONV 2` in `drivers.c` (500 Hz) recovers about 81%. Bench test B15
+measures this. The simulation and the headline number were not changed.
+
+**3. The reference photodiode is read for 6 s.**
+It is thousands of times brighter than the colour channels and needs perhaps 1 s. Giving the other 5 s to
+the two colours would lower the noise by about 16%. Not changed: the paper and the power model state 6 s
+reads.
+
+## What to check first on the real board
+
+Bench tests B15 (lock-in timing) and B16 (gain and the empty-cup probe) in
+[`bench-test-plan.md`](bench-test-plan.md). They take an hour with a scope and decide two constants:
+`PROBE_MIN_V` and `CHOP_CONV`.

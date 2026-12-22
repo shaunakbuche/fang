@@ -24,6 +24,7 @@ static const ble_uuid128_t CHR_HISTORY = FANG_UUID(0x04);
 static const ble_uuid128_t CHR_COMMAND = FANG_UUID(0x05);
 
 #define CMD_CLEAR_HISTORY 0x01
+#define CMD_NEW_FUEL      0x02
 
 static SemaphoreHandle_t s_lock;
 static uint8_t s_summary[FANG_RECORD_SIZE];
@@ -32,7 +33,7 @@ static bool s_have_record;
 static fang_log_t *s_log;
 static uint16_t s_result_handle;
 static uint16_t s_conn = BLE_HS_CONN_HANDLE_NONE;
-static volatile bool s_clear_requested;
+static volatile bool s_clear_requested, s_new_fuel_requested;
 static uint8_t s_own_addr_type;
 static bool s_started;
 
@@ -70,6 +71,9 @@ static int chr_access(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt 
             rc = BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
         } else if (cmd == CMD_CLEAR_HISTORY) {
             s_clear_requested = true;
+            rc = 0;
+        } else if (cmd == CMD_NEW_FUEL) {
+            s_new_fuel_requested = true;
             rc = 0;
         } else {
             rc = BLE_ATT_ERR_REQ_NOT_SUPPORTED;
@@ -221,6 +225,13 @@ bool fang_ble_take_clear_request(void)
 {
     bool r = s_clear_requested;
     s_clear_requested = false;
+    return r;
+}
+
+bool fang_ble_take_new_fuel_request(void)
+{
+    bool r = s_new_fuel_requested;
+    s_new_fuel_requested = false;
     return r;
 }
 

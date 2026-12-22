@@ -7,6 +7,8 @@
  *   ...0003  Record        read           the last test as one JSON object (same as the USB line)
  *   ...0004  History       read           [count][count x 20-byte summaries], oldest first, up to 25 tests
  *   ...0005  Command       write (encrypted link)   0x01 = clear the history after the app has synced it
+ *                                                    0x02 = new fuel load: take the fuel's glow ratio afresh
+ *                                                           from the next clean dry test
  */
 #pragma once
 #include <stdbool.h>
@@ -16,4 +18,5 @@ void fang_ble_set_record(const fang_record_t *r, const char *json);  /* before o
 void fang_ble_start(fang_log_t *log);   /* init NimBLE and advertise; log is the history the phone reads */
 bool fang_ble_connected(void);
 bool fang_ble_take_clear_request(void); /* true once after the phone asked to clear the history */
+bool fang_ble_take_new_fuel_request(void); /* true once after the phone said the fuel load changed */
 void fang_ble_stop(void);

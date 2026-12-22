@@ -87,38 +87,67 @@ void ads1220_set_channel(uint8_t mux, uint8_t gain_log2)
     ads_cmd(ADS_START);
 }
 
-double ads1220_read_volts(uint8_t gain_log2)
+/* Wait for the ADC's data-ready line. A healthy ADS1220 at 2 kSPS answers every 0.5 ms; ten times that
+ * means it is not there, and the read is marked bad instead of hanging the cup with the UV rail on. */
+static bool ads_wait_ready(void)
 {
-    while (gpio_get_level(PIN_ADC_DRDY)) { }
+    int64_t t0 = esp_timer_get_time();
+    while (gpio_get_level(PIN_ADC_DRDY)) if (esp_timer_get_time() - t0 > 5000) return false;
+    return true;
+}
+
+static double ads_fetch(uint8_t gain_log2)
+{
     uint8_t rx[3] = {0}, tx[3] = {0};
     spi_transaction_t t = { .length = 24, .tx_buffer = tx, .rx_buffer = rx };
     spi_device_polling_transmit(s_adc, &t);
     int32_t v = ((int32_t)rx[0] << 16) | (rx[1] << 8) | rx[2];
     if (v & 0x800000) v -= 0x1000000;
-    return v * 2.048 / (1 << gain_log2) / 8388608.0;
+    return v * ADS1220_FULL_SCALE_V / (1 << gain_log2) / 8388608.0;
 }
 
-/* ------------------------------------------------------------------ UV LED + lock-in capture */
-void uv_led_enable(bool on) { gpio_set_level(PIN_LED_PWR_EN, on); if (on) vTaskDelay(pdMS_TO_TICKS(3)); }
+double ads1220_read_volts(uint8_t gain_log2) { return ads_wait_ready() ? ads_fetch(gain_log2) : NAN; }
 
-/* Chop the LED at 1 kHz and sample the selected ADC channel once per half period.
- * Even samples = LED on, odd = LED off (what fang_lockin() expects). */
-size_t capture_chopped(double *buf, size_t n, uint8_t gain_log2, double *led_ma)
+/* ------------------------------------------------------------------ UV LED + lock-in capture */
+void uv_led_enable(bool on) { gpio_set_level(PIN_LED_PULSE, 0); gpio_set_level(PIN_LED_PWR_EN, on); if (on) vTaskDelay(pdMS_TO_TICKS(3)); }
+
+/* Chop the LED and demodulate the selected ADC channel into li. Half period 0 is LED on.
+ *
+ * The ADC is the clock. It converts continuously at 2 kSPS, and each time a conversion finishes the LED is
+ * switched FIRST and the finished conversion is read second. So every conversion sees one LED state from
+ * start to finish, whatever the difference between the ADC's oscillator and the ESP32's (up to 2%). Timing
+ * the LED from the ESP32 instead lets the two drift, and the reads then straddle the LED edges.
+ *
+ * CHOP_CONV conversions make one half period: 1 gives the 1 kHz chop of the rev A design. The 100 MOhm
+ * amplifiers settle in about 0.1 ms, so a bench test may prefer CHOP_CONV 2 with CHOP_SKIP 1 (500 Hz,
+ * first conversion after each edge thrown away). Returns false if the ADC stopped answering. */
+#define CHOP_CONV 1
+#define CHOP_SKIP 0
+bool capture_lockin(fang_lockin_t *li, size_t half_periods, uint8_t gain_log2, double *led_ma)
 {
-    double isum = 0; int icount = 0;
-    int64_t t0 = esp_timer_get_time();
-    for (size_t i = 0; i < n; i++) {
-        gpio_set_level(PIN_LED_PULSE, (i % 2) == 0);
-        while (esp_timer_get_time() - t0 < (int64_t)(i * 500 + 250)) { }   /* sample mid-half-period */
-        buf[i] = ads1220_read_volts(gain_log2);
+    double isum = 0; int icount = 0; bool ok = true;
+    fang_lockin_init(li);
+    gpio_set_level(PIN_LED_PULSE, 1);
+    ads_cmd(ADS_START);                                    /* restart: the first conversion starts with the LED on */
+    for (size_t i = 0; i < half_periods && ok; i++) {
+        double acc = 0;
+        for (int c = 0; c < CHOP_CONV && ok; c++) {
+            if (!ads_wait_ready()) { ok = false; break; }
+            if (c == CHOP_CONV - 1) gpio_set_level(PIN_LED_PULSE, (i % 2) != 0);   /* state for half period i + 1 */
+            double v = ads_fetch(gain_log2);
+            if (c >= CHOP_SKIP) acc += v;
+        }
+        if (!ok) break;
+        fang_lockin_push(li, acc / (CHOP_CONV - CHOP_SKIP));
         if ((i % 2) == 0 && (i % 200) == 0) {
             int raw; adc_oneshot_read(s_adc1, ADC_CHANNEL_2, &raw);
             isum += raw * 3.1 / 4095.0 / LED_SENSE_OHM * 1000.0 * 2.0; icount++;  /* RC averages a 50% duty pulse */
         }
     }
     gpio_set_level(PIN_LED_PULSE, 0);
+    if (!ok) fang_lockin_push(li, NAN);                    /* a missing sample marks the whole read as bad */
     if (led_ma) *led_ma = icount ? isum / icount : 0;
-    return n;
+    return ok;
 }
 
 /* ------------------------------------------------------------------ AD5933 */

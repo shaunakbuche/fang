@@ -23,9 +23,9 @@ By Shaunak Buche and Vishesh Sood.
 | Folder | Contents | Status |
 |---|---|---|
 | [`hardware/`](hardware) | KiCad 7 schematic + PCB for the rev A main board, generated from one Python design file. Gerbers, drill, BOM, pick-and-place, STEP, renders, DRC report | **Schematic verified (331/331 pins), PCB routed, DRC 0 violations, 0 unconnected** |
-| [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web | Concept-complete; optical bench outline to be finalised against the board |
+| [`mechanical/`](mechanical) | Parametric CadQuery model of the cup: 17 parts, STEP/STL per part, assembly STEP, GLB for the web. `fit_check.py` loads the real board into the cup | Rev A.1: **0 collisions, 0 stray-light paths** against the KiCad board ([`fit-report.md`](mechanical/fit-report.md)). Not yet printed |
 | [`simulation/`](simulation) | Optics (photon budget, Monte Carlo LOD, jet-fuel interference), impedance, ngspice circuits, early-warning, power, FANG Network source tracing, economics | All results labelled **SIMULATED**; `results.json` |
-| [`firmware/`](firmware) | Portable C measurement core + record/history code + ESP-IDF application for the ESP32-S3, with the Bluetooth link to the app | Core **21/21** and record **15/15** host tests pass; **builds clean** with ESP-IDF 5.3 for the ESP32-S3 (622 KB image, 41% of the app partition free) |
+| [`firmware/`](firmware) | Portable C measurement core + record/history code + ESP-IDF application for the ESP32-S3, with the Bluetooth link to the app | Core **45/45** and record **15/15** host tests pass (run in CI); **builds clean** with ESP-IDF 5.3 for the ESP32-S3 (625 KB image, 40% of the app partition free). Not yet run on hardware |
 | [`design/`](design) | Design decisions, validation report, bench-test plan (with the quick proof before January), originality search, operator interview kit, video script, funding sources, cost model and three-year plan | |
 | [`web/`](web) | Website source: Vite + three.js + GSAP + Lenis. Scroll story, clickable 3D cup, business plan | Source |
 | [`docs/`](docs) | Built website served by GitHub Pages (`cd web && npm run assets && npm run build`) | Live |
@@ -45,7 +45,7 @@ By Shaunak Buche and Vishesh Sood.
 | Battery | 22.4 J/test, 252 tests/charge (about 4 busy days at a 20-plane school, 36 days at 6 tests a day), 260 days standby | calculation |
 | FANG Network | contaminated fuel source found in a median 5 days (40-aircraft base) | simulation |
 | Prototype BOM | $525 (two catalogue optical filters are $325 of it) | `hardware/outputs/cost_summary.json` |
-| Volume parts / COGS | $107 / $133 at 1k units → 73% margin at $499; cost-down target $75 parts | cost model |
+| Volume parts / cost to build and ship | $107 / $158 at 1,000 a year, all-in (assembly, QA, calibration, packaging, shipping) → 68% margin at $499; cost-down target $75 parts | [`design/cost-model.md`](design/cost-model.md) |
 
 <p align="center">
   <img src="simulation/figures/optics_lod_montecarlo.png" alt="Simulated limit of detection from the Monte Carlo optics model" width="640">
@@ -54,7 +54,7 @@ By Shaunak Buche and Vishesh Sood.
 
 The biggest open question is how much tryptophan-like fluorescence a real tank biofilm carries per colony. Conservative (free bacteria only), FANG sees growth late; with fungal and biofilm biomass at 10–100× more protein per colony, it catches 86% of contaminations before "heavy". The first bench tests measure exactly this. See [`design/validation-report.md`](design/validation-report.md).
 
-The full method and results are written up in the research paper ([`web/public/fang-research-paper.pdf`](web/public/fang-research-paper.pdf)), with a one-page summary ([`web/public/fang-one-page.pdf`](web/public/fang-one-page.pdf)). Both use the IEEE conference template; the LaTeX sources are in `paper/ieee/` (build with `latexmk -pdf paper.tex`), and the paper's figures come from `FANG_FIGS=ieee python3 simulation/fang_sim.py`.
+The full method and results are written up in the research paper ([`web/public/fang-research-paper.pdf`](web/public/fang-research-paper.pdf)), with a one-page summary ([`web/public/fang-one-page.pdf`](web/public/fang-one-page.pdf)). The paper's LaTeX source is in `paper/journal/` (IEEE journal template; build with `latexmk -pdf paper.tex`); the one-page summary and an earlier conference-format draft are in `paper/ieee/`. The figures come from `FANG_FIGS=ieee python3 simulation/fang_sim.py`. The paper also reports a simulated end-to-end campaign ([`data/`](data)), labelled simulated throughout.
 
 ## Rebuild everything
 

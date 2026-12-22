@@ -2,6 +2,7 @@ FANG core tests
   lock-in (noise): recovered 0.832 uV (true 1.000), std err 0.171 uV
   lock-in (+2 mV hum): recovered 0.850 uV
   unmix: tryptophan 1.0000 (true 1), fuel 100.00 (true 100)
-  fuel ratio learned: 0.1040 (true 0.104)
+  fuel ratio learned: 0.1035 (true 0.104)
+  empty-cup reason: nothing over the window: fill the cup and test again
   RED reason: water with microbial growth: send a sample to the lab
-21 passed, 0 failed
+45 passed, 0 failed

@@ -11,5 +11,6 @@ hardware/outputs/fang-cpl-raw.csv
 firmware/esp32/build/
 firmware/esp32/managed_components/
 firmware/esp32/sdkconfig*
+!firmware/esp32/sdkconfig.defaults
 .DS_Store
 web/node_modules/
