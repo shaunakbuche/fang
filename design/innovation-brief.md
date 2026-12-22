@@ -67,7 +67,7 @@ The problem is growing. In May 2026, JIG, IATA, Airlines for America and the IAT
 - Cup: a 17-part CAD model in fuel-compatible materials.
 - Circuits: ngspice runs of the 100 MΩ sensor amplifier (1.68 kHz bandwidth, no peaking) and the LED driver, which settles at 100.2 mA within 12 µs.
 - Optics: a 200,000-draw Monte Carlo model of the full photon budget.
-- Firmware: the decision logic passes 21 of 21 automated tests, including removing fuel glow 100 times stronger than the microbial signal.
+- Firmware: the measurement and decision code passes 60 of 60 automated tests, including removing fuel glow 100 times stronger than the microbial signal, and it builds for the board's ESP32-S3 chip.
 - Paper: an IEEE-format research paper on the methods and results (attached) [12].
 
 All performance numbers so far are simulated; none are measured yet.

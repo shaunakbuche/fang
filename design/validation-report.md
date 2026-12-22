@@ -73,7 +73,10 @@ These macro-models leave out op-amp voltage noise, output-swing limits under loa
 - **Network:** 6 fuel sources and 25 flights/day at a 40-aircraft base, with readings positive with probability 0.25 after fuel from the bad source and 0.04 otherwise. A Bayesian posterior names the bad source with 99% confidence in a median 5 days (84% within a week).
 - **Economics:** 20 aircraft × 3 tanks × 200 flight days = 12,000 tests/yr. Kits: $1.64M. FANG: $4,099, so $0.34/test (≈400×). One aircraft in year one: $1.13/test. One avoided $100k cleaning pays for 24 years of FANG.
 
-## 7. Firmware (host unit tests, 21/21 pass)
+## 7. Firmware (host unit tests: core 45/45, record 15/15)
+
+Builds clean for the ESP32-S3 with ESP-IDF 5.3. Not yet run on hardware. The December design review
+([`design-review-2026-12.md`](design-review-2026-12.md)) added the checks in the lower half of this table.
 
 | Behaviour | Result |
 |---|---|
@@ -87,6 +90,13 @@ These macro-models leave out op-amp voltage noise, output-swing limits under loa
 | Decision logic | dry → GREEN, water → YELLOW, growth → RED |
 | Aborts (dim LED, tilted cup, dirty window, electrode fault) | never produce a result |
 | UV interlock | permits exactly 1 of 8 states |
+| Sample-by-sample lock-in | identical to the stored-array version, no sample buffer |
+| A read that hits the ADC rails, or a dropped ADC sample | flagged; the test ends in "test again" |
+| Gain selection | 126 mV of fuel glow reads at gain 8, a few microvolts at gain 128 |
+| Worked example on the website | 60 pA of microbe glow recovered under 1,200 pA of fuel glow |
+| Fuel-ratio learning guards | only from a clean dry GREEN read; never a ratio outside 0.05 to 0.20 |
+| Noisy read, low battery, empty cup | "test again", never a colour |
+| Dry pins but a biological glow | YELLOW, and the fuel ratio is left alone |
 
 ## 8. Known gaps and next steps
 
