@@ -8,7 +8,6 @@ import { Kilo } from './kilo.js';
 import { initPcb } from './pcb.js';
 import { Cockpit, TOUCHDOWN, track } from './cockpit.js';
 import { Displays } from './displays.js';
-import { FlightView } from './flight3d.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, el = document) => el.querySelector(s);
@@ -35,6 +34,8 @@ $$('.dd > button').forEach(b => b.addEventListener('click', e => {
   d.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
 }));
 document.addEventListener('click', e => { if (!e.target.closest('.dd, #sheet, #menuBtn')) closeMenus(); });
+// a closed menu's links are out of the tab order; an open one closes when the keyboard leaves it
+$$('.dd').forEach(d => d.addEventListener('focusout', e => { if (d.classList.contains('open') && !d.contains(e.relatedTarget)) closeMenus(); }));
 $('#menuBtn').addEventListener('click', () => { const s = $('#sheet'); s.hidden = !s.hidden; $('#menuBtn').setAttribute('aria-expanded', String(!s.hidden)); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
@@ -72,7 +73,10 @@ const startStory = () => import('./story.js').then(({ Story }) => {
   story = new Story({ canvas: $('#stage'), frame: stageFrame, sfx: $('#sfx'), onReady: () => { $('#stageLoading')?.remove(); gsap.from('#stage', { opacity: 0, scale: 0.94, duration: 0.8, ease: 'power2.out' }); } });
 });
 const startExplorer = () => import('./explorer.js').then(({ Explorer }) => { explorer = new Explorer($('#explorer')); explorer.onScrollTo = el => lenis.scrollTo(el, { offset: -(innerHeight - el.offsetHeight) / 2, duration: 1 }); });
-requestAnimationFrame(() => setTimeout(startStory, 0));
+// the cup scene is four screens down: build it when it is near, and warm the 3D code once the page is idle
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { startStory(); o.disconnect(); } }, { rootMargin: '1400px' }).observe($('#story'));
+const idle = window.requestIdleCallback || (f => setTimeout(f, 1));
+if (!(navigator.connection && navigator.connection.saveData)) addEventListener('load', () => setTimeout(() => idle(() => import('./story.js'), { timeout: 4000 }), 4000));
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { startExplorer(); o.disconnect(); } }, { rootMargin: '600px' }).observe($('#explorer'));
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { initPcb($('#pcb')); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#pcb'));
 
@@ -100,29 +104,44 @@ const gSec = $('#top'), gStage = $('#gStage'), gBeats = $$('.g-beats li'), gTick
 const gClock = $('#gClock'), fpShake = $('#fpShake'), gScroll = $('.g-scroll'), fpDus = $('#fpDus');
 const displays = new Displays(fpDus, track());
 const skyEl = $('#sky'), night = $('#night');
-// the outside, best first: the baked footage (film-quality frames, scrubbed by scroll),
-// else WebGL (bloom, haze, lit runway), else the 2D light renderer
-let flight = null, cockpit;
-try { flight = new FlightView($('#fpView')); cockpit = new Cockpit(null); } catch (e) { flight = null; cockpit = new Cockpit($('#fpView')); }
-const film = $('#fpFilm');
-let filmOn = false, filmT = -1;
+// the outside: a still of the first frame paints at once, then the baked footage (film-quality frames,
+// scrubbed by scroll) takes over when it has loaded. The live WebGL view (bloom, haze, lit runway) is only
+// fetched if the footage can't be used: data saver, a video error, or scrolling before it arrives.
+let flight = null, flightWanted = false, cockpit = new Cockpit(null), cockpit2d = false;
+const film = $('#fpFilm'), poster = $('#fpPoster'), fpView = $('#fpView');
+let filmOn = false, filmT = -1, filmBad = false, seekAt = 0;
 const saveData = navigator.connection && navigator.connection.saveData;
+function wantFlight() {
+  if (flightWanted || filmOn) return;
+  flightWanted = true;
+  import('./flight3d.js').then(({ FlightView }) => {
+    if (filmOn) return;
+    try { flight = new FlightView(fpView); } catch (e) { flight = null; cockpit = new Cockpit(fpView); cockpit2d = true; }
+    fpView.hidden = false; if (poster) poster.hidden = true;
+    buildHero();
+  }).catch(() => {});
+}
 if (film && !saveData) {
+  const portrait = matchMedia('(orientation: portrait)');
+  const ext = film.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+  const pick = () => `./media/flight${portrait.matches ? '-p' : ''}.${ext}`;   // phones get a cut of the centre: half the bytes
   const tryFilm = () => {
-    if (filmOn || !isFinite(film.duration) || film.duration <= 0) return;
-    filmOn = true; film.hidden = false; $('#fpView').style.visibility = 'hidden';
+    if (filmOn || filmBad || !isFinite(film.duration) || film.duration <= 0) return;
+    filmOn = true; film.hidden = false; fpView.hidden = true; if (poster) poster.hidden = false;
     film.currentTime = film.duration - 0.05;                  // warm the tail of the file for seeks
     filmT = -1; lastP = -1;                                   // then the scroll sets the real frame
   };
-  film.addEventListener('canplaythrough', tryFilm, { once: true });
-  film.load();
-}
+  film.addEventListener('canplaythrough', tryFilm);
+  film.addEventListener('error', wantFlight);
+  film.src = pick(); film.load();
+  portrait.addEventListener('change', () => { filmOn = false; film.hidden = true; film.src = pick(); film.load(); });
+} else wantFlight();
 const BEAT_AT = [0, .23, .4, .55, .8], ANSWER_AT = .94;   // takeoff, surge, MAYDAY, the cause, landing
 const hudTxt = ['', '', ''];
 let idleTick = 0, gBeat = 0, nightOp = -1, gWasLive = true, gAns = false, gFly = false, gWarn = false, lastP = -1, lastT = 0, lastBank = 0;
 function buildHero() {
   const sw = gStage.clientWidth || innerWidth, sh = gStage.clientHeight || innerHeight;
-  if (flight) flight.resize(sw, sh); else cockpit.resize(sw, sh);
+  if (flight) flight.resize(sw, sh); else if (cockpit2d) cockpit.resize(sw, sh);
   const w = fpDus.clientWidth, h = fpDus.clientHeight, n = w < 560 ? 2 : w < 900 ? 3 : 5;
   displays.resize(w, h, n); lastP = -1;
 }
@@ -144,13 +163,17 @@ function gatwick(r, time) {
   else if (fpShake.style.transform) fpShake.style.transform = '';
   const strobes = p > .7 && p < .9, banking = Math.abs(cockpit.bankDelta || 0) > .0003;
   const busy = p !== lastP || strobes || banking || (p > .25 && p < .6);
-  if (!busy && !(flight && (idleTick = (idleTick + 1) % 3) === 0)) return;   // idle: the 3D view still runs its traffic at 20 fps
+  if (!busy && !(flight && !filmOn && (idleTick = (idleTick + 1) % 3) === 0)) return;   // idle: the 3D view still runs its traffic at 20 fps
   lastP = p;
   const s = cockpit.state(p, dt);
   if (filmOn) {
     const want = p * (film.duration - 1 / 24);
-    if (Math.abs(want - filmT) > 1 / 48) { filmT = want; film.currentTime = want; }
-  } else if (flight) flight.render(s, p, time); else cockpit.render(p, time, s);
+    if (Math.abs(want - filmT) > 1 / 48) { filmT = want; film.currentTime = want; seekAt = time; }
+    // a host that can't seek leaves the footage stuck on its first frame: hand over to the live view
+    else if (filmT > .5 && time - seekAt > 1.5 && !film.seeking && film.currentTime < .05) { filmBad = true; filmOn = false; film.hidden = true; wantFlight(); }
+  } else if (flight) flight.render(s, p, time);
+  else if (cockpit2d) cockpit.render(p, time, s);
+  else if (sp > .02) wantFlight();                            // scrolling, and the footage isn't here yet
   // instruments: the clock on the glareshield; PFD, ND and engine display on the panel
   displays.render(p, time, s);
   const clk = '00:' + String(Math.round(9 + 11 * Math.min(1, p / TOUCHDOWN))).padStart(2, '0');
@@ -180,7 +203,7 @@ $('#gSkip').addEventListener('click', () => {
   const top = gSec.getBoundingClientRect().top + window.scrollY;
   lenis.scrollTo(top + (gSec.offsetHeight - innerHeight) * 0.965, { duration: 1.6 });
 });
-if (!reduced) gsap.from(['.g-place', '.g-copy h1 span', '.g-ticks', '.g-beats'], { y: 22, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
+if (!reduced) gsap.from(['.g-place', '.g-title span', '.g-ticks', '.g-beats'], { y: 22, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.1 });
 
 // one test a year vs every flight day: 365 squares each
 $$('.days').forEach(d => {

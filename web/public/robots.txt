@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaunakbuche.github.io/fang/sitemap.xml
